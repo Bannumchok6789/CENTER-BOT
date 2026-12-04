@@ -5,3 +5,7 @@
 [data-tone=active]{color:#92cfff}[data-tone=paused]{color:#ffb77d}[data-tone=offline]{color:#a5afb0}
 
 #nextPanel[data-mode="active"] .big{font-size:clamp(22px,6vw,32px);line-height:1.45;overflow-wrap:anywhere}#nextPanel[data-mode="active"] #nextDate{color:#92cfff}#nextPanel[data-mode="active"] .count{font-size:24px}
+
+.install-button{background:transparent;border:1px solid #9d8552;color:var(--gold);min-height:44px;margin:0 0 12px}.install-help{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px} .install-button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+#nextPanel[data-mode="state"] .big{font-size:clamp(22px,6vw,30px);line-height:1.45}#nextPanel[data-mode="state"] .count{font-size:20px}#nextNames{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
