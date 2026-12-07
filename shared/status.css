@@ -10,3 +10,9 @@
 .bn-status .bn-next[data-mode=next] .bn-time,.bn-status .bn-next[data-mode=next] .bn-count{font-size:clamp(20px,5.1cqw,44px);font-weight:700;line-height:1.25;letter-spacing:-.035em;white-space:nowrap;overflow-wrap:normal;margin:0;padding:0}
 .bn-status .bn-next[data-mode=next] .bn-preview,.bn-status .bn-wait-note{font-size:12px;line-height:20px;max-width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bn-status .bn-wait-note{color:var(--bn-good)}
+
+/* Unified status colors: semantic states, without changing host themes. */
+.bn-status .bn-health h3[data-tone=good],.bn-status .bn-health h3[data-tone=warn]{color:var(--bn-status-orange,#ffb454)}
+.bn-status .bn-health h3[data-tone=active]{color:var(--bn-status-green,#6ee7a0)}
+.bn-status .bn-health h3[data-tone=paused]{color:var(--bn-ink)}
+.bn-status .bn-health h3[data-tone=bad],.bn-status .bn-health h3[data-tone=offline]{color:var(--bn-status-red,#ff8585)}

@@ -27,7 +27,7 @@ html[data-theme=light] [data-tone=active],html[data-theme=light] [data-tone=paus
 /* V1.9.4: only the three positive status labels, not the whole device label. */
 html[data-theme=light] .bn-monitor .bn-positive-status{color:#15803d;font-weight:600}
 
-/* V1.9.5 Unified Graphite: default/dark palette; light overrides retained. */
+/* V1.9.6 Unified Graphite: default/dark palette; light overrides retained. */
 html:not([data-theme=light]){color-scheme:dark;background:#111113;color:#f5f5f7;--gold:#f5f5f7;--muted:#e4e4e7;--line:#45454d;--smart-card:#202024;--smart-soft:#303036;--smart-ink:#f5f5f7;--smart-muted:#e4e4e7;--smart-border:#45454d;--smart-accent:#f5f5f7;--rc15-good:#f5f5f7;--rc15-warn:#ffb454;--rc15-bad:#ff8585}
 html:not([data-theme=light]) body{background:#111113}
 html:not([data-theme=light]) .panel{background:#202024}
@@ -41,3 +41,13 @@ html:not([data-theme=light]) [data-tone=active],html:not([data-theme=light]) [da
 html:not([data-theme=light]) .bn-monitor .bn-positive-status{color:#6ee7a0;font-weight:600}
 html[data-theme=light] .bn-status .bn-health h3[data-tone=offline]{color:#b91c1c}
 html:not([data-theme=light]) .bn-status .bn-health h3[data-tone=offline]{color:#ff8585}
+
+/* Semantic status colors in both Graphite themes. */
+html[data-theme=light] .bn-status .bn-health h3[data-tone=warn]{color:#b45309}
+html:not([data-theme=light]) .bn-status .bn-health h3[data-tone=warn]{color:#ffb454}
+html[data-theme=light] .bn-status .bn-health h3[data-tone=active]{color:#15803d}
+html:not([data-theme=light]) .bn-status .bn-health h3[data-tone=active]{color:#6ee7a0}
+html[data-theme=light] .bn-status .bn-health h3[data-tone=bad]{color:#b91c1c}
+html:not([data-theme=light]) .bn-status .bn-health h3[data-tone=bad]{color:#ff8585}
+
+html[data-theme=light] .bn-status{--bn-status-orange:#b45309;--bn-status-green:#15803d;--bn-status-red:#b91c1c}
