@@ -1,4 +1,4 @@
-/* Unified status presentation ONE UI CORE / RC18.4 / Monitor 1.9.8. No network or control actions. */
+/* Unified status presentation ONE UI CORE / RC19 / Monitor 2.0.0. No network or control actions. */
 (function(g){'use strict';
 const web={device:'hero-device',state:'hero-state',detail:'hero-detail',nextPanel:'next-panel',nextLabel:'next-label',nextTime:'next-time',nextDate:'next-date',nextNames:'next-state',countLabel:'count-label',countdown:'countdown',general:'overview-general',smart:'overview-smart',engine:'engine',command:'running',api:'api-status',group:'target-name',report:'engine-note',updated:'sync-detail',logs:'shared-logs'};
 const id=(k,mode)=>mode==='web'?'v10-'+web[k]:k;
