@@ -26,3 +26,18 @@ html[data-theme=light] [data-tone=active],html[data-theme=light] [data-tone=paus
 
 /* V1.9.4: only the three positive status labels, not the whole device label. */
 html[data-theme=light] .bn-monitor .bn-positive-status{color:#15803d;font-weight:600}
+
+/* V1.9.5 Unified Graphite: default/dark palette; light overrides retained. */
+html:not([data-theme=light]){color-scheme:dark;background:#111113;color:#f5f5f7;--gold:#f5f5f7;--muted:#e4e4e7;--line:#45454d;--smart-card:#202024;--smart-soft:#303036;--smart-ink:#f5f5f7;--smart-muted:#e4e4e7;--smart-border:#45454d;--smart-accent:#f5f5f7;--rc15-good:#f5f5f7;--rc15-warn:#ffb454;--rc15-bad:#ff8585}
+html:not([data-theme=light]) body{background:#111113}
+html:not([data-theme=light]) .panel{background:#202024}
+html:not([data-theme=light]) input{background:#202024;color:#f5f5f7}
+html:not([data-theme=light]) button:not(.secondary):not(.install-button){background:#e4e4e7;color:#171717}
+html:not([data-theme=light]) .install-button{border-color:#767680}
+html:not([data-theme=light]) .bn-status .bn-health h3[data-tone=good]{color:#ffb454}
+html:not([data-theme=light]) .bn-status .bn-health h3[data-tone=warn],html:not([data-theme=light]) .bn-status .bn-health h3[data-tone=paused]{color:#f5f5f7}
+html:not([data-theme=light]) .bn-status .bn-next{border-color:#767680}
+html:not([data-theme=light]) [data-tone=active],html:not([data-theme=light]) [data-tone=paused],html:not([data-theme=light]) [data-tone=offline]{color:#f5f5f7}
+html:not([data-theme=light]) .bn-monitor .bn-positive-status{color:#6ee7a0;font-weight:600}
+html[data-theme=light] .bn-status .bn-health h3[data-tone=offline]{color:#b91c1c}
+html:not([data-theme=light]) .bn-status .bn-health h3[data-tone=offline]{color:#ff8585}

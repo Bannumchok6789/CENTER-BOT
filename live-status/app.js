@@ -21,7 +21,7 @@ const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v;
  paint();
 })();
 
-(function theme(){const b=$('themeSwitch');let value='dark';try{if(localStorage.getItem('bn-monitor-theme')==='light')value='light';}catch(e){}function paint(){document.documentElement.dataset.theme=value;b.textContent=value==='dark'?'☀ ธีมสว่าง':'☾ ธีมมืด';b.setAttribute('aria-pressed',String(value==='light'));document.querySelector('meta[name="theme-color"]').content=value==='dark'?'#10251e':'#f5f5f7';}b.onclick=()=>{value=value==='dark'?'light':'dark';try{localStorage.setItem('bn-monitor-theme',value);}catch(e){}paint();};paint();})();
+(function theme(){const b=$('themeSwitch');let value='dark';try{if(localStorage.getItem('bn-monitor-theme')==='light')value='light';}catch(e){}function paint(){document.documentElement.dataset.theme=value;b.textContent=value==='dark'?'☀ ธีมสว่าง':'☾ ธีมมืด';b.setAttribute('aria-pressed',String(value==='light'));document.querySelector('meta[name="theme-color"]').content=value==='dark'?'#111113':'#f5f5f7';}b.onclick=()=>{value=value==='dark'?'light':'dark';try{localStorage.setItem('bn-monitor-theme',value);}catch(e){}paint();};paint();})();
 
 (function initStatus(){
   const shared=window.BnStatus;
