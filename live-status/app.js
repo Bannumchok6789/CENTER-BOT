@@ -21,27 +21,27 @@ const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v;
  paint();
 })();
 
-(function theme(){const b=$('themeSwitch');let value='dark';try{if(localStorage.getItem('bn-monitor-theme')==='light')value='light';}catch(e){}function paint(){document.documentElement.dataset.theme=value;b.textContent=value==='dark'?'☀ ธีมสว่าง':'☾ ธีมมืด';b.setAttribute('aria-pressed',String(value==='light'));document.querySelector('meta[name="theme-color"]').content=value==='dark'?'#10251e':'#edf4f0';}b.onclick=()=>{value=value==='dark'?'light':'dark';try{localStorage.setItem('bn-monitor-theme',value);}catch(e){}paint();};paint();})();
+(function theme(){const b=$('themeSwitch');let value='dark';try{if(localStorage.getItem('bn-monitor-theme')==='light')value='light';}catch(e){}function paint(){document.documentElement.dataset.theme=value;b.textContent=value==='dark'?'☀ ธีมสว่าง':'☾ ธีมมืด';b.setAttribute('aria-pressed',String(value==='light'));document.querySelector('meta[name="theme-color"]').content=value==='dark'?'#10251e':'#f5f5f7';}b.onclick=()=>{value=value==='dark'?'light':'dark';try{localStorage.setItem('bn-monitor-theme',value);}catch(e){}paint();};paint();})();
 
 (function initStatus(){
   const shared=window.BnStatus;
   if(!shared||!['markup','draw','clear','tick','central'].every(k=>typeof shared[k]==='function')){
     $('sharedStatus').textContent='โหลดส่วนแสดงสถานะไม่สำเร็จ';
-    set('error','ไม่พบไฟล์ shared/status.js กรุณาตรวจสอบการอัปโหลด แล้วกดรีเฟรช');$('error').hidden=false;
-    $('refresh').onclick=()=>location.reload();return;
+    set('error','ไม่พบไฟล์ shared/status.js กรุณาตรวจสอบการอัปโหลด แล้วเปิดหน้าใหม่');$('error').hidden=false;
+    return;
   }
   try{
     $('sharedStatus').innerHTML=shared.markup('monitor');
     $('logs').closest('details').hidden=true;
   }catch(e){
-    $('sharedStatus').textContent='เปิดหน้าสถานะไม่สำเร็จ';set('error','กรุณารีเฟรชเพื่อโหลดไฟล์เวอร์ชันล่าสุด');$('error').hidden=false;$('refresh').onclick=()=>location.reload();return;
+    $('sharedStatus').textContent='เปิดหน้าสถานะไม่สำเร็จ';set('error','กรุณาเปิดหน้าใหม่เพื่อโหลดไฟล์เวอร์ชันล่าสุด');$('error').hidden=false;return;
   }
 const endpoint='https://bannumchok6789-line.potae-crazy.workers.dev/v10/monitor';
 let busy=false,next=0,lastSuccess=0;
 function error(s=''){set('error',s);$('error').hidden=!s;}
-function clearStatus(title='ไม่ทราบสถานะ',detail='รอรีเฟรช',tone='warn'){next=0;lastSuccess=0;window.BnStatus.clear(document,'monitor',title,detail,tone);}
+function clearStatus(title='ไม่ทราบสถานะ',detail='รออัปเดตอัตโนมัติ',tone='warn'){next=0;lastSuccess=0;window.BnStatus.clear(document,'monitor',title,detail,tone);}
 function tick(){if(lastSuccess&&Date.now()-lastSuccess>45000){clearStatus('ข้อมูลสถานะหมดอายุ');return;}window.BnStatus.tick(document,'monitor',next);}
-async function refresh(){if(busy||document.hidden)return;busy=true;$('refresh').disabled=true;const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000);try{const r=await fetch(endpoint,{method:'GET',credentials:'omit',cache:'no-store',signal:c.signal});const d=await r.json();const v=d.result;if(!r.ok||d.ok!==true||!window.BnStatus.central(v)||!Array.isArray(v.devices)||!v.config||!Array.isArray(v.logs))throw Error('สถานะไม่พร้อม');next=window.BnStatus.draw(document,'monitor',v);lastSuccess=Date.now();tick();error();}catch(e){clearStatus('เชื่อมต่อสถานะขัดข้อง','รอรีเฟรช','bad');error('อ่านสถานะไม่สำเร็จ · ตรวจสอบ Worker RC4.1');}finally{clearTimeout(timer);busy=false;$('refresh').disabled=false;}}
-$('refresh').onclick=refresh;setInterval(refresh,15000);setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();refresh();}});window.addEventListener('online',refresh);window.addEventListener('offline',()=>{clearStatus('อุปกรณ์ออฟไลน์','รอการเชื่อมต่อ','offline');error('ไม่ได้เชื่อมต่ออินเทอร์เน็ต');});if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});refresh();
+async function refresh(){if(busy||document.hidden)return;busy=true;const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000);try{const r=await fetch(endpoint,{method:'GET',credentials:'omit',cache:'no-store',signal:c.signal});const d=await r.json();const v=d.result;if(!r.ok||d.ok!==true||!window.BnStatus.central(v)||!Array.isArray(v.devices)||!v.config||!Array.isArray(v.logs))throw Error('สถานะไม่พร้อม');next=window.BnStatus.draw(document,'monitor',v);lastSuccess=Date.now();tick();error();}catch(e){clearStatus('เชื่อมต่อสถานะขัดข้อง','รออัปเดตอัตโนมัติ','bad');error('อ่านสถานะไม่สำเร็จ · ตรวจสอบ Worker');}finally{clearTimeout(timer);busy=false;}}
+setInterval(refresh,15000);setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();refresh();}});window.addEventListener('online',refresh);window.addEventListener('offline',()=>{clearStatus('อุปกรณ์ออฟไลน์','รอการเชื่อมต่อ','offline');error('ไม่ได้เชื่อมต่ออินเทอร์เน็ต');});if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});refresh();
 
 })();
