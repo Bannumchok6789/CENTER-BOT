@@ -1,4 +1,4 @@
-/* Unified status presentation RC18.2 / Monitor 1.9.6. No network or control actions. */
+/* Unified status presentation ONE UI CORE / RC18.3 / Monitor 1.9.7. No network or control actions. */
 (function(g){'use strict';
 const web={device:'hero-device',state:'hero-state',detail:'hero-detail',nextPanel:'next-panel',nextLabel:'next-label',nextTime:'next-time',nextDate:'next-date',nextNames:'next-state',countLabel:'count-label',countdown:'countdown',general:'overview-general',smart:'overview-smart',engine:'engine',command:'running',api:'api-status',group:'target-name',report:'engine-note',updated:'sync-detail',logs:'shared-logs'};
 const id=(k,mode)=>mode==='web'?'v10-'+web[k]:k;
@@ -13,7 +13,18 @@ const thaiTime=t=>new Date(t).toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok
 function central(data,now=Date.now()){const x=data?.display,p=x?.panel;return x?.schema===1&&x.rev===data.rev&&p&&['next','active','state'].includes(p.mode)&&Number.isFinite(x.generatedAt)&&now-x.generatedAt<=45000&&now-x.generatedAt>=-10000?x:null;}
 const displayLabel=v=>({'ระบบพร้อมทำงาน':'เชื่อมต่อสำเร็จ','กำลังดำเนินการส่ง':'กำลังส่งข้อความ','หยุดระบบ':'หยุดระบบชั่วคราว','เครื่องออฟไลน์':'ขาดการเชื่อมต่อ','เชื่อมต่อสถานะขัดข้อง':'ขาดการเชื่อมต่อ'}[v]||v);
 function lookup(root,mode,k){return root.querySelector('#'+id(k,mode));}
-function set(root,mode,k,v){lookup(root,mode,k).textContent=String(displayLabel(v)??'');}
+function set(root,mode,k,v){
+ const el=lookup(root,mode,k),text=String(displayLabel(v)??'');
+ el.textContent=text;
+ if(k==='engine'||k==='command'){
+  el.classList.toggle('bn-positive-status',text==='ออนไลน์'||text==='เปิดใช้งาน');
+  el.classList.toggle('bn-negative-status',text==='ไม่ออนไลน์');
+ }
+ if(k==='device'){
+  const suffix=[' · ไม่ออนไลน์',' · ออนไลน์'].find(x=>text.endsWith(x));
+  if(suffix){const value=suffix.slice(3),span=el.ownerDocument.createElement('span');span.className=value==='ออนไลน์'?'bn-positive-status':'bn-negative-status';span.textContent=value;el.replaceChildren(el.ownerDocument.createTextNode(text.slice(0,-value.length)),span);}
+ }
+}
 function panel(root,mode,p){p=p||{mode:'state',label:'รอบส่งถัดไป',title:'รอข้อมูลสถานะกลาง',detail:'รอข้อมูลจากเครื่อง',preview:'',countLabel:'สถานะระบบ',countText:'รอตรวจสอบ'};const el=lookup(root,mode,'nextPanel'),isNext=p.mode==='next';el.dataset.mode=p.mode;for(const [k,v] of Object.entries({nextLabel:p.label,nextTime:p.title,nextDate:p.detail,nextNames:p.preview||'',countLabel:p.countLabel,countdown:p.countText||''}))set(root,mode,k,v);const cap=el.querySelector('.bn-time-caption'),note=el.querySelector('.bn-wait-note');cap.hidden=!isNext;cap.title=isNext?String(p.detail||''):'';note.hidden=!isNext;note.textContent='รอดำเนินการ';lookup(root,mode,'nextDate').hidden=isNext;const names=lookup(root,mode,'nextNames');if(isNext&&!p.preview)names.textContent='รอตรวจสอบประเภท';names.hidden=!isNext&&!p.preview;return isNext&&Number.isFinite(p.nextAt)?p.nextAt:0;}
 function tick(root,mode,next,now=Date.now()){if(!next)return;const sec=Math.max(0,Math.ceil((next-now)/1000));set(root,mode,'countdown',[Math.floor(sec/3600),Math.floor(sec%3600/60),sec%60].map(n=>String(n).padStart(2,'0')).join(':'));lookup(root,mode,'nextPanel').querySelector('.bn-wait-note').textContent=sec?'รอดำเนินการ':'ถึงเวลาตามกำหนด';}
 function draw(root,mode,data,now=Date.now()){const x=central(data,now),d=data.devices.find(v=>v.id===data.active),online=!!(x?.online&&d?.seen&&now-d.seen*1000<=45000);const fields={device:(d?.name||'ไม่มีเครื่องหลัก')+' · '+(x?(online?'ออนไลน์':'ไม่ออนไลน์'):'รอตรวจสอบ'),state:x?.state||'กำลังเชื่อมต่อ',detail:online?((x.tone==='good'?'รอส่งตามเวลาที่กำหนด · ':'')+'เครื่องรายงาน '+thaiTime(d.seen*1000)):'ไม่ยืนยันการทำงานล่าสุด',engine:x?(online?'ออนไลน์':'ไม่ออนไลน์'):'รอตรวจสอบ',command:data.running?'เปิดใช้งาน':'ปิด',api:'อ่านข้อมูลสำเร็จ',group:data.config.group||'ยังไม่ได้ตั้งกลุ่ม',report:d?.status||'—',updated:'อัปเดตล่าสุด '+thaiTime(now)};for(const k of ['general','smart']){const c=x?.counts?.[k];fields[k]=c?c.enabled+' / '+c.total:'—';}for(const [k,v] of Object.entries(fields))set(root,mode,k,v);lookup(root,mode,'state').dataset.tone=x?.tone||'warn';const logs=lookup(root,mode,'logs');logs.replaceChildren();for(const l of (data.logs||[]).filter(v=>v.target===data.config.group).slice(0,12)){const el=logs.ownerDocument.createElement('div');el.className='bn-log';const name=l.kind==='general'?'ข้อความทั่วไป':(data.devices.find(v=>v.id===l.device)||d)?.catalog?.[l.item]||(l.item==='hanoi-opening'?'ใบเปิดฮานอย':'ยังไม่มีชื่อหวยในระบบ');const status={entered:'กดส่งแล้ว (ไม่ยืนยันการรับ)',reserved:'จองคิว',uncertain:'ไม่ยืนยันผล'}[l.status]||'ไม่ทราบสถานะ';el.textContent=thaiTime(l.created*1000)+' · '+name+' · '+status;logs.append(el);}if(!logs.children.length)logs.textContent='ไม่มีประวัติที่แสดงได้';const n=panel(root,mode,x?.panel);tick(root,mode,n,now);return n;}
