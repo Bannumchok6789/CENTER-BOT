@@ -65,3 +65,7 @@ html[data-theme=dark]{color-scheme:dark}
  .bn-monitor-shell .bn-fact{padding-top:5px}
  .bn-monitor-shell footer{margin:6px 0}
 }
+
+/* Host isolation: explicit icon sizing even inside the control center. */
+.bn-status svg.bn-icon{display:inline-block!important;width:19px!important;height:19px!important;max-width:19px!important;max-height:19px!important;flex:0 0 19px!important;vertical-align:middle;}
+.bn-status .bn-symbol svg.bn-icon{width:25px!important;height:25px!important;max-width:25px!important;max-height:25px!important;flex-basis:25px!important;}

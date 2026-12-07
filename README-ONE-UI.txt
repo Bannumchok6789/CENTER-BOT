@@ -1,4 +1,4 @@
-CENTERBOT WEB RC18.3 + SMART MONITOR V1.9.7 — ONE UI SYSTEM
+CENTERBOT WEB RC18.4 + SMART MONITOR V1.9.8 — ONE UI SYSTEM
 
 อัปโหลดไฟล์ทั้งหมดที่ระดับ root ของ repository CENTER-BOT (ไม่สร้างโฟลเดอร์ครอบ)
 เก็บ shared/ และ live-status/ ตามโครงสร้างเดิม รวมไฟล์ไอคอนและ manifest
@@ -14,3 +14,5 @@ SMART MONITOR ใช้ core เดียวกัน และ Windows RC29 เ
 ธีมที่ผู้ใช้เลือกเก็บแยกในแต่ละเบราว์เซอร์ การตั้งค่าและส่วนควบคุมของ WEB ไม่เปลี่ยน
 ไม่แก้ Worker RC4.2, GAS LINE V7.36, HANOI ENGINE V1.0, Telegram หรือระบบส่ง
 ทดสอบ shared UI ด้วยข้อมูลจำลองเท่านั้น ไม่ได้ยืนยัน API ออนไลน์หรือการส่ง LINE จริง
+
+RC18.4: SVG icon size fixed. index.html contains an emergency generated CSS snapshot, activated only if shared/status.css fails to load; shared/status.css remains the normal source. Upload the entire shared folder and retain paths.
