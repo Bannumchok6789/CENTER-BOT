@@ -1375,39 +1375,42 @@ ${window.bnManagementCSS}
 
 
 .preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.preview-head strong{font-size:19px}
+.v10-table{width:100%;border-collapse:collapse;table-layout:fixed;color:var(--smart-ink);background:var(--smart-card);font-size:13px}
+.v10-table th{background:var(--smart-soft);color:var(--smart-accent);text-align:left;padding:10px 8px;font-weight:700;border-bottom:1px solid var(--smart-border)}
+.v10-table td{padding:7px 8px;vertical-align:middle;border-bottom:1px solid var(--smart-border);overflow-wrap:anywhere}
+.v10-table tr:last-child td{border-bottom:0}
+.v10-table tbody tr:nth-child(even){background:var(--smart-soft)}
+.v10-table input[type=time],.v10-table select,.v10-table textarea{font-size:13px;padding:6px;min-height:34px;margin:0}
+.v10-table textarea{resize:vertical;min-height:54px;display:block}
+.v10-table label{margin:0;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.v10-table .v10-choice{display:flex;flex-wrap:wrap;gap:5px 9px;align-items:center}
+.v10-table .v10-choice button,.v10-table .v10-delete{min-height:30px;font-size:12px;padding:4px 8px;margin:0}
+.v10-table .v10-delete{color:#f3adad;border-color:#6a4542}
+.v10-table .v10-switch{appearance:none;-webkit-appearance:none;display:inline-block;width:35px;height:20px;min-width:35px;border-radius:20px;background:#52655d;border:0;position:relative;cursor:pointer;vertical-align:middle;margin:0}
+.v10-table .v10-switch:before{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:white;transition:transform .15s}
+.v10-table .v10-switch:checked{background:#209967}.v10-table .v10-switch:checked:before{transform:translateX(15px)}
+.v10-table .v10-switch:focus-visible{outline:2px solid var(--smart-accent);outline-offset:3px}
+.v10-table .v10-col-time{width:110px}.v10-table .v10-col-status{width:65px}.v10-table .v10-col-delete{width:64px}.v10-table .v10-col-days{width:31%}.v10-table .v10-col-formulas{width:25%}
+@media(max-width:680px){.v10-table{min-width:590px}.v10-table .v10-col-days{width:180px}.v10-table .v10-col-formulas{width:125px}.v10-save button{width:100%}}
+.tg-master-row,.tg-master,.tg-bulk,.tg-save{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tg-master,.tg-bulk{background:var(--smart-soft);border:1px solid var(--smart-border);border-radius:10px;padding:12px;margin:8px 0}.tg-master{flex:1 1 360px}.tg-master #mode{flex:1}.tg-bulk small{flex-basis:100%;color:var(--smart-muted)}.tg-bulk label{display:inline-flex;align-items:center;gap:4px}.tg-bulk input,.v10-choice input{width:14px;height:14px;min-width:14px;accent-color:var(--smart-accent)}.tg-save{justify-content:space-between;margin-bottom:10px}.tg-table-wrap{display:block;overflow-x:auto;border:1px solid var(--smart-border);border-radius:10px}.v10-table{min-width:630px}.v10-table select,.v10-table input[type=time]{width:100%;box-sizing:border-box;background:var(--smart-soft);color:var(--smart-ink);border:1px solid var(--smart-border);border-radius:8px}.v10-table td:last-child{text-align:center}.v10-table button{border:1px solid var(--smart-border);border-radius:7px;background:var(--smart-soft);color:var(--smart-ink);cursor:pointer}.v10-table .v10-delete{color:#b45353}.tg-master #tg-enable{background:#226344!important;color:#eafff1!important}.tg-master #tg-disable{background:#482725!important;color:#fecaca!important}.tg-master button:disabled{opacity:.45}.tg-bulk .btn{margin:0}.tg-table-wrap .v10-switch{padding:0}.tg-table-wrap .v10-switch:disabled{opacity:.4}.tg-table-wrap .v10-choice{font-size:13px}.tg-table-wrap .v10-col-delete{width:100px}.tg-table-wrap .v10-col-formulas{width:24%}.tg-table-wrap .v10-col-time{width:105px}.tg-table-wrap .v10-col-status{width:65px}.tg-master-row h4{margin:0}.tg-save #schedule-count{font-size:13px}.tg-bulk #bulk-save{min-height:40px}
 </style>
 <main>
   <div class="wrap">
     <div class="hero">
       <div>
         <h2>ตารางส่ง Telegram อัตโนมัติ</h2>
-        <p>Minimal Clean · กดลูกศรเพื่อตั้งค่า · กดสามขีดค้างแล้วลากเพื่อจัดลำดับ</p>
+        <p>จัดการเวลาและสูตรในตารางเดียว · บันทึกด้านบนเพื่อยืนยัน</p>
       </div>
     </div>
     <p id="status" class="status" role="status">Telegram — พร้อมเชื่อมต่อ</p>
     <div id="panel" hidden>
-      <nav class="tg-admin-tabs" aria-label="หมวดจัดการ Telegram"><button type="button" class="btn primary" id="tg-tab-auto" aria-pressed="true"><svg class="smart-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>ตาราง AUTO</span></button><button type="button" class="btn soft" id="tg-tab-settings" aria-pressed="false"><svg class="smart-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg><span>ตั้งค่าสูตรทั้งหมด</span></button></nav>
       <section class="section">
-        <div class="headline">
-          <div>
-            <strong id="mode"></strong>
-            <p class="subnote">ตรวจทุก 5 นาที ภายใน 60 นาทีหลังเวลาที่ตั้ง · เลือกสูตร V.1 / V.2 / V.3 ได้รายรายการ</p>
-          </div>
-          <div class="toolbar smart-action-bar">
-            <button id="add" class="btn soft" type="button"><svg class="smart-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>เพิ่มหวย</span></button>
-            <button id="save" class="btn primary" type="button"><svg class="smart-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3h2Zm2 0v6h10V3M7 21v-8h10v8"/></svg><span>บันทึกตารางเวลา</span></button>
-          </div>
-        </div>
-        <div id="tg-settings" hidden><div class="formula-row" role="group" aria-label="เลือกสูตรทุกตาราง">
-          <label class="formula-option f1"><input id="bulk-f1" type="checkbox"> V.1 ชมพู</label>
-          <label class="formula-option f2"><input id="bulk-f2" type="checkbox"> V.2 ฟ้า</label>
-          <label class="formula-option f3"><input id="bulk-f3" type="checkbox"> V.3 ม่วง</label>
-          <button id="bulk-save" class="btn primary" type="button" disabled>บันทึกสูตรทั้งหมด</button>
-        </div>
-        <p class="subnote">ติ๊กได้หลายสูตร แล้วกดบันทึกสูตรทั้งหมดเพื่อใช้กับทุกรายการ โดยไม่เปลี่ยนเวลาและสถานะเปิด–ปิด</p>
-        </div><div id="tg-auto">
-        <div id="schedule-count" class="schedule-count" role="status" aria-live="polite"></div>
-        <div id="rows" class="list"></div></div>
+        <h4>จัดการตารางเวลา</h4>
+        <div class="tg-save"><div id="schedule-count" role="status" aria-live="polite"></div><button id="save" class="btn primary" type="button">บันทึกตารางเวลา</button></div>
+        <div class="tg-master-row"><h4>SMART AUTO</h4><div class="tg-master"><strong id="mode"></strong><button id="tg-enable" class="btn" type="button">เปิดทั้งหมด</button><button id="tg-disable" class="btn" type="button">ปิดทั้งหมด</button></div><button id="add" class="btn soft" type="button">+ เพิ่มรายชื่อหวย</button></div>
+        <p class="subnote">ใบเปิดฮานอยไม่ต้องเลือกสูตร · รายการที่ยังไม่อนุญาตส่งจะปิดไว้</p>
+        <div class="tg-bulk" role="group" aria-label="เลือกสูตรทุกตาราง"><strong>เลือกสูตรทั้งหมด</strong><label><input id="bulk-f1" type="checkbox" checked> V.1</label><label><input id="bulk-f2" type="checkbox"> V.2</label><label><input id="bulk-f3" type="checkbox" checked> V.3</label><button id="bulk-save" class="btn primary" type="button">นำสูตรไปใช้ทั้งหมด</button><small>ยกเว้นใบเปิดฮานอย · กดบันทึกด้านบนเพื่อยืนยัน</small></div>
+        <div id="rows" class="tg-table-wrap"></div>
       </section>
       <dialog id="add-lottery-dialog" aria-labelledby="add-lottery-title">
         <header class="preview-head"><div><strong id="add-lottery-title">เพิ่มหวยใหม่</strong><div class="subnote">เพิ่มรายการลงแถวในตาราง AUTO</div></div><button id="add-lottery-close" class="btn" type="button" aria-label="ปิด">×</button></header>
@@ -1431,8 +1434,6 @@ ${window.bnManagementCSS}
 </main>`;
 const el=id=>root.getElementById(id);let state=null;const status=t=>el('status').textContent=t;
 const api=(action,extra={})=>window.bnTgAdmin.api(action,extra);
-function switchTgTab(auto){el('tg-auto').hidden=!auto;el('tg-settings').hidden=auto;el('add').hidden=!auto;el('save').hidden=!auto;for(const [id,on] of [['tg-tab-auto',auto],['tg-tab-settings',!auto]]){el(id).className='btn '+(on?'primary':'soft');el(id).setAttribute('aria-pressed',String(on));}}
-el('tg-tab-auto').onclick=()=>switchTgTab(true);el('tg-tab-settings').onclick=()=>switchTgTab(false);
 let previewEpoch=0;const previewDialog=el('preview-dialog');
 function closePreview(){previewEpoch++;if(previewDialog.open)previewDialog.close();el('preview').textContent='';}
 el('preview-close').onclick=closePreview;el('preview-done').onclick=closePreview;
@@ -1442,119 +1443,33 @@ async function showPreview(key,formulas){const n=++previewEpoch;el('preview').te
 function moveRow(i,delta){const ni=i+delta;if(ni<0||ni>=state.rows.length)return;[state.rows[i],state.rows[ni]]=[state.rows[ni],state.rows[i]];state.openIndex=ni;render();}
 function formulaChips(formulas){return (formulas||[]).sort().map(f=>`<span class="chip f${f}">V.${f}</span>`).join('');}
 function render(){
-  el('mode').textContent=state.active?'ระบบตารางรวมเปิดแล้ว':'ยังไม่เปิดตัวตั้งเวลา Telegram';
-  const rows=el('rows'); rows.replaceChildren();
-  const total=state.rows.length, enabled=state.rows.filter(r=>r.enabled).length;
-  el('schedule-count').textContent=`ทั้งหมด ${total} รายการ · เปิด ${enabled} · ปิด ${total-enabled}`;
-  syncBulk();
-  if(!state.rows.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='ยังไม่มีรายการ กรุณากด “เพิ่มหวย”';rows.append(empty);return;}
-  state.rows.forEach((r,i)=>{
-    r.formulas=r.formulas??[1,3];
-    const item=document.createElement('article');item.className='item';
-    const current=state.directory.find(d=>d.key===r.key);
-    const name=current?.name||('รายการ '+r.key);
-    const isOpen=state.openIndex===i;
-    item.innerHTML=`<div class="item-head">
-      <div class="item-main">
-        <div class="item-title"><span class="item-number" aria-label="ลำดับ ${i+1}">${i+1}</span><span class="item-title-text"></span></div>
-        <div class="item-meta">
-          <span class="chip">${r.time||'-'}</span>
-          <span class="chip ${r.enabled?'live':'off'}">${r.enabled?'เปิด':'ปิด'}</span>
-          ${formulaChips(r.formulas)}
-        </div>
-      </div>
-      <div class="row-controls"><button class="expand-btn" type="button" aria-label="เปิดหรือปิดรายละเอียด" aria-expanded="${isOpen}" title="ตั้งค่ารายการ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${isOpen?'M6 15l6-6 6 6':'M6 9l6 6 6-6'}"/></svg></button><button class="handle" type="button" aria-label="ลากจัดลำดับ" title="กดค้างแล้วลากขึ้นลง"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
-    </div>
-    <div class="item-panel" ${isOpen?'':'hidden'}>
-      <div class="grid">
-        <div class="group">
-          <label class="label">ชื่อหวย</label>
-          <select class="select js-select"></select>
-        </div>
-        <div class="group">
-          <label class="label">เวลา</label>
-          <input class="input js-time" type="time" value="${r.time}">
-        </div>
-        <label class="toggle"><input class="js-enabled" type="checkbox" ${r.enabled?'checked':''}> เปิดใช้งาน</label>
-      </div>
-      <div class="formula-row"></div>
-      <div class="action-row">
-        <button class="btn soft js-up" type="button">เลื่อนขึ้น</button>
-        <button class="btn soft js-down" type="button">เลื่อนลง</button>
-        <button class="btn soft js-all" type="button">เลือกทั้ง 3 สูตร</button>
-        <button class="btn js-preview" type="button">ดูตัวอย่าง</button>
-        <button class="btn js-delete" type="button">ลบรายการ</button>
-      </div>
-      <div class="helper js-helper"></div>
-    </div>`;
-    const handle=item.querySelector('.handle');
-    item.querySelector('.item-title-text').textContent=name;
-    let gesture=null, suppressClick=false;
-    item.querySelector('.expand-btn').onclick=()=>{state.openIndex=isOpen?null:i;render();};
-    handle.onclick=e=>{e.preventDefault();};
-    handle.addEventListener('contextmenu',e=>e.preventDefault());
-    function start(id,y){if(gesture)return; suppressClick=false;gesture={id,startY:y,y,to:i,active:false,frame:0};}
-    function mark(){
-      const g=gesture;if(!g?.active)return;
-      const siblings=[...rows.children].filter(x=>x!==item);
-      const target=siblings.find(x=>g.y<x.getBoundingClientRect().top+x.getBoundingClientRect().height/2);
-      g.to=target?siblings.indexOf(target):siblings.length;
-      for(const x of rows.children)x.classList.remove('drop-before','drop-after');
-      if(target)target.classList.add('drop-before');else siblings.at(-1)?.classList.add('drop-after');
-    }
-    function scrollDrag(){if(!gesture?.active)return;const y=gesture.y,h=window.innerHeight;if(y<64)window.scrollBy(0,-Math.ceil((64-y)/4));else if(y>h-64)window.scrollBy(0,Math.ceil((y-h+64)/4));mark();gesture.frame=requestAnimationFrame(scrollDrag);}
-    function update(id,y,e){if(!gesture||gesture.id!==id)return;gesture.y=y;if(!gesture.active&&Math.abs(y-gesture.startY)>=5){gesture.active=true;suppressClick=true;item.classList.add('dragging');gesture.frame=requestAnimationFrame(scrollDrag);}if(gesture.active){if(e.cancelable)e.preventDefault();mark();}}
-    function finish(id,cancel){if(!gesture||gesture.id!==id)return;const g=gesture;gesture=null;cancelAnimationFrame(g.frame);item.classList.remove('dragging');for(const x of rows.children)x.classList.remove('drop-before','drop-after');if(!g.active)return;suppressClick=true;if(!cancel&&i!==g.to){const opened=state.rows[state.openIndex];const [moved]=state.rows.splice(i,1);state.rows.splice(g.to,0,moved);state.openIndex=opened?state.rows.indexOf(opened):null;status('จัดลำดับใหม่แล้ว — กรุณาบันทึกตารางเวลา');render();}}
-    handle.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;start(e.pointerId,e.clientY);try{handle.setPointerCapture(e.pointerId)}catch(_){} });
-    handle.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')update(e.pointerId,e.clientY,e)});
-    handle.addEventListener('pointerup',e=>finish(e.pointerId,false));
-    handle.addEventListener('pointercancel',e=>finish(e.pointerId,true));
-    handle.addEventListener('lostpointercapture',e=>finish(e.pointerId,true));
-    handle.addEventListener('touchstart',e=>{const t=e.changedTouches[0];if(t)start('t'+t.identifier,t.clientY)},{passive:true});
-    handle.addEventListener('touchmove',e=>{for(const t of e.changedTouches)update('t'+t.identifier,t.clientY,e)},{passive:false});
-    handle.addEventListener('touchend',e=>{for(const t of e.changedTouches){if(gesture?.active&&e.cancelable)e.preventDefault();finish('t'+t.identifier,false)}},{passive:false});
-    handle.addEventListener('touchcancel',e=>{for(const t of e.changedTouches)finish('t'+t.identifier,true)});
-    const select=item.querySelector('.js-select');
-    state.directory.forEach(d=>{const o=document.createElement('option');o.value=d.key;o.textContent=d.name+(d.previewOnly?' (ทดสอบ)':'');select.append(o)});
-    if(!state.directory.some(d=>d.key===r.key)){const o=document.createElement('option');o.value=r.key;o.textContent='รายการไม่อยู่ในฐานข้อมูล: '+r.key;select.append(o)}
-    select.value=r.key;
-    select.onchange=()=>{r.key=select.value;if(state.directory.find(d=>d.key===r.key)?.previewOnly)r.enabled=false;status('แก้ไขแล้ว — กรุณาบันทึกตารางเวลา');render();};
-    item.querySelector('.js-time').onchange=e=>{r.time=e.target.value;status('แก้ไขแล้ว — กรุณาบันทึกตารางเวลา');render();};
-    item.querySelector('.js-enabled').disabled=!!current?.previewOnly;item.querySelector('.js-enabled').onchange=e=>{r.enabled=e.target.checked;status('แก้ไขแล้ว — กรุณาบันทึกตารางเวลา');render();};
-    const fRow=item.querySelector('.formula-row');
-    [[1,'V.1 ชมพู','f1'],[2,'V.2 ฟ้า','f2'],[3,'V.3 ม่วง','f3']].forEach(([f,label,cls])=>{
-      const wrap=document.createElement('label');wrap.className='formula-option '+cls;
-      const c=document.createElement('input');c.type='checkbox';c.checked=r.formulas.includes(f);
-      c.onchange=()=>{r.formulas=c.checked?[...new Set([...r.formulas,f])].sort():r.formulas.filter(x=>x!==f);if(!r.formulas.length){r.formulas=[f];c.checked=true;status('ต้องเลือกอย่างน้อย 1 สูตร');}else status('แก้ไขแล้ว — กรุณาบันทึกตารางเวลา');render();};
-      wrap.append(c,label);fRow.append(wrap);
-    });
-    item.querySelector('.js-all').onclick=()=>{r.formulas=[1,2,3];status('เลือกครบทั้ง 3 สูตรแล้ว');render();};
-    item.querySelector('.js-up').onclick=()=>moveRow(i,-1);
-    item.querySelector('.js-down').onclick=()=>moveRow(i,1);
-    item.querySelector('.js-up').disabled=i===0;
-    item.querySelector('.js-down').disabled=i===state.rows.length-1;
-    item.querySelector('.js-preview').onclick=()=>{if(!r.formulas.length){status('กรุณาเลือกอย่างน้อย 1 สูตร');return;}showPreview(r.key,[...r.formulas]);};
-    item.querySelector('.js-delete').onclick=()=>{state.rows.splice(i,1);if(state.openIndex===i)state.openIndex=null;status('ลบรายการแล้ว — กรุณาบันทึกตารางเวลา');render();};
-    const helper=item.querySelector('.js-helper');
-    const market=state.directory.find(d=>d.key===r.key);
-    const helperLines=[];if(market?.previewOnly)helperLines.push('ผลหวย.com — รอตรวจสอบและยืนยันก่อนเปิดส่ง');
-    if(market?.normalStock){helperLines.push(market.market?'ปฏิทินตลาดอัตโนมัติ: '+market.market+' · ไม่ต้องกรอกวันหยุด':'ยังไม่รองรับปฏิทินตลาดรายการนี้ — งดส่ง');}
-    const last=state.last[r.key]; if(last)helperLines.push(last.time+' — '+last.status);
-    helper.textContent=helperLines.join(' · ');
-    rows.append(item);
-  });
+ const rows=el('rows');rows.replaceChildren();const total=state.rows.length,enabled=state.rows.filter(r=>r.enabled).length;
+ const eligible=state.rows.filter(r=>!state.directory.find(d=>d.key===r.key)?.previewOnly);
+ el('mode').textContent=(state.active?'SMART AUTO เปิด':'ตัวตั้งเวลา Telegram ยังไม่เปิด')+' · เปิดส่ง '+enabled+'/'+total;
+ el('schedule-count').textContent=`ทั้งหมด ${total} รายการ · เปิด ${enabled} · ปิด ${total-enabled}`;
+ el('tg-enable').disabled=eligible.every(r=>r.enabled);el('tg-disable').disabled=!enabled;syncBulk();
+ if(!total){rows.textContent='ยังไม่มีรายการ';return;}
+ const table=document.createElement('table');table.className='v10-table';table.setAttribute('aria-label','ตาราง Telegram AUTO');const head=table.createTHead().insertRow();
+ for(const [title,cls] of [['เวลา','time'],['ชื่อรายการ','name'],['สูตร','formulas'],['เปิดส่ง','status'],['จัดการ','delete']]){const th=document.createElement('th');th.scope='col';th.className='v10-col-'+cls;th.textContent=title;head.append(th);}
+ const body=table.createTBody(),dirty=()=>status('แก้ไขแล้ว — กรุณาบันทึกตารางเวลา');
+ for(const r of state.rows){r.formulas=r.formulas??[1,3];const current=state.directory.find(d=>d.key===r.key),tr=body.insertRow();
+ const time=document.createElement('input');time.type='time';time.value=r.time;time.setAttribute('aria-label','เวลาส่ง');time.onchange=()=>{r.time=time.value;dirty();};tr.insertCell().append(time);
+ const sel=document.createElement('select');sel.setAttribute('aria-label','ชื่อรายการ');for(const d of state.directory){const o=document.createElement('option');o.value=d.key;o.textContent=d.name;o.disabled=d.key!==r.key&&state.rows.some(x=>x.key===d.key);sel.append(o);}if(!current){const o=document.createElement('option');o.value=r.key;o.textContent=r.key;sel.append(o);}sel.value=r.key;sel.onchange=()=>{r.key=sel.value;if(state.directory.find(d=>d.key===r.key)?.previewOnly)r.enabled=false;dirty();render();};tr.insertCell().append(sel);
+ const fs=document.createElement('div');fs.className='v10-choice';tr.insertCell().append(fs);if(r.key==='hanoi-opening')fs.textContent='ใบเปิด · สูตรเฉพาะ';else for(const f of [1,2,3]){const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=r.formulas.includes(f);c.onchange=()=>{const next=c.checked?[...new Set([...r.formulas,f])].sort():r.formulas.filter(x=>x!==f);if(!next.length){c.checked=true;status('ต้องเลือกอย่างน้อย 1 สูตร');return;}r.formulas=next;dirty();};label.append('V.'+f,c);fs.append(label);}
+ const toggle=document.createElement('input');toggle.type='checkbox';toggle.className='v10-switch';toggle.checked=r.enabled;toggle.disabled=!!current?.previewOnly;toggle.setAttribute('role','switch');toggle.setAttribute('aria-label','เปิดส่งรายการ');toggle.onchange=()=>{r.enabled=toggle.checked;dirty();render();};tr.insertCell().append(toggle);
+ const actions=tr.insertCell();const preview=document.createElement('button');preview.type='button';preview.textContent='ดู';preview.title='ดูตัวอย่างข้อความ';preview.onclick=()=>showPreview(r.key,[...r.formulas]);const del=document.createElement('button');del.type='button';del.className='v10-delete';del.textContent='ลบ';del.onclick=()=>{if(!confirm('ลบรายการนี้จากฉบับร่าง?'))return;state.rows=state.rows.filter(x=>x!==r);dirty();render();};actions.append(preview,' ',del);
+ const last=state.last[r.key];if(last)tr.title=last.time+' — '+last.status;
+ }
+ rows.append(table);
 }
+el('tg-enable').onclick=()=>{if(!state||el('save').disabled)return;state.rows.forEach(r=>{r.enabled=!state.directory.find(d=>d.key===r.key)?.previewOnly;});render();status('เปิดรายการที่อนุญาตแล้ว — กรุณาบันทึกตารางเวลา');};
+el('tg-disable').onclick=()=>{if(!state||el('save').disabled)return;state.rows.forEach(r=>r.enabled=false);render();status('ปิดทุกรายการแล้ว — กรุณาบันทึกตารางเวลา');};
 async function loadState(){status('กำลังเชื่อมต่อ...');try{state=await api('state');if(!state||![5,6].includes(Number(state.version))||!Array.isArray(state.directory)||!Array.isArray(state.rows))throw Error('Backend ไม่รองรับหรือข้อมูลไม่ครบ');state.last=state.last||{};state.openIndex=null;render();el('panel').hidden=false;status('เชื่อมต่อสำเร็จ');}catch(e){status(e.message);}}
 const bulkIds=['bulk-f1','bulk-f2','bulk-f3'];
 const bulkSelected=()=>bulkIds.flatMap((id,i)=>el(id).checked?[i+1]:[]);
 function syncBulk(){el('bulk-save').disabled=!state?.rows?.length||!bulkSelected().length||el('save').disabled;}
 for(const id of bulkIds)el(id).onchange=syncBulk;
-el('bulk-save').onclick=async()=>{
-  const formulas=bulkSelected();if(!state?.rows?.length||!formulas.length||el('save').disabled)return;
-  const label=formulas.map(f=>'V.'+f).join(' / ');
-  if(!confirm('บันทึก '+label+' ให้ทั้ง '+state.rows.length+' รายการ? เวลาและสถานะเปิด–ปิดจะไม่เปลี่ยนจากค่าปัจจุบัน และการแก้ไขตารางที่ค้างอยู่จะถูกบันทึกด้วย'))return;
-  state.rows.forEach(r=>{r.formulas=[...formulas]});render();await saveSchedule();
-};
+el('bulk-save').onclick=()=>{const formulas=bulkSelected();if(!state?.rows?.length||!formulas.length||el('save').disabled)return;state.rows.forEach(r=>{if(r.key!=='hanoi-opening')r.formulas=[...formulas];});render();status('นำสูตรไปใช้แล้ว — กรุณาบันทึกตารางเวลา');};
 const addLotteryDialog=el('add-lottery-dialog');
 const addLotteryFormulas=()=>[1,2,3].filter(f=>el('add-lottery-f'+f).checked);
 function closeAddLottery(){if(addLotteryDialog.open)addLotteryDialog.close();}
@@ -1595,7 +1510,7 @@ root.append(orderCss);
 const orderButton=document.createElement('button');orderButton.type='button';orderButton.className='btn soft';orderButton.textContent='☰ จัดลำดับรายการ';el('rows').before(orderButton);
 // V6.17 TG: multi-time draft, one explicit save.
 const groupTimeDialog=document.createElement('dialog');groupTimeDialog.id='group-time-dialog';groupTimeDialog.setAttribute('aria-label','จัดกลุ่มเวลา');
-groupTimeDialog.innerHTML=`<header class="preview-head"><strong>จัดกลุ่มเวลา AUTO</strong><button type="button" class="btn" id="gt-close">×</button></header><p class="subnote">เลือกเวลา แล้วติ๊กรายชื่อเพื่อย้ายเข้ากลุ่มทันที จัดให้ครบก่อนบันทึกครั้งเดียว</p><div class="gt-tools"><label>เวลาส่ง <input class="input" type="time" id="gt-time" value="08:00"></label><input class="input" type="search" id="gt-search" placeholder="ค้นหาชื่อหวย..."></div><div class="gt-tools"><button class="btn soft" id="gt-all" type="button">เลือกทั้งหมดที่ค้นพบ</button><button class="btn" id="gt-reset" type="button">ล้างกลุ่มทั้งหมด</button></div><div id="gt-summary" role="status"></div><div class="gt-columns"><section><strong>ยังไม่ได้จัดกลุ่ม</strong><div id="gt-list"></div></section><section><strong>กลุ่มเวลาที่จัดแล้ว (ฉบับร่าง)</strong><div id="gt-groups"></div></section></div><p id="gt-error" role="status" aria-live="polite"></p><footer class="gt-tools"><button class="btn" id="gt-cancel" type="button">ยกเลิก</button><button class="btn primary" id="gt-save" type="button">บันทึกเวลาทั้งหมด</button></footer>`;
+groupTimeDialog.innerHTML=`<header class="preview-head"><strong>จัดกลุ่มเวลา AUTO</strong><button type="button" class="btn" id="gt-close">×</button></header><p class="subnote">เลือกเวลา แล้วติ๊กรายชื่อเพื่อย้ายเข้ากลุ่มทันที จัดให้ครบก่อนนำไปใช้ แล้วบันทึกตารางด้านบนครั้งเดียว</p><div class="gt-tools"><label>เวลาส่ง <input class="input" type="time" id="gt-time" value="08:00"></label><input class="input" type="search" id="gt-search" placeholder="ค้นหาชื่อหวย..."></div><div class="gt-tools"><button class="btn soft" id="gt-all" type="button">เลือกทั้งหมดที่ค้นพบ</button><button class="btn" id="gt-reset" type="button">ล้างกลุ่มทั้งหมด</button></div><div id="gt-summary" role="status"></div><div class="gt-columns"><section><strong>ยังไม่ได้จัดกลุ่ม</strong><div id="gt-list"></div></section><section><strong>กลุ่มเวลาที่จัดแล้ว (ฉบับร่าง)</strong><div id="gt-groups"></div></section></div><p id="gt-error" role="status" aria-live="polite"></p><footer class="gt-tools"><button class="btn" id="gt-cancel" type="button">ยกเลิก</button><button class="btn primary" id="gt-save" type="button">บันทึกเวลาทั้งหมด</button></footer>`;
 root.append(groupTimeDialog);const gtCss=document.createElement('style');gtCss.textContent=`#group-time-dialog{box-sizing:border-box;width:min(940px,96vw);max-height:92dvh;padding:18px;border:1px solid #94a3b655;border-radius:18px;background:var(--card,#fff);color:inherit;margin:auto;overflow:auto}#group-time-dialog[open]{display:flex;flex-direction:column;gap:12px}#group-time-dialog::backdrop{background:#07132299;backdrop-filter:blur(3px)}.gt-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}.gt-columns section{min-width:0;border:1px solid #94a3b655;border-radius:12px;padding:10px}.gt-columns section>strong{display:block;margin-bottom:10px}#gt-list,#gt-groups{max-height:48dvh;overflow:auto;display:grid;gap:6px;align-content:start}.gt-row{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #94a3b655;border-radius:8px}.gt-row span{flex:1;overflow-wrap:anywhere}.gt-row small{white-space:nowrap;opacity:.7}.gt-group{border:1px solid #16a34a88;border-radius:10px;padding:8px;display:grid;gap:5px}.gt-group strong{color:#16a34a}.gt-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.gt-tools label{display:flex;gap:8px;align-items:center}#group-time-dialog input[type=checkbox]{appearance:auto!important;width:18px!important;height:18px!important;min-height:0!important;margin:0!important;accent-color:#229ed9}#gt-error{margin:0;font-size:13px;color:#b45309}#group-time-dialog footer{justify-content:flex-end}@media(max-width:600px){.gt-columns{grid-template-columns:1fr}#gt-list,#gt-groups{max-height:30dvh}}`;root.append(gtCss);
 const gtButton=document.createElement('button');gtButton.type='button';gtButton.className='btn soft';gtButton.textContent='ตั้งเวลากลุ่ม';orderButton.after(gtButton);const smartOrderBar=document.createElement('div');smartOrderBar.className='smart-order-bar';orderButton.before(smartOrderBar);smartOrderBar.append(orderButton,gtButton);orderButton.innerHTML='<svg class="smart-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg><span>จัดลำดับรายการ</span>';gtButton.innerHTML='<svg class="smart-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>จัดกลุ่มเวลา</span>';
 let gtBusy=false,gtRows=[],gtDraft=new Map(),gtLastTime='08:00';const gtName=r=>state.directory.find(d=>d.key===r.key)?.name||r.key;
@@ -1603,9 +1518,9 @@ function gtValid(t){return /^([01]\d|2[0-3]):[0-5]\d$/.test(t);}
 function gtMatches(){const q=el('gt-search').value.trim().toLocaleLowerCase();return gtRows.filter(r=>!gtDraft.has(r.key)&&gtName(r).toLocaleLowerCase().includes(q));}
 function gtRender(){const list=el('gt-list'),groups=el('gt-groups'),target=el('gt-time').value;list.replaceChildren();groups.replaceChildren();for(const r of gtMatches()){const row=document.createElement('label');row.className='gt-row';const cb=document.createElement('input');cb.type='checkbox';cb.disabled=gtBusy||!gtValid(target);const name=document.createElement('span');name.textContent=gtName(r);const old=document.createElement('small');old.textContent=r.time;row.append(cb,name,old);cb.onchange=()=>{if(cb.checked&&!gtBusy&&gtValid(target)){gtDraft.set(r.key,target);gtRender();}};list.append(row);}if(!list.children.length)list.textContent='ไม่มีรายการที่ยังไม่ได้จัดตรงกับการค้นหา';const map=new Map();for(const r of gtRows){if(!gtDraft.has(r.key))continue;const t=gtDraft.get(r.key);if(!map.has(t))map.set(t,[]);map.get(t).push(r);}for(const [t,items] of [...map].sort((a,b)=>a[0].localeCompare(b[0]))){const group=document.createElement('div');group.className='gt-group';const heading=document.createElement('strong');heading.textContent=t+' น. · '+items.length+' รายการ';group.append(heading);for(const r of items){const row=document.createElement('div');row.className='gt-row';const name=document.createElement('span');name.textContent=gtName(r);const remove=document.createElement('button');remove.type='button';remove.className='btn';remove.textContent='×';remove.title='นำกลับไปเลือกใหม่';remove.disabled=gtBusy;remove.onclick=()=>{gtDraft.delete(r.key);gtRender();};row.append(name,remove);group.append(row);}groups.append(group);}if(!groups.children.length)groups.textContent='ยังไม่มีกลุ่มเวลา';el('gt-summary').textContent='จัดแล้ว '+gtDraft.size+' / '+gtRows.length+' รายการ · ยังไม่ได้จัด '+(gtRows.length-gtDraft.size);for(const id of ['gt-time','gt-search','gt-all','gt-reset','gt-close','gt-cancel'])el(id).disabled=gtBusy;el('gt-all').disabled=gtBusy||!gtValid(target)||!gtMatches().length;el('gt-reset').disabled=gtBusy||!gtDraft.size;el('gt-save').disabled=gtBusy||!gtDraft.size;}
 function gtClose(){if(gtBusy)return;if(gtDraft.size&&!confirm('ยกเลิกฉบับร่างทั้งหมด? เวลาที่บันทึกเดิมจะไม่เปลี่ยน'))return;gtDraft.clear();if(groupTimeDialog.open)groupTimeDialog.close();}
-gtButton.onclick=async()=>{if(!state||gtBusy||el('save').disabled)return;gtBusy=true;gtButton.disabled=true;try{const fresh=await api('state');if(!Array.isArray(fresh.rows))throw Error('ข้อมูลตารางไม่ครบ');gtRows=fresh.rows;gtDraft=new Map();el('gt-search').value='';el('gt-time').value=gtLastTime;el('gt-error').textContent='';groupTimeDialog.showModal();}catch(e){status('โหลดตั้งเวลากลุ่มไม่สำเร็จ: '+e.message);}finally{gtBusy=false;gtButton.disabled=false;gtRender();}};
+gtButton.onclick=()=>{if(!state||gtBusy||el('save').disabled)return;gtRows=state.rows.slice();gtDraft=new Map();el('gt-search').value='';el('gt-time').value=gtLastTime;el('gt-error').textContent='';groupTimeDialog.showModal();gtRender();};
 el('gt-search').oninput=gtRender;el('gt-time').oninput=()=>{gtLastTime=el('gt-time').value;gtRender();};el('gt-all').onclick=()=>{const t=el('gt-time').value;if(!gtBusy&&gtValid(t)){gtMatches().forEach(r=>gtDraft.set(r.key,t));gtRender();}};el('gt-reset').onclick=()=>{if(!gtBusy&&confirm('ล้างกลุ่มฉบับร่างทั้งหมด? เวลาที่บันทึกเดิมไม่เปลี่ยน')){gtDraft.clear();gtRender();}};el('gt-close').onclick=gtClose;el('gt-cancel').onclick=gtClose;groupTimeDialog.addEventListener('cancel',e=>{e.preventDefault();gtClose();});
-el('gt-save').onclick=async()=>{if(gtBusy||!gtDraft.size||el('save').disabled)return;const draft=new Map(gtDraft);gtBusy=true;el('save').disabled=true;gtRender();el('gt-error').textContent='กำลังบันทึก...';try{const fresh=await api('state');if(!Array.isArray(fresh.rows)||[...draft].some(([k,t])=>!gtValid(t)||!fresh.rows.some(r=>r.key===k)||fresh.rows.find(r=>r.key===k).time!==gtRows.find(r=>r.key===k)?.time))throw Error('ข้อมูลเวลาเปลี่ยนจากเดิม กรุณาปิดแล้วเปิดใหม่');const rows=fresh.rows.map(r=>draft.has(r.key)?{...r,time:draft.get(r.key)}:r);await api('save',{rows});const check=await api('state');if(!Array.isArray(check.rows)||rows.length!==check.rows.length||rows.some((r,i)=>{const x=check.rows[i];return !x||x.key!==r.key||x.time!==r.time||x.enabled!==r.enabled||JSON.stringify(x.formulas)!==JSON.stringify(r.formulas);}))throw Error('ยังยืนยันการบันทึกไม่ได้ กรุณาตรวจสอบตารางก่อนลองใหม่');state.rows.forEach(r=>{if(draft.has(r.key))r.time=draft.get(r.key);});gtDraft.clear();gtRows=check.rows;render();status('บันทึกเวลาทั้งหมดสำเร็จ '+draft.size+' รายการ');groupTimeDialog.close();}catch(e){el('gt-error').textContent=e.message;}finally{gtBusy=false;el('save').disabled=false;syncBulk();gtRender();}};
+el('gt-save').textContent='นำไปใช้';el('gt-save').onclick=()=>{if(gtBusy||!gtDraft.size||el('save').disabled)return;for(const r of state.rows)if(gtDraft.has(r.key))r.time=gtDraft.get(r.key);gtDraft.clear();groupTimeDialog.close();render();status('จัดกลุ่มเวลาแล้ว — กรุณาบันทึกตารางเวลา');};
 window.addEventListener('bn-tg-admin-invalidated',()=>{gtDraft.clear();if(groupTimeDialog.open)groupTimeDialog.close();});
 
 let orderDraft=[],orderSelected=new Set(),orderBusy=false,orderGesture=null;
@@ -1626,7 +1541,7 @@ el('ord-all').onchange=e=>{orderSelected=new Set(e.target.checked?orderDraft:[])
 function orderStep(dir){if(!orderSelected.size)return;const a=orderDraft.slice();if(dir<0){for(let i=1;i<a.length;i++)if(orderSelected.has(a[i])&&!orderSelected.has(a[i-1]))[a[i-1],a[i]]=[a[i],a[i-1]];}else{for(let i=a.length-2;i>=0;i--)if(orderSelected.has(a[i])&&!orderSelected.has(a[i+1]))[a[i],a[i+1]]=[a[i+1],a[i]];}orderDraft=a;orderRender();}
 el('ord-up').onclick=()=>orderStep(-1);el('ord-down').onclick=()=>orderStep(1);
 function closeOrder(){if(!orderBusy&&!orderGesture)orderDialog.close();}el('ord-close').onclick=closeOrder;el('ord-cancel').onclick=closeOrder;orderDialog.addEventListener('cancel',e=>{e.preventDefault();closeOrder();});
-el('ord-save').onclick=async()=>{if(orderBusy||orderGesture||!state||el('save').disabled)return;if(!confirm('บันทึกลำดับใหม่พร้อมการแก้ไขตารางที่ค้างอยู่? ไม่เปลี่ยนเวลาหรือสถานะเปิด–ปิดจากค่าปัจจุบัน'))return;orderBusy=true;orderSync();const previous=state.rows;const opened=previous[state.openIndex];state.rows=orderDraft.slice();state.openIndex=opened?state.rows.indexOf(opened):null;try{const ok=await saveSchedule();if(ok){render();orderDialog.close();}else{state.rows=previous;state.openIndex=opened?previous.indexOf(opened):null;render();alert('บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง');}}finally{orderBusy=false;orderSync();}};
+el('ord-save').textContent='นำไปใช้';el('ord-save').onclick=()=>{if(orderBusy||orderGesture||!state||el('save').disabled)return;state.rows=orderDraft.slice();render();orderDialog.close();status('จัดลำดับแล้ว — กรุณาบันทึกตารางเวลา');};
 
 el('save').onclick=saveSchedule;
 loadState();
