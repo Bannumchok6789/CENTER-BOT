@@ -688,20 +688,24 @@ html #siteApp .workspace-nav .nav-footer #logoutBtn{border-color:color-mix(in sr
 #ops-groups-section button.lg-switch:disabled{opacity:.5;cursor:not-allowed}
 #ops-groups-section button.lg-switch:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}
 </style>
-<link rel="icon" type="image/png" sizes="64x64" href="./favicon-emoji.png?v=11.23">
-</head>
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon-emoji.png?v=11.24">
+<style id="bnLoginPinV1124">
+#loginGate .bn-pin-entry{display:block;width:100%;max-width:260px;margin:12px auto 16px!important;text-align:center!important;letter-spacing:.55em;font-size:25px!important;padding:8px 5px 8px 18px!important;box-sizing:border-box;border-radius:14px!important;}
+#loginGate .bn-pin-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:250px;margin:0 auto 12px;}
+#loginGate .bn-pin-keypad button{font:600 22px system-ui,sans-serif!important;color:var(--smart-ink,#172331)!important;background:var(--smart-soft,#e7edf4)!important;border:1px solid var(--smart-border,#d5dee9)!important;border-radius:14px!important;min-width:0!important;width:100%!important;height:46px!important;padding:0!important;margin:0!important;cursor:pointer;box-shadow:none!important;}
+#loginGate .bn-pin-keypad button:disabled{opacity:.5;cursor:wait}#loginGate .bn-pin-keypad button:active{opacity:.7}#loginGate .bn-pin-keypad button:focus-visible{outline:2px solid #64748b;outline-offset:2px}
+#loginGate .bn-pin-caption{font-size:13px;color:var(--smart-muted,#526174);margin:8px 0;text-align:center}#loginGate .bn-pin-brand{font-weight:700;font-size:clamp(20px,5vw,27px);color:var(--smart-ink,#172331);margin:0 0 5px;line-height:1.2}#loginGate .bn-pin-foot{font-size:11px;color:var(--smart-muted,#526174);margin:8px 0 0}#loginGate .bn-pin-action{min-height:42px!important;max-width:250px;margin:0 auto!important;width:100%!important;display:block!important}#loginGate .bn-pin-error{min-height:20px;color:#b42318!important;margin:8px 0 0;font-size:13px}#loginGate .bn-pin-label{display:block;text-align:center!important;font-size:14px;font-weight:600;margin:0 auto 6px!important}
+@media(max-height:650px){#loginGate .bn-pin-keypad button{height:39px!important}#loginGate .bn-pin-keypad{gap:5px}#loginGate .bn-pin-entry{margin:5px auto 8px!important}}
+</style></head>
 <body><main class="container login-panel" id="loginGate" aria-label="เข้าสู่ระบบ">
   <div class="glass-logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M7 23 24 8l17 15M12 21v19h24V21" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="24" width="10" height="10" rx="1" fill="currentColor"/></svg></div><h1 class="login-brand">SMART BOT CENTER</h1>
   <p class="login-heading">บ้านนำโชค 6789</p>
-  <p class="login-sub">เข้าสู่ระบบจัดการ LINE</p>
-  <form id="loginForm" autocomplete="on">
-    <label for="loginUsername">ชื่อผู้ใช้ (User)</label>
-    <input class="login-field" id="loginUsername" name="username" type="text" required autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="ชื่อผู้ใช้">
-    <label for="loginPassword">รหัสผ่าน (Password)</label>
-    <input class="login-field" id="loginPassword" name="password" type="password" required autocomplete="current-password" placeholder="กรอกรหัสผ่าน">
+  <p class="login-sub">เข้าสู่ระบบจัดการ LINE และ Telegram</p>
+  <form id="loginForm" autocomplete="off">
+<label class="bn-pin-label" for="loginPassword">กรอกรหัส PIN 6 หลัก</label><input class="login-field bn-pin-entry" id="loginPassword" name="pin" type="password" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" aria-label="PIN 6 หลัก" placeholder="••••••"><div class="bn-pin-keypad" aria-label="แป้นตัวเลข PIN"><button type="button" data-bn-pin="1">1</button><button type="button" data-bn-pin="2">2</button><button type="button" data-bn-pin="3">3</button><button type="button" data-bn-pin="4">4</button><button type="button" data-bn-pin="5">5</button><button type="button" data-bn-pin="6">6</button><button type="button" data-bn-pin="7">7</button><button type="button" data-bn-pin="8">8</button><button type="button" data-bn-pin="9">9</button><button type="button" data-bn-pin="clear" aria-label="ล้างรหัส">C</button><button type="button" data-bn-pin="0">0</button><button type="button" data-bn-pin="delete" aria-label="ลบตัวเลข">⌫</button></div>
     <label for="adminRemember" style="display:flex;align-items:center;justify-content:flex-start;gap:8px;margin:12px 0;text-align:left;font-size:13px;line-height:1.5;min-height:28px;cursor:pointer"><input type="checkbox" id="adminRemember" style="appearance:auto!important;-webkit-appearance:checkbox!important;width:16px!important;height:16px!important;min-width:16px!important;min-height:16px!important;max-width:16px!important;max-height:16px!important;flex:0 0 16px!important;padding:0!important;margin:0!important;box-shadow:none!important;accent-color:#06C755;cursor:pointer"> จดจำการเข้าสู่ระบบ 7 วัน (เฉพาะเครื่องส่วนตัว)</label>
-    <button type="submit" class="login-submit" id="loginSubmit">เข้าสู่ระบบ</button>
-    <p class="login-error" id="loginError" role="alert" aria-live="polite"></p>
+    <button type="submit" class="login-submit bn-pin-action" id="loginSubmit">เข้าสู่ระบบ</button>
+    <p class="login-error bn-pin-error" id="loginError" role="alert" aria-live="polite"></p>
   </form>
 <p class="login-foot">BANNUMCHOK 6789 · LINE MANAGEMENT</p>
 </main>
@@ -709,10 +713,10 @@ html #siteApp .workspace-nav .nav-footer #logoutBtn{border-color:color-mix(in sr
 /* Server-validated admin session. No embedded password or password hash. */
 (()=>{
  const endpoint='https://bannumchok6789-line.potae-crazy.workers.dev/admin', key='BN_LINE_ADMIN_SESSION_V197';
- const gate=document.getElementById('loginGate'),app=document.getElementById('siteApp'),form=document.getElementById('loginForm'),error=document.getElementById('loginError'),user=document.getElementById('loginUsername'),password=document.getElementById('loginPassword'),submit=document.getElementById('loginSubmit');
+ const gate=document.getElementById('loginGate'),app=document.getElementById('siteApp'),form=document.getElementById('loginForm'),error=document.getElementById('loginError'),password=document.getElementById('loginPassword'),submit=document.getElementById('loginSubmit');
  let token='',epoch=0;
  function clear(){for(const store of [localStorage,sessionStorage])try{store.removeItem(key)}catch{};}
- function show(ok){gate.hidden=ok;app.hidden=!ok;password.value='';if(!ok)user.value='admin';}
+ function show(ok){gate.hidden=ok;app.hidden=!ok;password.value='';}
  async function request(action,extra={},auth=token){const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',...(auth?{'Authorization':'Bearer '+auth}:{})},body:JSON.stringify({action,...extra}),cache:'no-store',credentials:'omit'});const d=await r.json();if(!r.ok||!d.ok){const e=Error(d.error||'เชื่อมต่อไม่สำเร็จ');e.status=r.status;throw e;}return d.result;}
  function invalidate(message){epoch++;localLock('line');localLock('tg');token='';clear();window.dispatchEvent(new Event('bn-line-admin-invalidated'));show(false);error.textContent=message||'';}
  async function logout(){const old=token;invalidate('');if(old)try{await request('logout',{},old)}catch{error.textContent='ออกจากเครื่องนี้แล้ว แต่ยกเลิกเซสชันบนเซิร์ฟเวอร์ไม่สำเร็จ';}}
@@ -729,8 +733,8 @@ html #siteApp .workspace-nav .nav-footer #logoutBtn{border-color:color-mix(in sr
  function makeApi(platform){return {async api(action,extra={}){const t=token,g=grants[platform],n=grantEpoch[platform];try{const v=await managedRequest(platform,action,extra,t,g);if(t!==token||n!==grantEpoch[platform])throw Error('หน้าจัดการถูกล็อก');return v;}catch(e){if(t===token&&n===grantEpoch[platform]){if(e.status===401)invalidate(e.message);else if(e.status===403)expire(platform);}throw e;}},async unlock(pin){const n=++grantEpoch[platform],t=token;try{const v=await managedRequest(platform,'pin_unlock',{pin},t,'');if(n!==grantEpoch[platform]||t!==token){await managedRequest(platform,'pin_lock',{},t,v.token).catch(()=>{});return false;}grants[platform]=v.token;return true;}catch(e){if(e.status===401&&t===token)invalidate(e.message);throw e;}},lock(){localLock(platform);},logout};}
  window.bnLineAdmin=makeApi('line');window.bnTgShared=makeApi('tg');window.bnTgAdmin=window.bnTgShared;
 
- user.value='admin';show(false);
- form.addEventListener('submit',async e=>{e.preventDefault();if(submit.disabled)return;submit.disabled=true;error.textContent='';const n=++epoch;try{const remember=document.getElementById('adminRemember').checked;const v=await request('login',{username:user.value,password:password.value,remember},'');if(n!==epoch)return;token=v.token;clear();try{(remember?localStorage:sessionStorage).setItem(key,token)}catch{};show(true);}catch(e){if(n===epoch){error.textContent=e.message;password.value='';}}finally{submit.disabled=false;}});
+ show(false);
+ form.addEventListener('submit',async e=>{e.preventDefault();if(submit.disabled||!/^\d{6}$/.test(password.value))return;submit.disabled=true;error.textContent='';const n=++epoch;try{const remember=document.getElementById('adminRemember').checked;const v=await request('login',{pin:password.value,remember},'');if(n!==epoch)return;token=v.token;clear();try{(remember?localStorage:sessionStorage).setItem(key,token)}catch{};show(true);}catch(e){if(n===epoch){error.textContent=e.message;password.value='';}}finally{submit.disabled=false;}});
  document.getElementById('logoutBtn').addEventListener('click',logout);
  window.addEventListener('storage',e=>{if(e.key===key&&e.oldValue===token&&e.newValue!==token)invalidate('ออกจากระบบแล้ว');});
  async function verify(){if(!token)return;const t=token,n=epoch;try{await request('session',{},t);if(n===epoch)show(true);}catch(e){if(n===epoch){if(e.status===401)invalidate(e.message);else{show(false);error.textContent='ตรวจสอบเซสชันไม่สำเร็จ กรุณาเข้าสู่ระบบใหม่';}}}}
@@ -1635,4 +1639,4 @@ html #siteApp .workspace-brand-block .bn-theme-open:hover{border-color:var(--sma
 html #siteApp .workspace-nav .nav-footer{border-top:0!important;box-shadow:none!important;padding-top:0!important;margin-top:12px!important;}html #siteApp .workspace-nav .nav-footer::before,html #siteApp .workspace-nav .nav-footer::after{display:none!important;}
 html #siteApp .workspace-nav nav a.reset{background:linear-gradient(160deg,var(--smart-card),color-mix(in srgb,var(--smart-card) 87%,var(--smart-accent)))!important;border-color:var(--smart-border)!important;color:var(--smart-ink)!important;}html #siteApp .workspace-nav nav a.reset[aria-current=page]{border-color:var(--smart-accent)!important;}html #siteApp .workspace-nav nav a.reset .nav-icon{background:color-mix(in srgb,var(--smart-card) 82%,var(--smart-accent))!important;color:var(--smart-ink)!important;}
 </style>
-</body></html>
+<script id="bnLoginPinLogicV1124">(()=>{const gate=document.getElementById('loginGate'),form=document.getElementById('loginForm'),pin=document.getElementById('loginPassword'),submit=document.getElementById('loginSubmit'),keys=[...gate.querySelectorAll('[data-bn-pin]')];let pending=false;function sync(){keys.forEach(k=>k.disabled=submit.disabled);pin.readOnly=submit.disabled;}function update(v){if(gate.hidden||submit.disabled||pending)return;pin.value=String(v).replace(/[^0-9]/g,'').slice(0,6);if(pin.value.length===6){pending=true;try{form.requestSubmit();}finally{pending=false;}}}pin.addEventListener('input',()=>update(pin.value));keys.forEach(k=>k.addEventListener('click',()=>{const v=k.dataset.bnPin;update(v==='clear'?'':v==='delete'?pin.value.slice(0,-1):pin.value+v);}));document.addEventListener('keydown',e=>{if(gate.hidden||submit.disabled||e.target===pin||e.target?.matches('input,textarea,select,[contenteditable=true]')||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[0-9]$/.test(e.key)){e.preventDefault();update(pin.value+e.key);}else if(e.key==='Backspace'||e.key==='Delete'){e.preventDefault();update(pin.value.slice(0,-1));}else if(e.key==='Escape'){update('');}});new MutationObserver(sync).observe(submit,{attributes:true,attributeFilter:['disabled']});new MutationObserver(sync).observe(gate,{attributes:true,attributeFilter:['hidden']});sync();})();</script></body></html>
