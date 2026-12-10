@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#075b40">
-<title>CENTERBOT | บ้านนำโชค 6789</title>
+<title>SMART-BOT | บ้านนำโชค 6789</title>
 <link id="bnSharedCss" rel="stylesheet" href="./shared/status.css?v=masterui2">
 <style id="bnSharedFallback" media="not all">
 /* ONE UI CORE: status palette, spacing and typography are shared by WEB, Monitor and Windows online viewer. */
@@ -83,8 +83,8 @@ html[data-theme=dark]{color-scheme:dark}
 </style>
 <script>{const css=document.getElementById("bnSharedCss"),fallback=document.getElementById("bnSharedFallback");const enable=()=>{fallback.media="all";};css.addEventListener("error",enable);css.addEventListener("load",()=>{fallback.media="not all";});window.addEventListener("DOMContentLoaded",()=>{if(!css.sheet)enable();});}</script>
 <script src="./shared/status.js?v=masterui2"></script>
-<link rel="icon" type="image/x-icon" href="./live-status/rc26-favicon.ico?v=rc15icon1">
-<link rel="icon" type="image/png" sizes="32x32" href="./live-status/rc26-icon-32.png?v=rc15icon1">
+
+
 <link rel="apple-touch-icon" sizes="180x180" href="./live-status/rc26-icon-180.png?v=rc15icon1">
 
 
@@ -688,6 +688,20 @@ html #siteApp .workspace-nav .nav-footer #logoutBtn{border-color:color-mix(in sr
 #ops-groups-section button.lg-switch:disabled{opacity:.5;cursor:not-allowed}
 #ops-groups-section button.lg-switch:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}
 </style>
+<style id="oa-alignment-v1121">
+.lg-compact-card .lg-permission-row {display:grid!important;grid-template-columns:minmax(0,1fr) repeat(4,34px) 48px 38px;gap:5px!important;align-items:center!important;}
+.lg-compact-card .lg-opening-placeholder {display:block;width:48px;height:28px;}
+@container (max-width: 330px) {
+ .lg-compact-card .lg-permission-row {grid-template-columns:repeat(4,34px) 48px 38px;justify-content:end;row-gap:5px!important;}
+ .lg-compact-card .lg-permission-title {grid-column:1/-1;justify-self:start;}
+}
+@container (max-width: 247px) {
+ .lg-compact-card .lg-permission-row {grid-template-columns:repeat(4,minmax(0,1fr)) 42px 38px;gap:3px!important;}
+ .lg-compact-card .lg-permission-row button {max-width:100%!important;min-width:0!important;}
+ .lg-compact-card .lg-opening-placeholder {width:100%;}
+}
+</style>
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon-emoji.png?v=11.22">
 </head>
 <body><main class="container login-panel" id="loginGate" aria-label="เข้าสู่ระบบ">
   <div class="glass-logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M7 23 24 8l17 15M12 21v19h24V21" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="24" width="10" height="10" rx="1" fill="currentColor"/></svg></div><h1 class="login-brand">SMART BOT CENTER</h1>
@@ -887,7 +901,7 @@ function renderLineGroupsV78(data){
  if(!data.groups.length)list.append(make('p','ยังไม่มีกลุ่มที่ลงทะเบียน','subnote'));
  for(const r of data.groups){
   const approved=r.status==='approved', reply=approved&&r.reply!==false;
-  const card=make('div','','lg-compact-card');card.style.cssText='border:1px solid var(--smart-border,#94a3b8);background:var(--smart-soft,transparent);border-radius:12px;padding:10px 12px;min-width:0;display:grid;gap:6px;box-sizing:border-box';
+  const card=make('div','','lg-compact-card');card.style.cssText='border:1px solid var(--smart-border,#94a3b8);background:var(--smart-soft,transparent);border-radius:12px;padding:10px 12px;min-width:0;display:grid;gap:6px;box-sizing:border-box;container-type:inline-size';
   const changeGroup=async(op,formulas,enabled)=>{
    if(lineGroupsBusyV78)return;const change={op};if(formulas!==undefined)change.formulas=formulas;if(enabled!==undefined)change.enabled=enabled;
    if(op==='rename'){const name=prompt('ชื่อกลุ่ม',r.name);if(name===null)return;change.name=name;}
@@ -904,11 +918,11 @@ function renderLineGroupsV78(data){
   const meta=make('small','รหัส '+r.id.slice(-8)+(r.status==='pending'?' · รออนุมัติ':''),'subnote');meta.style.cssText='margin:0;font-size:11px';card.append(meta);
   const members=make('div','กำลังตรวจสอบจำนวนสมาชิก…','subnote');members.dataset.lineMemberId=r.id;members.dataset.groupStatus=r.status;members.style.cssText='font-size:12px;margin:0;overflow-wrap:anywhere';card.append(members);renderMemberV733(members);
   const section=(label,on,op,fs,formulaOp,disabled)=>{
-   const row=make('div','');row.style.cssText='display:flex!important;align-items:center!important;gap:5px!important;flex-wrap:wrap;padding:6px 0 0;border-top:1px solid var(--smart-border,#94a3b8);min-width:0';
-   const title=make('strong',label);title.style.cssText='font-size:12px;flex:1;min-width:80px';row.append(title);
+   const row=make('div','','lg-permission-row');row.style.cssText='padding:6px 0 0;border-top:1px solid var(--smart-border,#94a3b8);min-width:0';
+   const title=make('strong',label);title.className='lg-permission-title';title.style.cssText='font-size:12px;min-width:0;overflow-wrap:anywhere';row.append(title);
    for(const [f,c] of [[1,'#db2777'],[2,'#0284c7'],[3,'#9333ea'],[4,'#f97316']]){const chosen=fs.includes(f),btn=make('button','V.'+f);btn.type='button';btn.setAttribute('aria-pressed',String(chosen));btn.setAttribute('aria-label',label+' สูตร V.'+f);btn.style.cssText='width:34px!important;min-width:34px!important;height:28px!important;min-height:28px!important;padding:0!important;margin:0!important;border:1px solid '+c+'!important;border-radius:6px!important;background:'+(chosen?c:'transparent')+'!important;color:'+(chosen?'#fff':c)+'!important;font-size:11px!important;font-weight:700!important;flex:0 0 34px!important;cursor:pointer';btn.onclick=()=>changeGroup(formulaOp,chosen?fs.filter(x=>x!==f):[...fs,f]);row.append(btn);}
-   if(formulaOp!=='specific_formulas'){const opening=label==='ส่ง AUTO', chosen=opening?r.autoOpening:r.replyOpening;const ob=action('ใบเปิด',opening?'auto_opening':'reply_opening',()=>changeGroup(opening?'auto_opening':'reply_opening',undefined,!chosen));ob.setAttribute('aria-pressed',String(!!chosen));ob.style.cssText+=';border:1px solid #ca8a04!important;color:'+(chosen?'#fff':'#ca8a04')+'!important;background:'+(chosen?'#a16207':'transparent')+'!important';row.append(ob);}
-   const sw=make('button','');sw.type='button';sw.setAttribute('role','switch');sw.setAttribute('aria-checked',String(on));sw.setAttribute('aria-label',label+' '+r.name);sw.title=on?'เปิด':'ปิด';sw.disabled=disabled;sw.style.cssText='appearance:none!important;position:relative!important;flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:22px!important;min-height:22px!important;padding:0!important;margin:0 0 0 3px!important;border:0!important;border-radius:99px!important;background:'+(on?'#16a34a':'#64748b')+'!important;opacity:'+(disabled?'.5':'1')+';cursor:pointer';
+   if(formulaOp!=='specific_formulas'){const opening=label==='ส่ง AUTO', chosen=opening?r.autoOpening:r.replyOpening;const ob=action('ใบเปิด',opening?'auto_opening':'reply_opening',()=>changeGroup(opening?'auto_opening':'reply_opening',undefined,!chosen));ob.setAttribute('aria-pressed',String(!!chosen));ob.style.cssText+=';border:1px solid #ca8a04!important;color:'+(chosen?'#fff':'#ca8a04')+'!important;background:'+(chosen?'#a16207':'transparent')+'!important';ob.style.cssText+=';width:48px!important;min-width:48px!important;height:28px!important;padding:0!important;margin:0!important';row.append(ob);}else{const blank=make('span','','lg-opening-placeholder');blank.setAttribute('aria-hidden','true');row.append(blank);}
+   const sw=make('button','');sw.type='button';sw.setAttribute('role','switch');sw.setAttribute('aria-checked',String(on));sw.setAttribute('aria-label',label+' '+r.name);sw.title=on?'เปิด':'ปิด';sw.disabled=disabled;sw.style.cssText='appearance:none!important;position:relative!important;flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:22px!important;min-height:22px!important;padding:0!important;margin:0!important;border:0!important;border-radius:99px!important;background:'+(on?'#16a34a':'#64748b')+'!important;opacity:'+(disabled?'.5':'1')+';cursor:pointer';
    const knob=make('span','');knob.style.cssText='position:absolute!important;display:block!important;top:3px!important;left:'+(on?'19px':'3px')+'!important;width:16px!important;height:16px!important;border-radius:50%!important;background:#fff!important;pointer-events:none';sw.append(knob);sw.onclick=()=>changeGroup(op);row.append(sw);card.append(row);
   };
   const rf=Array.isArray(r.replyFormulas)?r.replyFormulas:(r.formulas||[1,2,3]),af=Array.isArray(r.autoFormulas)?r.autoFormulas:(r.formulas||[1,2,3]);
