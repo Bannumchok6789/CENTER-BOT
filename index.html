@@ -688,20 +688,7 @@ html #siteApp .workspace-nav .nav-footer #logoutBtn{border-color:color-mix(in sr
 #ops-groups-section button.lg-switch:disabled{opacity:.5;cursor:not-allowed}
 #ops-groups-section button.lg-switch:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}
 </style>
-<style id="oa-alignment-v1121">
-.lg-compact-card .lg-permission-row {display:grid!important;grid-template-columns:minmax(0,1fr) repeat(4,34px) 48px 38px;gap:5px!important;align-items:center!important;}
-.lg-compact-card .lg-opening-placeholder {display:block;width:48px;height:28px;}
-@container (max-width: 330px) {
- .lg-compact-card .lg-permission-row {grid-template-columns:repeat(4,34px) 48px 38px;justify-content:end;row-gap:5px!important;}
- .lg-compact-card .lg-permission-title {grid-column:1/-1;justify-self:start;}
-}
-@container (max-width: 247px) {
- .lg-compact-card .lg-permission-row {grid-template-columns:repeat(4,minmax(0,1fr)) 42px 38px;gap:3px!important;}
- .lg-compact-card .lg-permission-row button {max-width:100%!important;min-width:0!important;}
- .lg-compact-card .lg-opening-placeholder {width:100%;}
-}
-</style>
-<link rel="icon" type="image/png" sizes="64x64" href="./favicon-emoji.png?v=11.22">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon-emoji.png?v=11.23">
 </head>
 <body><main class="container login-panel" id="loginGate" aria-label="เข้าสู่ระบบ">
   <div class="glass-logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M7 23 24 8l17 15M12 21v19h24V21" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="24" width="10" height="10" rx="1" fill="currentColor"/></svg></div><h1 class="login-brand">SMART BOT CENTER</h1>
@@ -757,6 +744,16 @@ html #siteApp .workspace-nav .nav-footer #logoutBtn{border-color:color-mix(in sr
 const root=view.attachShadow({mode:'open'});
 root.innerHTML=`<style>
 ${window.bnManagementCSS}
+
+.lg-compact-card .lg-permission-row {display:grid!important;grid-template-columns:minmax(0,1fr) repeat(4,34px) 48px 38px;gap:3px!important;align-items:center!important;justify-content:stretch!important;}
+.lg-compact-card .lg-permission-title {white-space:nowrap;}
+.lg-compact-card .lg-opening-placeholder {display:block!important;width:100%;height:28px;}
+@container (max-width: 335px) {
+ .lg-compact-card .lg-permission-row {grid-template-columns:repeat(4,minmax(0,1fr)) 48px 38px;}
+ .lg-compact-card .lg-permission-title {grid-column:1/-1;justify-self:start;}
+ .lg-compact-card .lg-permission-row > button {width:100%!important;min-width:0!important;max-width:100%!important;}
+}
+
 .empty{padding:18px 14px;border:1px dashed #cbd5e1;border-radius:14px;background:#f8fafc;color:#64748b;text-align:center;font-size:13px}
 @media (max-width:760px){
   .hero{display:block}
