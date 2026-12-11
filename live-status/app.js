@@ -1,7 +1,7 @@
  'use strict';
 const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v;
 const desktopView=location.hostname==='127.0.0.1'&&new URLSearchParams(location.search).get('desktop')==='1';
-if(desktopView){document.body.dataset.desktop='1';$('installArea').hidden=true;set('viewChannel','CENTERBOT · WINDOWS');set('viewPrivacy','หน้าสถานะเครื่อง · อ่านอย่างเดียว');document.title='CENTERBOT WINDOWS';document.querySelector('h1').textContent='CENTERBOT';document.querySelector('header div small:last-child').textContent='UNIFIED V3.0 · WINDOWS';}
+if(desktopView){document.body.dataset.desktop='1';$('installArea').hidden=true;set('viewChannel','CENTERBOT · WINDOWS');set('viewPrivacy','หน้าสถานะเครื่อง · อ่านอย่างเดียว');document.title='CENTERBOT WINDOWS';document.querySelector('h1').textContent='CENTERBOT';document.querySelector('header div small:last-child').textContent='UNIFIED V3.1 · WINDOWS';}
 // PWA install UI preserved from V1.5.
 (function smartInstall(){
  if(desktopView)return;
@@ -24,7 +24,7 @@ if(desktopView){document.body.dataset.desktop='1';$('installArea').hidden=true;s
  paint();
 })();
 
-(function theme(){const b=$('themeSwitch');let value='dark';try{if(localStorage.getItem('bn-monitor-theme')==='light')value='light';}catch(e){}function paint(){document.documentElement.dataset.theme=value;b.textContent=value==='dark'?'☀ ธีมสว่าง':'☾ ธีมมืด';b.setAttribute('aria-pressed',String(value==='light'));document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--bn-ui-bg').trim();}b.onclick=()=>{value=value==='dark'?'light':'dark';try{localStorage.setItem('bn-monitor-theme',value);}catch(e){}paint();};paint();})();
+(function theme(){const b=$('themeSwitch');let value='light';try{if(localStorage.getItem('bn-monitor-theme-v31')==='dark')value='dark';}catch(e){}function paint(){document.documentElement.dataset.theme=value;b.textContent=value==='dark'?'☀ ธีมสว่าง':'☾ ธีมมืด';b.setAttribute('aria-pressed',String(value==='light'));document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--bn-ui-bg').trim();}b.onclick=()=>{value=value==='dark'?'light':'dark';try{localStorage.setItem('bn-monitor-theme-v31',value);}catch(e){}paint();};paint();})();
 
 (function initStatus(){
   const shared=window.BnStatus;
