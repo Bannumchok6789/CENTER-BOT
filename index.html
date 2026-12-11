@@ -696,7 +696,70 @@ html #siteApp .workspace-nav .nav-footer #logoutBtn{border-color:color-mix(in sr
 #loginGate .bn-pin-keypad button:disabled{opacity:.5;cursor:wait}#loginGate .bn-pin-keypad button:active{opacity:.7}#loginGate .bn-pin-keypad button:focus-visible{outline:2px solid #64748b;outline-offset:2px}
 #loginGate .bn-pin-caption{font-size:13px;color:var(--smart-muted,#526174);margin:8px 0;text-align:center}#loginGate .bn-pin-brand{font-weight:700;font-size:clamp(20px,5vw,27px);color:var(--smart-ink,#172331);margin:0 0 5px;line-height:1.2}#loginGate .bn-pin-foot{font-size:11px;color:var(--smart-muted,#526174);margin:8px 0 0}#loginGate .bn-pin-action{min-height:42px!important;max-width:250px;margin:0 auto!important;width:100%!important;display:block!important}#loginGate .bn-pin-error{min-height:20px;color:#b42318!important;margin:8px 0 0;font-size:13px}#loginGate .bn-pin-label{display:block;text-align:center!important;font-size:14px;font-weight:600;margin:0 auto 6px!important}
 @media(max-height:650px){#loginGate .bn-pin-keypad button{height:39px!important}#loginGate .bn-pin-keypad{gap:5px}#loginGate .bn-pin-entry{margin:5px auto 8px!important}}
-</style></head>
+</style><script id="bnSingleFormulaPreview">
+/* Presentation-only helper for LINE and Telegram web preview.
+ * Call with original plain text and {key, formulas} for the selected item.
+ * No networking, DOM mutation, scheduler or delivery changes. */
+(function (root) {
+  'use strict';
+  function plainDigits(value) {
+    return value.replace(/[\u{1D7CE}-\u{1D7FF}\uFF10-\uFF19]/gu, c => {
+      const n = c.codePointAt(0);
+      return String(n >= 0x1D7CE ? (n - 0x1D7CE) % 10 : n - 0xFF10);
+    });
+  }
+  function format(text, row) {
+    if (typeof text !== 'string' || !row || row.key === 'hanoi-opening' ||
+        !Array.isArray(row.formulas) || row.formulas.length !== 1 ||
+        ![1, 2, 3, 4].includes(row.formulas[0])) return text;
+    const selected = row.formulas[0];
+    const lines = text.split(/\r\n|[\n\r\v\f\u0085\u2028\u2029]/u)
+      .map(s => s.trim()).filter(s => s && !/^[-–—━─➖═_\uFE0F ]{3,}$/u.test(s));
+    if (lines.length < 7) return text;
+    const header = lines[0];
+    const dateMatch = plainDigits(lines[1]).match(/^[^\p{L}\p{N}_]*(?:วันที่\s*)?(\d{1,2})\/(\d{1,2})\/(\d{4})$/u);
+    if (!dateMatch) return text;
+    let [, d, m, y] = dateMatch.map((s, i) => i ? Number(s) : s);
+    if (y >= 2400) y -= 543;
+    if (y < 1 || m < 1 || m > 12 || d < 1 || d > 31) return text;
+    const date = new Date(0);
+    date.setUTCFullYear(y, m - 1, d);
+    date.setUTCHours(0, 0, 0, 0);
+    if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return text;
+    const dateText = `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${String(y).padStart(4, '0')}`;
+    const formula = plainDigits(lines[2]).match(/^[^\p{L}\p{N}_]*(สูตร\s*V\.?\s*([1-4])(?:\s*\([^()]+\))?)$/iu);
+    if (!formula || Number(formula[2]) !== selected) return text;
+    const title = formula[1].replace(/^สูตร\s*V\.?\s*[1-4]/iu, `สูตร V.${selected}`).replace(/\s*\(/gu, ' (');
+    let pos = 3;
+    const values = [];
+    for (const label of ['รูด', 'วิน', 'เลข\\s*3\\s*ตัว', 'เลข\\s*2\\s*ตัว']) {
+      if (pos >= lines.length) return text;
+      const match = plainDigits(lines[pos++]).match(new RegExp('^[^\\p{L}\\p{N}_]*' + label + '\\s*[:：]?\\s*(.*)$', 'u'));
+      if (!match) return text;
+      let value = match[1].trim();
+      if (!value) {
+        if (pos >= lines.length) return text;
+        value = plainDigits(lines[pos++]);
+      }
+      values.push(value);
+    }
+    if (pos !== lines.length) return text;
+    let [run, win, three, two] = values;
+    if (!/^[0-9]+(?:\s*[-–—]\s*[0-9]+)+$/u.test(run) ||
+        !/^[0-9]+(?:\s*(?:\([0-9]+\)|บห\.))?$/u.test(win) ||
+        !/^[0-9]{3}(?:\s*[-–—]\s*[0-9]{3})*$/u.test(three) ||
+        !/^[0-9]{2}(?:\s*[-–—]\s*[0-9]{2})*$/u.test(two)) return text;
+    [run, three, two] = [run, three, two].map(v => v.replace(/\s*[-–—]\s*/gu, '-'));
+    const separator = '➖'.repeat(8);
+    return [header, 'วันที่ ' + dateText, separator, title, '🏃🏻‍♂️รูด   ' + run,
+      '🔅วิน   ' + win, '', '🥇เลข 3 ตัว', three, '🥇เลข 2 ตัว', two, separator].join('\n');
+  }
+  if (typeof module === 'object' && module.exports) module.exports = format;
+  else root.formatSingleFormulaPreview = format;
+})(typeof globalThis === 'object' ? globalThis : this);
+
+</script>
+</head>
 <body><main class="container login-panel" id="loginGate" aria-label="เข้าสู่ระบบ">
   <div class="glass-logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M7 23 24 8l17 15M12 21v19h24V21" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="24" width="10" height="10" rx="1" fill="currentColor"/></svg></div><h1 class="login-brand">SMART BOT CENTER</h1>
   <p class="login-heading">บ้านนำโชค 6789</p>
@@ -879,7 +942,7 @@ el('preview-close').onclick=closePreview;el('preview-done').onclick=closePreview
 previewDialog.addEventListener('cancel',e=>{e.preventDefault();closePreview();});
 previewDialog.addEventListener('click',e=>{if(e.target!==previewDialog)return;const b=previewDialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closePreview();});
 window.addEventListener('bn-line-admin-invalidated',closePreview);
-async function showPreview(key,formulas){const n=++previewEpoch;el('preview').textContent='กำลังโหลด...';if(!previewDialog.open)previewDialog.showModal();try{const v=await api('preview',{key,rows:{formulas}});if(n!==previewEpoch||!previewDialog.open)return;el('preview').style.textAlign=key==='hanoi-opening'?'center':'';el('preview').textContent=v.text;status('โหลดตัวอย่างแล้ว — ไม่ส่ง LINE');}catch(e){if(n!==previewEpoch||!previewDialog.open)return;el('preview').textContent=e.message;status(e.message);}}
+async function showPreview(key,formulas){const n=++previewEpoch;el('preview').textContent='กำลังโหลด...';if(!previewDialog.open)previewDialog.showModal();try{const v=await api('preview',{key,rows:{formulas}});if(n!==previewEpoch||!previewDialog.open)return;el('preview').style.textAlign=key==='hanoi-opening'?'center':'';el('preview').textContent=window.formatSingleFormulaPreview(v.text,{key,formulas});status('โหลดตัวอย่างแล้ว — ไม่ส่ง LINE');}catch(e){if(n!==previewEpoch||!previewDialog.open)return;el('preview').textContent=e.message;status(e.message);}}
 
 
 const opsURL='https://script.google.com/macros/s/AKfycbxssN2hAbfLevMrsqTnkFp0Z3AYyUCWYUbIkGuoo9wZoHnU2f8s5SXLumoFEywYNlLphw/exec';
@@ -1098,7 +1161,7 @@ selectLineSection('groups');
   const n=++desktopPreviewEpoch,dialog=$('preview'),out=$('preview-text'),status=$('preview-status');
   $('preview-title').textContent='ตัวอย่าง · '+(catalog[key]||key||'LINE Desktop');out.textContent='';out.style.textAlign=key==='hanoi-opening'?'center':'left';status.textContent='กำลังโหลดตัวอย่าง… ไม่ส่งข้อความจริง';if(!dialog.open)dialog.showModal();
   if(!key||!formulas.length||formulas.some(f=>![1,2,3,4].includes(f))){status.textContent='กรุณาเลือกชื่อรายการและสูตรอย่างน้อย 1 สูตร';return;}
-  try{const result=await api('preview',{key,rows:{formulas}});if(n!==desktopPreviewEpoch||!dialog.open||!box.isConnected)return;if(typeof result?.text!=='string'||!result.text.trim())throw Error('ไม่มีข้อความตัวอย่าง');out.textContent=desktopPreviewLayout(result.text,key);status.textContent='ตัวอย่างเท่านั้น · ไม่ส่งข้อความ / ไม่บันทึกตาราง';}
+  try{const result=await api('preview',{key,rows:{formulas}});if(n!==desktopPreviewEpoch||!dialog.open||!box.isConnected)return;if(typeof result?.text!=='string'||!result.text.trim())throw Error('ไม่มีข้อความตัวอย่าง');out.textContent=window.formatSingleFormulaPreview(desktopPreviewLayout(result.text,key),{key,formulas});status.textContent='ตัวอย่างเท่านั้น · ไม่ส่งข้อความ / ไม่บันทึกตาราง';}
   catch(e){if(n!==desktopPreviewEpoch||!dialog.open||!box.isConnected)return;status.textContent='โหลดตัวอย่างไม่สำเร็จ: '+String(e.message||e);}
  }
 
@@ -1478,7 +1541,7 @@ function closePreview(){previewEpoch++;if(previewDialog.open)previewDialog.close
 el('preview-close').onclick=closePreview;el('preview-done').onclick=closePreview;
 previewDialog.addEventListener('cancel',e=>{e.preventDefault();closePreview();});
 previewDialog.addEventListener('click',e=>{if(e.target!==previewDialog)return;const b=previewDialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closePreview();});
-async function showPreview(key,formulas){const n=++previewEpoch;el('preview').textContent='กำลังโหลด...';if(!previewDialog.open)previewDialog.showModal();try{const v=await api('preview',{key,rows:{formulas}});if(n!==previewEpoch||!previewDialog.open)return;el('preview').style.textAlign=key==='hanoi-opening'?'center':'';el('preview').textContent=v.text;status('โหลดตัวอย่างแล้ว — ไม่ส่ง Telegram');}catch(e){if(n!==previewEpoch||!previewDialog.open)return;el('preview').textContent=e.message;status(e.message);}}
+async function showPreview(key,formulas){const n=++previewEpoch;el('preview').textContent='กำลังโหลด...';if(!previewDialog.open)previewDialog.showModal();try{const v=await api('preview',{key,rows:{formulas}});if(n!==previewEpoch||!previewDialog.open)return;el('preview').style.textAlign=key==='hanoi-opening'?'center':'';el('preview').textContent=window.formatSingleFormulaPreview(v.text,{key,formulas});status('โหลดตัวอย่างแล้ว — ไม่ส่ง Telegram');}catch(e){if(n!==previewEpoch||!previewDialog.open)return;el('preview').textContent=e.message;status(e.message);}}
 function moveRow(i,delta){const ni=i+delta;if(ni<0||ni>=state.rows.length)return;[state.rows[i],state.rows[ni]]=[state.rows[ni],state.rows[i]];state.openIndex=ni;render();}
 function formulaChips(formulas){return (formulas||[]).sort().map(f=>`<span class="chip f${f}">V.${f}</span>`).join('');}
 function render(){
