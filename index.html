@@ -1027,7 +1027,7 @@ el('line-quota-refresh').onclick=loadQuotaV732;
 const quotaTimerV732=setInterval(()=>{if(!el('line-quota-card').isConnected){clearInterval(quotaTimerV732);return;}if(!document.hidden)loadQuotaV732();},300000);
 
 
-const lineSections={home:['ops-home-section','ops-source-section'],settings:['smart-advanced'],command:['ops-command-section','ops-guide-section'],calendar:['ops-market-section'],groups:['ops-groups-section'],desktop:['ops-desktop-section']};
+const lineSections={home:['ops-home-section','ops-source-section'],settings:['smart-advanced'],command:['ops-command-section','ops-guide-section'],calendar:['ops-market-section'],groups:['ops-groups-section','line-quota-card'],desktop:['ops-desktop-section']};
 function selectLineSection(name){rc9Active=name;for(const [key,ids] of Object.entries(lineSections)){for(const id of ids)el(id).hidden=key!==name;const button=el('ops-'+key);const selected=key==='groups'?name!=='desktop':key===name;button.classList.toggle('primary',selected);button.setAttribute('aria-pressed',String(selected));}el('rc9-oa-tabs').hidden=name==='desktop';if(name==='settings')el('smart-advanced').open=true;rc9Paint();}
 for(const key of Object.keys(lineSections))el('ops-'+key).onclick=()=>{selectLineSection(key);if(key==='groups'){loadLineGroupsV78();loadQuotaV732();}el('ops-groups').parentElement.scrollIntoView({block:'start',behavior:'smooth'});};
 selectLineSection('groups');
