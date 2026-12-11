@@ -1,3 +1,8 @@
 /* Monitor host only. Shared appearance is maintained in ../shared/status.css. */
 html{background:var(--bn-ui-bg)}
 .bn-monitor-shell,.bn-monitor-shell *{box-sizing:border-box}
+
+/* Public TG tile, same shared palette. */
+.bn-status .bn-bridge-tile strong{font-size:clamp(19px,5cqw,32px);overflow-wrap:anywhere}
+.bn-status .bn-tg-next .bn-muted{font-size:12px;line-height:20px;white-space:normal}
+.bn-status .bn-tg-next .bn-next-grid{align-items:start}

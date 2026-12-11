@@ -41,10 +41,31 @@ if(desktopView){document.body.dataset.desktop='1';$('installArea').hidden=true;s
   }
 const endpoint=desktopView?'./status':'https://bannumchok6789-line.potae-crazy.workers.dev/v10/monitor';
 let busy=false,next=0,lastSuccess=0;
+// Public monitor only: the local Windows view retains the original shared UI.
+let tg=null,tgBusy=false,bridge=null;
+if(!desktopView){
+ const line=$('nextPanel');
+ const card=document.createElement('section');card.className='bn-panel bn-next bn-tg-next';card.dataset.mode='next';
+ card.innerHTML='<div class="bn-heading"><span aria-hidden="true">✈</span><span>รอบถัดไป · Telegram</span></div><div class="bn-next-grid"><div class="bn-time-cell"><span class="bn-muted">เวลาตามตาราง TG</span><strong id="tgTime" class="bn-time">—</strong><span id="tgDate" class="bn-muted">รอข้อมูล</span></div><div class="bn-count-cell"><span class="bn-muted">เหลือเวลาอีก</span><strong id="tgCount" class="bn-count">—</strong><span id="tgNote" class="bn-muted">รอตรวจสอบ</span></div></div>';
+ line.after(card);
+ const tile=$('smart').closest('.bn-tile');tile.querySelector('.bn-heading span').textContent='TG BRIDGE';tile.querySelector('small').id='bridgeNote';tile.classList.add('bn-bridge-tile');
+}
+function paintBridge(){if(desktopView)return;const states={disabled:['ปิด','ปิดรับข้อความ TG'],conflict:['ขัดข้อง','ตั้งค่า SMART ซ้อน'],paused:['หยุดระบบ','AUTO ยังไม่เริ่ม'],offline:['ออฟไลน์','เครื่อง LINE ไม่ออนไลน์'],waiting:['รอตรวจสอบ','รอเครื่องยืนยัน'],unconfigured:['ไม่พร้อม','ตรวจการตั้งค่า'],error:['ขัดข้อง','ตรวจสถานะเครื่อง'],ready:['เปิดรับ','รอข้อความจาก TG']};const v=states[bridge?.state]||['—','ยังไม่ทราบสถานะ'];set('smart',v[0]);$('smart').classList.toggle('bn-positive-status',bridge?.state==='ready');set('bridgeNote',v[1]);}
+function paintTG(){if(desktopView)return;const now=Date.now();let title='—',date='รอข้อมูล',count='—',note='รอตรวจสอบ';
+ if(tg&&now-tg.generatedAt<=180000&&now-tg.generatedAt>=-10000){
+  if(!tg.configured){date='ตั้งค่า TG ไม่ครบ';note='ไม่พร้อม';}
+  else if(!tg.active){date='AUTO TG ปิด';note='หยุดระบบ';}
+  else if(!tg.enabled){date='ไม่มีรายการเปิดใช้';note='ไม่มีตาราง';}
+  else if(Number.isFinite(tg.nextAt)){const remain=Math.max(0,Math.ceil((tg.nextAt-now)/1000));title=new Date(tg.nextAt).toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',hour12:false})+' น.';date=new Date(tg.nextAt).toLocaleDateString('th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short'});count=[Math.floor(remain/3600),Math.floor(remain%3600/60),remain%60].map(x=>String(x).padStart(2,'0')).join(':');note=remain?'ตามตาราง ไม่ยืนยันส่ง':'ถึงเวลา · รออัปเดต';}
+ }else if(tg){date='ข้อมูล TG หมดอายุ';}else{date='ยังไม่ทราบตาราง TG';}
+ set('tgTime',title);set('tgDate',date);set('tgCount',count);set('tgNote',note);
+}
+async function refreshTG(){if(desktopView||tgBusy||document.hidden)return;tgBusy=true;const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000);try{const r=await fetch('https://bannumchok6789-line.potae-crazy.workers.dev/v10/tg-monitor',{credentials:'omit',cache:'no-store',signal:c.signal});const d=await r.json();const v=d.result;if(!r.ok||d.ok!==true||v?.schema!==1||!Number.isFinite(v.generatedAt)||typeof v.active!=='boolean'||typeof v.configured!=='boolean'||!Number.isInteger(v.enabled)||!Number.isInteger(v.total)||!(v.nextAt===null||Number.isFinite(v.nextAt)))throw Error('TG unavailable');tg=v;}catch(e){tg=null;}finally{clearTimeout(timer);tgBusy=false;paintTG();}}
+
 function error(s=''){set('error',s);$('error').hidden=!s;}
-function clearStatus(title='ไม่ทราบสถานะ',detail='รออัปเดตอัตโนมัติ',tone='warn'){next=0;lastSuccess=0;window.BnStatus.clear(document,'monitor',title,detail,tone);}
-function tick(){if(lastSuccess&&Date.now()-lastSuccess>45000){clearStatus('ข้อมูลสถานะหมดอายุ');return;}window.BnStatus.tick(document,'monitor',next);}
-async function refresh(){if(busy||document.hidden)return;busy=true;const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000);try{const r=await fetch(endpoint,{method:'GET',credentials:'omit',cache:'no-store',signal:c.signal});const d=await r.json();const v=d.result;if(!r.ok||d.ok!==true||!window.BnStatus.central(v)||!Array.isArray(v.devices)||!v.config||!Array.isArray(v.logs))throw Error('สถานะไม่พร้อม');next=window.BnStatus.draw(document,'monitor',v);lastSuccess=Date.now();tick();error();}catch(e){clearStatus('เชื่อมต่อสถานะขัดข้อง','รออัปเดตอัตโนมัติ','bad');error('อ่านสถานะไม่สำเร็จ · ตรวจสอบ Worker');}finally{clearTimeout(timer);busy=false;}}
-setInterval(refresh,15000);setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();refresh();}});window.addEventListener('online',refresh);window.addEventListener('offline',()=>{clearStatus('อุปกรณ์ออฟไลน์','รอการเชื่อมต่อ','offline');error('ไม่ได้เชื่อมต่ออินเทอร์เน็ต');});if(!desktopView&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});refresh();
+function clearStatus(title='ไม่ทราบสถานะ',detail='รออัปเดตอัตโนมัติ',tone='warn'){next=0;lastSuccess=0;window.BnStatus.clear(document,'monitor',title,detail,tone);bridge=null;paintBridge();if(!desktopView)set('nextLabel','รอบถัดไป · LINE');}
+function tick(){paintTG();if(lastSuccess&&Date.now()-lastSuccess>45000){clearStatus('ข้อมูลสถานะหมดอายุ');return;}window.BnStatus.tick(document,'monitor',next);}
+async function refresh(){if(busy||document.hidden)return;busy=true;const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000);try{const r=await fetch(endpoint,{method:'GET',credentials:'omit',cache:'no-store',signal:c.signal});const d=await r.json();const v=d.result;if(!r.ok||d.ok!==true||!window.BnStatus.central(v)||!Array.isArray(v.devices)||!v.config||!Array.isArray(v.logs))throw Error('สถานะไม่พร้อม');next=window.BnStatus.draw(document,'monitor',v);if(!desktopView){bridge=v.display.bridge;paintBridge();set('nextLabel',v.display.panel.mode==='active'?'การส่งล่าสุด · LINE':'รอบถัดไป · LINE');}lastSuccess=Date.now();tick();error();}catch(e){clearStatus('เชื่อมต่อสถานะขัดข้อง','รออัปเดตอัตโนมัติ','bad');error('อ่านสถานะไม่สำเร็จ · ตรวจสอบ Worker');}finally{clearTimeout(timer);busy=false;}}
+setInterval(refresh,15000);setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();refresh();refreshTG();}});window.addEventListener('online',()=>{refresh();refreshTG();});window.addEventListener('offline',()=>{clearStatus('อุปกรณ์ออฟไลน์','รอการเชื่อมต่อ','offline');tg=null;paintTG();error('ไม่ได้เชื่อมต่ออินเทอร์เน็ต');});if(!desktopView&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});if(!desktopView){paintBridge();paintTG();}refresh();if(!desktopView){refreshTG();setInterval(refreshTG,60000);}
 
 })();
