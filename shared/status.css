@@ -89,3 +89,16 @@ html.night .bn-unified .bn-panel,html[data-theme=dark] .bn-unified .bn-panel{bac
 .uni-time-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.uni-time-grid>div{display:grid;gap:5px;align-content:start;justify-items:center;text-align:center;min-width:0}.uni-time-grid>div+div{border-left:1px solid var(--bn-ui-edge)}.uni-time-grid strong{font-size:clamp(22px,6cqw,38px);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--bn-ui-green);line-height:1.3}.uni-time-grid small{overflow-wrap:anywhere}.uni-next .bn-heading{font-weight:700;color:var(--bn-ui-ink)}
 .uni-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.uni-metrics strong{display:block;font-size:clamp(16px,4cqw,27px);margin:5px 0;color:var(--bn-ui-ink);overflow-wrap:anywhere}.uni-fresh{text-align:right}.bn-status:has(.bn-unified)>.bn-next,.bn-status:has(.bn-unified)>.bn-tiles{display:none!important}.bn-status:has(.bn-unified)>.bn-health{order:1}.bn-status:has(.bn-unified)>.bn-facts,.bn-status:has(.bn-unified)>.bn-history,.bn-status:has(.bn-unified)>.bn-updated{order:2}
 @container(max-width:470px){.uni-systems{grid-template-columns:1fr}.uni-systems>div{grid-template-columns:minmax(100px,1fr) minmax(80px,1fr);align-items:center}.uni-systems>div small{grid-column:1/-1}.uni-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.uni-metrics>div:last-child{grid-column:1/-1}}
+
+/* Compact3: one card, three columns, no nested card borders. */
+.bn-status:has(>.bn-unified)>.bn-health{order:-2}
+.bn-status>.bn-unified{order:-1}
+.bn-unified .uni-head{padding:9px 8px;border-radius:14px}
+.bn-unified .uni-head .uni-kicker{display:none}
+.bn-unified .uni-head h3{font-size:12px;line-height:1.3;margin:0 4px 7px}
+.bn-unified .uni-systems{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch}
+.bn-unified .uni-systems>div{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:3px;padding:2px 5px;border:0;border-radius:0;background:transparent;align-content:start;align-items:start;text-align:center;min-width:0}
+.bn-unified .uni-systems>div+div{border-left:1px solid var(--bn-ui-edge)}
+.bn-unified .uni-systems>div span{grid-column:1;grid-row:1;font-size:clamp(9px,2.8cqw,11px);line-height:1.3;letter-spacing:0;overflow-wrap:anywhere}
+.bn-unified .uni-systems>div b{grid-column:1;grid-row:2;text-align:center;font-size:clamp(11px,3.4cqw,14px);line-height:1.35;font-weight:700;overflow-wrap:anywhere}
+.bn-unified .uni-systems>div small{grid-column:1;grid-row:3;font-size:clamp(9px,2.7cqw,11px);line-height:1.35;overflow-wrap:anywhere}
