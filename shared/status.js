@@ -1,7 +1,7 @@
 /* Unified status presentation ONE UI CORE / RC19 / Monitor 2.0.0. No network or control actions. */
 (function(g){'use strict';
 const web={device:'hero-device',state:'hero-state',detail:'hero-detail',nextPanel:'next-panel',nextLabel:'next-label',nextTime:'next-time',nextDate:'next-date',nextNames:'next-state',countLabel:'count-label',countdown:'countdown',general:'overview-general',smart:'overview-smart',engine:'engine',command:'running',api:'api-status',group:'target-name',report:'engine-note',updated:'sync-detail',logs:'shared-logs'};
-const id=(k,mode)=>mode==='web'?'v10-'+web[k]:k;
+const id=(k,mode)=>mode==='web'?'v10-'+web[k]:mode==='home'?'bn-home-'+k:k;
 const icon=(name)=>{const paths={monitor:'<rect x="3" y="3" width="18" height="13" rx="2"/><path d="M8 21h8M12 16v5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',message:'<path d="M20 11a8 8 0 0 1-8 8 9 9 0 0 1-4-.9L3 20l1.9-5A8 8 0 1 1 20 11Z"/>',bolt:'<path d="m13 2-9 12h7l-1 8 10-12h-7z"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 4 5"/>',history:'<path d="M3 12a9 9 0 1 1 3 7M3 4v8h8M12 7v5l4 2"/>'};return '<svg class="bn-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[name]+'</svg>';};
 function markup(mode){const i=k=>id(k,mode),field=(k,t,cl='')=>'<span id="'+i(k)+'" class="'+cl+'">'+t+'</span>';return `<div class="bn-status ${mode==='web'?'bn-web':'bn-monitor'}">
  <section class="bn-panel bn-health"><div class="bn-health-main"><div class="bn-symbol">${icon('monitor')}</div><div class="bn-health-copy">${field('device','กำลังตรวจสอบ','bn-muted')}<h3 id="${i('state')}" data-tone="warn">กำลังเชื่อมต่อ</h3>${field('detail','รอรายงานจากเครื่อง','bn-muted')}</div></div><div class="bn-health-meta"><span>คำสั่ง AUTO</span><b id="${i('command')}">รอตรวจสอบ</b></div></section>
@@ -51,5 +51,18 @@ function paint(){const p=valid(packet)?packet:null,now=Date.now();for(const host
 async function refresh(){if(busy||document.hidden||!hosts().length)return;busy=true;const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),16000);try{const r=await fetch(endpoint,{credentials:'omit',cache:'no-store',signal:ctrl.signal});const d=await r.json();if(!r.ok||d.ok!==true||!valid(d.result))throw Error('Unavailable');packet=d.result;}catch{packet=null;}finally{clearTimeout(timer);busy=false;last=Date.now();paint();}}
 function tick(){paint();if(Date.now()-last>15000)refresh();}
 function init(){tick();setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=0;tick();}});window.addEventListener('online',()=>{last=0;tick();});window.addEventListener('offline',()=>{packet=null;paint();});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+/* Overview parity: mount Monitor in OA overview with the same public, read-only status source. */
+(function(){'use strict';
+const endpoint='https://bannumchok6789-line.potae-crazy.workers.dev/v10/monitor';
+let root=null,busy=false,last=0,success=0,seq=0;
+function visible(h){return h&&h.isConnected&&h.getClientRects().length&&!h.closest('[hidden]');}
+function clear(h,title,detail,tone){if(h&&h.isConnected)window.BnStatus.clear(h,'home',title,detail,tone);success=0;}
+function mount(){const h=document.getElementById('bn-home-monitor');if(!visible(h))return null;if(root!==h||!h.querySelector('.bn-status')){root=h;seq++;last=0;success=0;h.innerHTML=window.BnStatus.markup('home');h.querySelector('.bn-history').hidden=true;}return h;}
+async function refresh(h){if(busy||document.hidden||!visible(h))return;busy=true;const revision=seq,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(endpoint,{method:'GET',credentials:'omit',cache:'no-store',signal:controller.signal});const d=await r.json(),v=d.result;if(!r.ok||d.ok!==true||!window.BnStatus.central(v)||!Array.isArray(v.devices)||!v.config||!Array.isArray(v.logs))throw Error('สถานะไม่พร้อม');if(root===h&&seq===revision&&h.isConnected){window.BnStatus.draw(h,'home',v);success=Date.now();}}catch(e){if(root===h&&seq===revision)clear(h,'เชื่อมต่อสถานะขัดข้อง','รออัปเดตอัตโนมัติ','bad');}finally{clearTimeout(timer);busy=false;if(root===h&&seq===revision)last=Date.now();}}
+function tick(){const h=mount();if(!h||document.hidden)return;if(success&&Date.now()-success>45000)clear(h,'ข้อมูลสถานะหมดอายุ','รออัปเดตอัตโนมัติ','warn');if(Date.now()-last>=15000)void refresh(h);}
+function init(){tick();setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=0;tick();}});window.addEventListener('online',()=>{last=0;tick();});window.addEventListener('offline',()=>{if(root)clear(root,'อุปกรณ์ออฟไลน์','รอการเชื่อมต่อ','offline');});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
