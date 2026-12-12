@@ -61,15 +61,3 @@ function init(){tick();setInterval(tick,1000);document.addEventListener('visibil
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
-/* Overview parity: mount Monitor in OA overview with the same public, read-only status source. */
-(function(){'use strict';
-const endpoint='https://bannumchok6789-line.potae-crazy.workers.dev/v10/monitor';
-let root=null,busy=false,last=0,success=0,seq=0;
-function visible(h){return h&&h.isConnected&&h.getClientRects().length&&!h.closest('[hidden]');}
-function clear(h,title,detail,tone){if(h&&h.isConnected)window.BnStatus.clear(h,'home',title,detail,tone);success=0;}
-function mount(){const h=window.BnStatusScopes.all().map(r=>r.querySelector('#bn-home-monitor')).find(visible);if(!visible(h))return null;if(root!==h||!h.querySelector('.bn-status')){root=h;seq++;last=0;success=0;h.innerHTML=window.BnStatus.markup('home');h.querySelector('.bn-history').hidden=true;}return h;}
-async function refresh(h){if(busy||document.hidden||!visible(h))return;busy=true;const revision=seq,controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(endpoint,{method:'GET',credentials:'omit',cache:'no-store',signal:controller.signal});const d=await r.json(),v=d.result;if(!r.ok||d.ok!==true||!window.BnStatus.central(v)||!Array.isArray(v.devices)||!v.config||!Array.isArray(v.logs))throw Error('สถานะไม่พร้อม');if(root===h&&seq===revision&&h.isConnected){window.BnStatus.draw(h,'home',v);success=Date.now();}}catch(e){if(root===h&&seq===revision)clear(h,'เชื่อมต่อสถานะขัดข้อง','รออัปเดตอัตโนมัติ','bad');}finally{clearTimeout(timer);busy=false;if(root===h&&seq===revision)last=Date.now();}}
-function tick(){const h=mount();if(!h||document.hidden)return;if(success&&Date.now()-success>45000)clear(h,'ข้อมูลสถานะหมดอายุ','รออัปเดตอัตโนมัติ','warn');if(Date.now()-last>=15000)void refresh(h);}
-function init(){tick();setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=0;tick();}});window.addEventListener('online',()=>{last=0;tick();});window.addEventListener('offline',()=>{if(root)clear(root,'อุปกรณ์ออฟไลน์','รอการเชื่อมต่อ','offline');});}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
-})();
