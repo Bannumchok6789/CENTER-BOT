@@ -118,3 +118,8 @@ html.night,html[data-theme=dark]{--bn-glass:linear-gradient(145deg,#16332f,#0d21
 .bn-monitor-shell{background:radial-gradient(ellipse at 95% 0%,#b4c6f6a6,transparent 48%),radial-gradient(ellipse at 0% 85%,#c1c8f6a1,transparent 55%),linear-gradient(140deg,#f4f6fd,#e2e8fa)!important}
 html[data-theme=dark] .bn-monitor-shell{background:radial-gradient(ellipse at top right,#0d86652b,transparent 45%),var(--bn-ui-bg)!important}
 .bn-monitor-shell button{background:var(--bn-glass);border-color:var(--bn-glass-border);box-shadow:var(--bn-glass-shadow)}
+
+.bn-status:has(>.bn-desktop-only)>.bn-next{display:grid!important;order:-1}
+.bn-status:has(>.bn-desktop-only)>.bn-health{order:-2}
+.bn-status>.bn-desktop-only{order:0}
+.bn-desktop-only .uni-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
