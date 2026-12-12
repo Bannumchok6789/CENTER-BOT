@@ -123,3 +123,9 @@ html[data-theme=dark] .bn-monitor-shell{background:radial-gradient(ellipse at to
 .bn-status:has(>.bn-desktop-only)>.bn-health{order:-2}
 .bn-status>.bn-desktop-only{order:0}
 .bn-desktop-only .uni-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* V3.7: identical desktop status cards in every host. */
+.bn-status:has(>.bn-desktop-only)>.bn-next{display:grid!important;order:-1}
+.bn-status:has(>.bn-desktop-only)>.bn-tiles{display:none!important}
+.bn-status:has(>.bn-desktop-only)>.bn-facts,.bn-status:has(>.bn-desktop-only)>.bn-history,.bn-status:has(>.bn-desktop-only)>.bn-updated{order:2}
+.bn-desktop-only .uni-metrics>div:last-child{grid-column:auto}

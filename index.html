@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#075b40">
 <title>SMART-BOT | บ้านนำโชค 6789</title>
-<link id="bnSharedCss" rel="stylesheet" href="./shared/status.css?v=desktop36-separated">
+<link id="bnSharedCss" rel="stylesheet" href="./shared/status.css?v=desktop37-sync">
 <style id="bnSharedFallback" media="not all">
 /* ONE UI CORE: status palette, spacing and typography are shared by WEB, Monitor and Windows online viewer. */
 :root{
@@ -82,7 +82,7 @@ html[data-theme=dark]{color-scheme:dark}
  .formula-option.f4,.chip.f4{color:#f97316!important}
 </style>
 <script>{const css=document.getElementById("bnSharedCss"),fallback=document.getElementById("bnSharedFallback");const enable=()=>{fallback.media="all";};css.addEventListener("error",enable);css.addEventListener("load",()=>{fallback.media="not all";});window.addEventListener("DOMContentLoaded",()=>{if(!css.sheet)enable();});}</script>
-<script src="./shared/status.js?v=desktop36-separated"></script>
+<script src="./shared/status.js?v=desktop37-sync"></script>
 
 
 <link rel="apple-touch-icon" sizes="180x180" href="./live-status/rc26-icon-180.png?v=rc15icon1">
@@ -809,7 +809,7 @@ html #siteApp .workspace-nav .nav-footer #logoutBtn{border-color:color-mix(in sr
 (()=>{const app=document.getElementById('siteApp'),host=document.getElementById('workspaceTools');const views=new Map();let current=null;function mount(){if(current)return;current=document.createElement('div');current.className='native-tool';current.style.cssText='width:100%;min-height:650px';host.replaceChildren(current);views.set(5,current);buildAutomationPanel(current);}function clear(){if(current){for(const d of current.shadowRoot?.querySelectorAll('dialog[open]')||[])d.close();current.remove();}current=null;views.clear();host.replaceChildren();}function buildAutomationPanel(view){
 const root=view.attachShadow({mode:'open'});
 window.BnStatusScopes.register(root);
-root.innerHTML=`<link rel="stylesheet" href="./shared/status.css?v=desktop36-separated"><style>
+root.innerHTML=`<link rel="stylesheet" href="./shared/status.css?v=desktop37-sync"><style>
 ${window.bnManagementCSS}
 
 .lg-compact-card .lg-permission-row {display:grid!important;grid-template-columns:minmax(0,1fr) repeat(4,34px) 48px 38px;gap:3px!important;align-items:center!important;justify-content:stretch!important;}
