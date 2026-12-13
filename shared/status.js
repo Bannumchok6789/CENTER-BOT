@@ -44,15 +44,47 @@ window.BnStatusScopes=Object.freeze({register(r){if(r&&r.host)roots.add(r);},all
 const valid=p=>p?.schema===3&&Number.isFinite(p.generatedAt)&&Date.now()-p.generatedAt<45000&&p.generatedAt<=Date.now()+10000&&Array.isArray(p.sources)&&p.sources.every(x=>['LINE Desktop','TG + Bridge','Telegram','LINE OA'].includes(x))&&(p.nextAt===null||Number.isFinite(p.nextAt));
 const clock=t=>new Date(t).toLocaleTimeString('th-TH',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',hour12:false});
 const date=t=>new Date(t).toLocaleDateString('th-TH',{timeZone:'Asia/Bangkok',day:'numeric',month:'short'});
-function unifiedContent(){return `<section class="bn-panel uni-head"><div class="uni-kicker">🏡 BANNUMCHOK 6789 🍀 · UNIFIED V3.0</div><h3>สถานะรวม 3 ระบบ</h3><div class="uni-systems"><div><span>LINE OA</span><b data-u="oa">—</b><small data-u="oa-note">รอข้อมูล</small></div><div><span>LINE DESKTOP</span><b data-u="desktop">—</b><small data-u="desktop-note">รอข้อมูล</small></div><div><span>TELEGRAM</span><b data-u="tg">—</b><small data-u="tg-note">รอข้อมูล</small></div></div></section><section class="bn-panel uni-next"><div class="bn-heading">◷ รอบส่งถัดไป · รวมทุกระบบ</div><div class="uni-time-grid"><div><small>เวลาตามตาราง</small><strong data-u="time">—</strong><small data-u="source">รอข้อมูล</small></div><div><small>เหลือเวลาอีก</small><strong data-u="count">—</strong><small data-u="date">—</small></div></div><small data-u="coverage">ตามตาราง ไม่ยืนยันการส่ง</small></section><section class="uni-metrics"><div class="bn-panel"><small>ข้อความทั่วไป LINE</small><strong data-u="general">—</strong></div><div class="bn-panel"><small>TG BRIDGE</small><strong data-u="bridge">—</strong><small data-u="queue">คิว —</small></div><div class="bn-panel"><small>โควตา LINE OA คงเหลือ (ประมาณ)</small><strong data-u="quota">—</strong></div></section><small class="uni-fresh" data-u="fresh">รอข้อมูลจาก API กลาง</small>`;}
-function desktopContent(){return `<section class="uni-metrics"><div class="bn-panel"><small>ข้อความทั่วไป LINE</small><strong data-u="general">—</strong></div><div class="bn-panel"><small>TG BRIDGE</small><strong data-u="bridge">—</strong><small data-u="queue">คิว —</small></div></section>`;}
+function dailyTiles125(){
+ return ['general','bridge'].map((key,i)=>`<div class="bn-panel" data-daily="${key}"><div><small>${i?'TG BRIDGE':'ข้อความทั่วไป LINE'}</small>${i?'<small data-u="bridge"></small>':''}</div><strong data-u="${key}-number" aria-live="polite">—</strong><span><span data-fill></span></span><small data-u="${key}-note">รอข้อมูลวันนี้</small></div>`).join('');
+}
+function dailyPaint125(el,l,now){
+ const day=new Date(now+25200000).toISOString().slice(0,10);
+ for(const k of ['general','bridge']){
+   const tile=el.querySelector('[data-daily="'+k+'"]');if(!tile)continue;
+   if(!tile.dataset.styled){
+     const fill=tile.querySelector('[data-fill]');
+     for(const [node,css] of [[tile,'min-width:0'],[tile.firstElementChild,'display:flex;justify-content:space-between;gap:2px;flex-wrap:wrap'],[tile.querySelector('[data-u="bridge"]'),'font-weight:650'],[fill.parentNode,'display:block!important;flex:none;margin:4px 0 8px;height:5px;border-radius:6px;background:rgba(120,145,188,.22);overflow:hidden'],[fill,'display:block!important;height:100%;border-radius:6px;width:0']])if(node)node.style.cssText=css;
+     tile.dataset.styled='1';
+   }
+   const x=l?.today?.[k],bridge=k==='bridge';
+   const good=x?.day===day&&[x.total,x.done,x.uncertain,x.unknown].every(n=>Number.isInteger(n)&&n>=0)&&x.done+x.uncertain<=x.total;
+   const fill=tile.querySelector('[data-fill]');
+   let note='รอข้อมูลวันนี้',value='—',pct=0;
+   if(good){
+     value=x.done+' / '+x.total;
+     pct=x.total?100*x.done/x.total:0;
+     const left=x.total-x.done;
+     note=x.total?'เหลือ '+left+(bridge?' รายการ':' ข้อความ'):(x.unknown?'ยังไม่มีแผนที่ยืนยัน':'ไม่มีรายการวันนี้');
+     if(x.unknown)note+=' · รอปฏิทิน/ข้อมูล '+x.unknown;
+     if(x.uncertain)note+=' · ไม่ยืนยัน '+x.uncertain;
+   }
+   if(bridge&&l?.pending>0)note+=' · คิว '+l.pending;
+   tile.title='กดส่งแล้ว / แผนวันนี้ (เวลาไทย) · ยังไม่ยืนยันการรับ'+(bridge?' · รวมเฉพาะรายการที่จับคู่กับ Telegram':'');
+   write(el,k+'-number',value);write(el,k+'-note',note);
+   fill.style.width=pct+'%';fill.style.background=good&&x.uncertain?'#d97706':pct===100&&!x.unknown?'#0eac79':'#477ff3';
+   if(bridge){const status=tile.querySelector('[data-u="bridge"]');if(l?.bridge==="ready")status.textContent="พร้อม";status.style.color=l?.bridge==='ready'?'#059669':'inherit';}
+ }
+}
+
+function unifiedContent(){return `<section class="bn-panel uni-head"><div class="uni-kicker">🏡 BANNUMCHOK 6789 🍀 · UNIFIED V3.0</div><h3>สถานะรวม 3 ระบบ</h3><div class="uni-systems"><div><span>LINE OA</span><b data-u="oa">—</b><small data-u="oa-note">รอข้อมูล</small></div><div><span>LINE DESKTOP</span><b data-u="desktop">—</b><small data-u="desktop-note">รอข้อมูล</small></div><div><span>TELEGRAM</span><b data-u="tg">—</b><small data-u="tg-note">รอข้อมูล</small></div></div></section><section class="bn-panel uni-next"><div class="bn-heading">◷ รอบส่งถัดไป · รวมทุกระบบ</div><div class="uni-time-grid"><div><small>เวลาตามตาราง</small><strong data-u="time">—</strong><small data-u="source">รอข้อมูล</small></div><div><small>เหลือเวลาอีก</small><strong data-u="count">—</strong><small data-u="date">—</small></div></div><small data-u="coverage">ตามตาราง ไม่ยืนยันการส่ง</small></section><section class="uni-metrics">${dailyTiles125()}<div class="bn-panel"><small>โควตา LINE OA คงเหลือ (ประมาณ)</small><strong data-u="quota">—</strong></div></section><small class="uni-fresh" data-u="fresh">รอข้อมูลจาก API กลาง</small>`;}
+function desktopContent(){return `<section class="uni-metrics">${dailyTiles125()}</section>`;}
 window.BnUnifiedMarkup=(scope)=>scope==='desktop'?'<section class="bn-unified bn-desktop-only">'+desktopContent()+'</section>':'<section class="bn-unified">'+unifiedContent()+'</section>';
 function mount(host){if(host.querySelector('.bn-unified'))return;const el=document.createElement('section');el.className='bn-unified bn-desktop-only';el.innerHTML=desktopContent();host.prepend(el);}
 function write(el,key,value,good){const n=el.querySelector('[data-u="'+key+'"]');if(!n)return;n.textContent=String(value);if(good!==undefined)n.dataset.good=String(good);}
 function hosts(){return scopes().flatMap(r=>Array.from(r.querySelectorAll('.bn-status,.bn-unified-host'))).filter(h=>h.getClientRects().length&&!h.closest('[hidden]'));}
 function paint(){const p=valid(packet)?packet:null,now=Date.now();for(const host of hosts()){mount(host);const el=host.querySelector('.bn-unified');const l=p?.desktop,o=p?.oa,t=p?.telegram,q=p?.quota;
  for(const [key,state] of [['oa',o?.state],['desktop',l?.state],['tg',t?.state],['bridge',l?.bridge]])write(el,key,labels[state]||'ไม่ทราบ', ['ready','scheduled'].includes(state));
- write(el,'oa-note',o?.enabled==null?'อ่านตารางไม่ได้':o.enabled+' รายการตามตาราง');write(el,'desktop-note',l?l.online?'เครื่องออนไลน์':'เครื่องไม่ออนไลน์':'อ่านสถานะไม่ได้');write(el,'tg-note',t?.enabled==null?'อ่านตารางไม่ได้':t.enabled+' / '+t.total+' เปิดใช้');write(el,'general',l?.general?l.general.enabled+' / '+l.general.total:'—');write(el,'queue',l?.pending==null?'คิว —':'คิว '+l.pending+' รายการ');write(el,'quota',q?(q.limit===null?'ไม่จำกัด / ใช้ '+q.used:q.remaining+' / '+q.limit):'—');
+ write(el,'oa-note',o?.enabled==null?'อ่านตารางไม่ได้':o.enabled+' รายการตามตาราง');write(el,'desktop-note',l?l.online?'เครื่องออนไลน์':'เครื่องไม่ออนไลน์':'อ่านสถานะไม่ได้');write(el,'tg-note',t?.enabled==null?'อ่านตารางไม่ได้':t.enabled+' / '+t.total+' เปิดใช้');dailyPaint125(el,l,now);write(el,'quota',q?(q.limit===null?'ไม่จำกัด / ใช้ '+q.used:q.remaining+' / '+q.limit):'—');
  const at=p?.nextAt,remain=at?Math.max(0,Math.ceil((at-now)/1000)):0;write(el,'time',at?clock(at)+' น.':'—');write(el,'source',at?p.sources.join(' + '):'ยังไม่มีเวลาที่ทราบ');write(el,'date',at?date(at):'—');write(el,'count',at?[Math.floor(remain/3600),Math.floor(remain%3600/60),remain%60].map(x=>String(x).padStart(2,'0')).join(':'):'—');write(el,'coverage',!p?'ไม่ยืนยันสถานะล่าสุด':p.partial?'ข้อมูลบางระบบไม่พร้อม · แสดงเฉพาะเวลาที่ทราบ':at&&!remain?'ถึงเวลาตามตาราง · รอรอบอัปเดต':'เวลาตามตาราง · วันหยุด/ข้อมูล/รอบ Trigger อาจทำให้ไม่ส่ง');write(el,'fresh',p?'อัปเดต '+clock(p.generatedAt)+' · OA/TG มีแคช':'รอเชื่อมต่อ API กลาง');
  }}
 async function refresh(){if(busy||document.hidden||!hosts().length)return;busy=true;const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),16000);try{const r=await fetch(endpoint,{credentials:'omit',cache:'no-store',signal:ctrl.signal});const d=await r.json();if(!r.ok||d.ok!==true||!valid(d.result))throw Error('Unavailable');packet=d.result;}catch{packet=null;}finally{clearTimeout(timer);busy=false;last=Date.now();paint();}}
