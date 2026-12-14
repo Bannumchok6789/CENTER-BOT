@@ -33,7 +33,7 @@ window.bnLotteryPanel = function(root, api) {
       .lr label{flex:1 1 165px;display:flex;align-items:center;gap:8px;cursor:pointer}
       .lr input[type=checkbox]{width:19px;height:19px;accent-color:#167bce}
       .lr small{flex:1 1 110px}
-      .lr .list{max-height:52vh;overflow:auto;margin-top:10px}
+      .lr .list{max-height:none;overflow:visible;margin-top:10px}
       .lr pre{white-space:pre-wrap;font:inherit;line-height:1.7}
       .lr dialog{width:min(380px,86vw);border:1px solid #8194ae66;border-radius:18px;padding:18px;color:CanvasText;background:Canvas}
       .lr dialog::backdrop{background:#14233a77}
