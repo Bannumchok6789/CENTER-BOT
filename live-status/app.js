@@ -27,6 +27,13 @@ if(desktopView){document.body.dataset.desktop='1';$('installArea').hidden=true;s
 (function theme(){const b=$('themeSwitch');let value='light';try{if(localStorage.getItem('bn-monitor-theme-v31')==='dark')value='dark';}catch(e){}function paint(){document.documentElement.dataset.theme=value;b.textContent=value==='dark'?'☀ ธีมสว่าง':'☾ ธีมมืด';b.setAttribute('aria-pressed',String(value==='light'));document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--bn-ui-bg').trim();}b.onclick=()=>{value=value==='dark'?'light':'dark';try{localStorage.setItem('bn-monitor-theme-v31',value);}catch(e){}paint();};paint();})();
 
 (function initStatus(){
+  // Public Monitor uses only the aggregate endpoint. Local Windows retains its private status.
+  if(!desktopView && typeof window.BnUnifiedMarkup==='function'){
+    $('sharedStatus').classList.add('bn-unified-host');
+    $('sharedStatus').innerHTML=window.BnUnifiedMarkup('monitor');
+    if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+    return;
+  }
   const shared=window.BnStatus;
   if(!shared||!['markup','draw','clear','tick','central'].every(k=>typeof shared[k]==='function')){
     $('sharedStatus').textContent='โหลดส่วนแสดงสถานะไม่สำเร็จ';
