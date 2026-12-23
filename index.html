@@ -893,7 +893,7 @@ ${window.bnManagementCSS}
     <div id="panel" hidden>
       <div class="smart-stats"><div class="smart-stat"><small>รายชื่อใน Backend</small><strong id="smart-total">—</strong><small>คำสั่งที่ค้นหาได้</small></div><div class="smart-stat"><small>LINE OA</small><strong>Command</strong><small>ตอบเมื่อมีคำสั่งเท่านั้น</small></div></div>
       <div id="rc9-savebar" class="rc9-savebar"><div id="rc9-save-status" role="status" aria-live="polite" data-state="neutral">กำลังโหลดตาราง...</div><button id="rc9-save" class="btn primary" type="button" disabled>บันทึก</button></div><div class="dash-actions line-tabs rc9-main-tabs" role="group" aria-label="ระบบ LINE"><button id="ops-groups" class="btn" type="button"><span>LINE OA</span></button><button id="ops-desktop" class="btn" type="button"><svg class="smart-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>LINE DESKTOP</span></button></div><div id="rc9-oa-tabs" class="dash-actions rc9-oa-tabs"><button id="ops-home" class="btn" type="button"><svg class="smart-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>ภาพรวม</span></button><button id="ops-command" class="btn" type="button"><svg class="smart-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H8l-5 3 2-6a8 8 0 1 1 16-5Z"/></svg><span>คำสั่ง LINE</span></button><button id="ops-calendar" class="btn" type="button"><svg class="smart-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>ปฏิทินตลาด</span></button></div><section id="ops-desktop-section" class="section" hidden></section>
-      <section id="ops-groups-section" class="section" hidden><div class="headline"><h3>LINE OA · จัดการกลุ่ม</h3><button id="line-groups-refresh" class="btn primary" type="button">โหลดรายชื่อ</button></div><p class="subnote">การจัดการสิทธิ์กลุ่มและสูตรมีผลทันที · เชิญ OA เข้ากลุ่ม แล้วพิมพ์ /ลงทะเบียน จากนั้นเทียบรหัสกลุ่ม 8 ตัวก่อนอนุมัติ</p><p id="line-groups-status" role="status" class="subnote"></p><div id="line-groups-list" style="display:grid;gap:10px"></div></section>
+      <section id="ops-groups-section" class="section" hidden><div class="headline"><h3>LINE OA · จัดการกลุ่ม</h3><button id="line-groups-refresh" class="btn primary" type="button">โหลดรายชื่อ</button></div><p class="subnote">การจัดการสิทธิ์กลุ่มและสูตรมีผลทันที · เชิญ OA เข้ากลุ่ม แล้วพิมพ์ /ลงทะเบียน จากนั้นเทียบรหัสกลุ่ม 8 ตัวก่อนอนุมัติ</p><details id="member199" style="margin:12px 0;padding:14px;border:1px solid #94a3b866;border-radius:16px"><summary style="cursor:pointer;font-size:17px;font-weight:700">สมาชิก 199 บาท · ตรวจวันครบรอบ</summary><p class="subnote">นับจากวันตรวจสลิปผ่านตามเวลาไทยถึงวันเดียวกันเดือนถัดไป ถ้าไม่มีวันนั้นให้ใช้วันสุดท้ายของเดือน แสดงเฉพาะรอบแรกที่บันทึกไว้ กรุณาตรวจยอดต่ออายุก่อนดำเนินการ</p><div style="display:flex;gap:8px;flex-wrap:wrap"><select aria-label="ช่วงวันครบกำหนด" id="member199View" style="max-width:100%;width:auto;min-height:42px"><option value="all">ทั้งหมด</option><option value="today">ครบวันนี้</option><option value="soon">อีก 1–3 วัน</option><option value="late">เลยกำหนด</option><option value="active">เกิน 3 วัน</option></select><button id="member199Reload" class="btn" type="button">รีเฟรช</button></div><p id="member199Note" role="status"></p><div id="member199Content"></div></details><p id="line-groups-status" role="status" class="subnote"></p><div id="line-groups-list" style="display:grid;gap:10px"></div></section>
       <section id="ops-home-section" class="section ops-section"><div class="headline"><h3>ภาพรวมระบบ · Dashboard</h3><span class="subnote">ข้อมูลจากการเชื่อมต่อจริง</span></div><div class="ops-grid"><div class="ops-card"><small>Admin API</small><strong id="ops-api">ยังไม่ตรวจสอบ</strong><div id="ops-checked" class="ops-muted"></div><button id="ops-check" class="btn" type="button">ตรวจการเชื่อมต่อ</button></div><div class="ops-card"><small>LINE Reply</small><strong>เรียกด้วย /ชื่อหวย</strong><div class="ops-muted">สถานะ webhook ต้องตรวจด้วยการพิมพ์คำสั่งในกลุ่มจริง</div></div></div></section>
       <section class="section" id="ops-command-section"><div class="headline"><strong>ค้นหาคำสั่ง LINE</strong></div>
       <label class="label" for="smart-search">ชื่อหวย</label><input id="smart-search" class="input" type="search" placeholder="เช่น ลาวพัฒนา หรือ ฮานอย" autocomplete="off">
@@ -979,6 +979,50 @@ function renderLineGroupsV78(data){
   list.append(card);
  }
 }
+
+// Admin-only membership dates. No persistent client cache.
+(function(){
+ const box=el('member199'),content=el('member199Content'),select=el('member199View'),note=el('member199Note');
+ let request=0,current=0,timer;
+ const clear=()=>{request++;clearTimeout(timer);content.replaceChildren();note.textContent='';};
+ const close=()=>{box.open=false;clear();};
+ const date=s=>{const [y,m,d]=s.split('-');return d+'/'+m+'/'+(+y+543);};
+ const labels={all:'ทั้งหมด',late:'เลยกำหนด',today:'ครบวันนี้',soon:'อีก 1–3 วัน',active:'เกิน 3 วัน'};
+ const make=(tag,label)=>{const n=document.createElement(tag);n.textContent=label;return n;};
+ async function load(page){
+   if(!box.open)return;
+   clear();const seq=request;note.textContent='กำลังตรวจวันครบรอบ…';
+   try{
+    const v=await api('members_199',{filter:select.value,page});
+    if(seq!==request||!box.open)return;
+    current=page;
+    for(const opt of select.options)opt.textContent=labels[opt.value]+' ('+v.counts[opt.value]+')';
+    note.textContent='ณ '+date(v.today)+' · ครบวันนี้ '+v.counts.today+' · อีก 1–3 วัน '+v.counts.soon+' · เลยกำหนด '+v.counts.late;
+    for(const r of v.rows){
+      const row=make('div','');row.style.cssText='padding:12px 0;border-bottom:1px solid #94a3b844;overflow-wrap:anywhere';
+      const who=make('div','');who.style.cssText='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px';
+      const status=make('b',r.days<0?'เลยกำหนด '+(-r.days)+' วัน':r.days===0?'ครบวันนี้':'อีก '+r.days+' วัน');
+      status.style.cssText='font-size:13px;padding:3px 9px;border-radius:12px;'+(r.days<0?'background:#fee2e2;color:#991b1b':r.days<=3?'background:#fef3c7;color:#854d0e':'background:#d1fae5;color:#065f46');
+      who.append(make('b',(r.name||'สมาชิก')+' · …'+r.ref),status);
+      row.append(who,make('div','ตรวจผ่าน '+date(r.started)+' · ครบกำหนด '+date(r.due)));
+      content.append(row);
+    }
+    if(!v.rows.length)content.append(make('p','ไม่มีรายการในช่วงนี้'));
+    const pages=Math.max(1,Math.ceil(v.counts[select.value]/v.size));
+    if(pages>1||page){
+      const nav=make('div','');nav.style.cssText='display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px';
+      const button=(label,n)=>{const b=make('button',label);b.type='button';b.className='btn';b.disabled=n<0||n>=pages;b.onclick=()=>load(n);return b;};
+      nav.append(button('ก่อนหน้า',page-1),make('span',(page+1)+' / '+pages),button('ถัดไป',page+1));content.append(nav);
+    }
+    timer=setTimeout(close,290000);
+   }catch(e){if(seq===request)note.textContent=e.message==='Unknown action'?'กรุณาอัปเดต Worker เป็น RC5.5.8':e.message;}
+ }
+ box.ontoggle=()=>{if(box.open){select.value='all';load(0);}else clear();};
+ select.onchange=()=>load(0);el('member199Reload').onclick=()=>load(current);
+ for(const ev of ['bn-line-admin-invalidated','bn-line-manage-expired','pagehide'])window.addEventListener(ev,close);
+ new MutationObserver(()=>{if(el('ops-groups-section').hidden)close();}).observe(el('ops-groups-section'),{attributes:true,attributeFilter:['hidden']});
+})();
+
 el('line-groups-refresh').onclick=()=>{loadLineGroupsV78();loadQuotaV732();};
 let quotaBusyV732=false, quotaSnapshotV733=null, quotaErrorV733='';
 function renderMemberV733(node){
@@ -1385,7 +1429,7 @@ function autoPin(){syncPin();if(!pinBusy&&pinInput.value.length===6&&pinDialog.o
 for(const k of ['1','2','3','4','5','6','7','8','9','','0','⌫']){const b=document.createElement(k?'button':'span');if(k){b.type='button';b.textContent=k;b.onclick=()=>{if(pinBusy)return;pinInput.value=k==='⌫'?pinInput.value.slice(0,-1):pinInput.value+k;autoPin();};}pinDialog.querySelector('.pin-keys').append(b);}
 pinInput.oninput=autoPin;
 function openPin(){if(pinDialog.open)return;pinInput.value='';pinError.textContent='';syncPin();pinDialog.showModal();pinInput.focus({preventScroll:true});}
-function lockManagement(returnHome=true){pinEpoch++;manageOpen=false;clearTimeout(idleTimer);window.bnLineAdmin.lock();if(pinDialog.open)pinDialog.close();pinInput.value='';clear();if(returnHome&&!app.hidden)show(0);}
+function lockManagement(returnHome=true){el('member199').open=false;pinEpoch++;manageOpen=false;clearTimeout(idleTimer);window.bnLineAdmin.lock();if(pinDialog.open)pinDialog.close();pinInput.value='';clear();if(returnHome&&!app.hidden)show(0);}
 window.bnLineLeave=()=>{if(manageOpen||pinDialog.open||pinBusy)lockManagement();};function activity(){if(!manageOpen||host.hidden)return;lastActivity=Date.now();clearTimeout(idleTimer);idleTimer=setTimeout(()=>lockManagement(),300000);const now=Date.now();if(now-lastTouch>30000){lastTouch=now;window.bnLineAdmin.api('pin_touch').catch(()=>lockManagement());}}
 for(const ev of ['pointerdown','keydown','touchstart','wheel'])document.addEventListener(ev,activity,{passive:true,capture:true});
 window.addEventListener('bn-line-manage-expired',()=>lockManagement());window.addEventListener('bn-line-admin-invalidated',()=>lockManagement(false));
