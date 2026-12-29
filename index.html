@@ -1511,7 +1511,7 @@ ${window.bnManagementCSS}
         <div class="tg-save"><div id="schedule-count" role="status" aria-live="polite"></div><button id="save" class="btn primary" type="button">บันทึกตารางเวลา</button></div>
         <div class="tg-master-row"><div class="tg-master"><strong id="mode"></strong><button id="tg-enable" class="btn" type="button">เปิดทั้งหมด</button><button id="tg-disable" class="btn" type="button">ปิดทั้งหมด</button></div><button id="add" class="btn soft" type="button">+ เพิ่มรายชื่อหวย</button></div>
         <p class="subnote">ใบเปิดฮานอยไม่ต้องเลือกสูตร · รายการที่ยังไม่อนุญาตส่งจะปิดไว้</p>
-        <div class="tg-bulk" role="group" aria-label="เลือกสูตรทุกตาราง"><strong>เลือกสูตรทั้งหมด</strong><label><input id="bulk-f1" type="checkbox" checked> V.1</label><label><input id="bulk-f2" type="checkbox"> V.2</label><label><input id="bulk-f3" type="checkbox" checked> V.3</label><label><input type="checkbox" id="bulk-f4"> V.4</label><label><input type="checkbox" id="bulk-f5"> V.5</label><button id="bulk-save" class="btn primary" type="button">นำสูตรไปใช้ทั้งหมด</button><small>ยกเว้นใบเปิดฮานอย · กดบันทึกตารางเวลาเพื่อยืนยัน</small></div>
+        <div class="tg-bulk" role="group" aria-label="เลือกสูตรทุกตาราง"><strong>เลือกสูตรทั้งหมด</strong><label><input id="bulk-f1" type="checkbox"> V.1</label><label><input id="bulk-f2" type="checkbox"> V.2</label><label><input id="bulk-f3" type="checkbox"> V.3</label><label><input type="checkbox" id="bulk-f4"> V.4</label><label><input type="checkbox" id="bulk-f5"> V.5</label><button id="bulk-save" class="btn primary" type="button">นำสูตรไปใช้ทั้งหมด</button><button type="button" id="bulk-reset" class="btn" hidden>ยกเลิกการเลือก</button><small>ขีดกลางหมายถึงบางรายการ · เลือกสูตรแล้วกดนำไปใช้ทั้งหมดก่อนบันทึก · ยกเว้นใบเปิดฮานอย</small></div>
         <div id="rows" class="tg-table-wrap"></div>
       </section>
       <dialog id="add-lottery-dialog" aria-labelledby="add-lottery-title">
@@ -1573,7 +1573,7 @@ function render(){
  const eligible=state.rows.filter(r=>!state.directory.find(d=>d.key===r.key)?.previewOnly);
  el('mode').textContent=(state.active?'SMART AUTO เปิด':'ตัวตั้งเวลา Telegram ยังไม่เปิด')+' · เปิดส่ง '+enabled+'/'+total;
  el('schedule-count').textContent=`ทั้งหมด ${total} รายการ · เปิด ${enabled} · ปิด ${total-enabled}`;
- el('tg-enable').disabled=eligible.every(r=>r.enabled);el('tg-disable').disabled=!enabled;syncBulk();
+ el('tg-enable').disabled=eligible.every(r=>r.enabled);el('tg-disable').disabled=!enabled;if(!bulkPending)readBulkRows();syncBulk();
  if(!total){rows.textContent='ยังไม่มีรายการ';return;}
  const table=document.createElement('table');table.className='v10-table';table.setAttribute('aria-label','ตาราง Telegram AUTO');const head=table.createTHead().insertRow();
  for(const [title,cls] of [['เวลา','time'],['ชื่อรายการ','name'],['สูตร','formulas'],['เปิดส่ง','status'],['จัดการ','delete']]){const th=document.createElement('th');th.scope='col';th.className='v10-col-'+cls;th.textContent=title;head.append(th);}
@@ -1581,7 +1581,7 @@ function render(){
  for(const r of state.rows){r.formulas=r.formulas??[1,3];const current=state.directory.find(d=>d.key===r.key),tr=body.insertRow();
  const time=document.createElement('input');time.type='time';time.value=r.time;time.setAttribute('aria-label','เวลาส่ง');time.onchange=()=>{r.time=time.value;dirty();render();};tr.insertCell().append(time);
  const sel=document.createElement('select');sel.setAttribute('aria-label','ชื่อรายการ');for(const d of state.directory){const o=document.createElement('option');o.value=d.key;o.textContent=d.name;o.disabled=d.key!==r.key&&state.rows.some(x=>x.key===d.key);sel.append(o);}if(!current){const o=document.createElement('option');o.value=r.key;o.textContent=r.key;sel.append(o);}sel.value=r.key;sel.onchange=()=>{r.key=sel.value;if(state.directory.find(d=>d.key===r.key)?.previewOnly)r.enabled=false;dirty();render();};tr.insertCell().append(sel);
- const fs=document.createElement('div');fs.className='v10-choice';tr.insertCell().append(fs);if(r.key==='hanoi-opening')fs.textContent='ใบเปิด · สูตรเฉพาะ';else for(const f of [1,2,3,4,5]){const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=r.formulas.includes(f);c.onchange=()=>{const next=c.checked?[...new Set([...r.formulas,f])].sort():r.formulas.filter(x=>x!==f);if(!next.length){c.checked=true;status('ต้องเลือกอย่างน้อย 1 สูตร');return;}r.formulas=next;dirty();};label.append('V.'+f,c);fs.append(label);}
+ const fs=document.createElement('div');fs.className='v10-choice';tr.insertCell().append(fs);if(r.key==='hanoi-opening')fs.textContent='ใบเปิด · สูตรเฉพาะ';else for(const f of [1,2,3,4,5]){const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=r.formulas.includes(f);c.onchange=()=>{const next=c.checked?[...new Set([...r.formulas,f])].sort():r.formulas.filter(x=>x!==f);if(!next.length){c.checked=true;status('ต้องเลือกอย่างน้อย 1 สูตร');return;}r.formulas=next;if(!bulkPending){readBulkRows();syncBulk();}dirty();};label.append('V.'+f,c);fs.append(label);}
  const toggle=document.createElement('input');toggle.type='checkbox';toggle.className='v10-switch';toggle.checked=r.enabled;toggle.disabled=!!current?.previewOnly;toggle.setAttribute('role','switch');toggle.setAttribute('aria-label','เปิดส่งรายการ');toggle.onchange=()=>{r.enabled=toggle.checked;dirty();render();};tr.insertCell().append(toggle);
  const actions=tr.insertCell();const preview=document.createElement('button');preview.type='button';preview.textContent='ดู';preview.title='ดูตัวอย่างข้อความ';preview.onclick=()=>showPreview(r.key,[...r.formulas]);const del=document.createElement('button');del.type='button';del.className='v10-delete';del.textContent='ลบ';del.onclick=()=>{if(!confirm('ลบรายการนี้จากฉบับร่าง?'))return;state.rows=state.rows.filter(x=>x!==r);dirty();render();};actions.append(preview,' ',del);
  const rec=state.recovery?.[r.key];if(rec?.pending===true){
@@ -1596,11 +1596,17 @@ function render(){
 el('tg-enable').onclick=()=>{if(!state||el('save').disabled)return;state.rows.forEach(r=>{r.enabled=!state.directory.find(d=>d.key===r.key)?.previewOnly;});render();status('เปิดรายการที่อนุญาตแล้ว — กรุณาบันทึกตารางเวลา');};
 el('tg-disable').onclick=()=>{if(!state||el('save').disabled)return;state.rows.forEach(r=>r.enabled=false);render();status('ปิดทุกรายการแล้ว — กรุณาบันทึกตารางเวลา');};
 async function loadState(){status('กำลังเชื่อมต่อ...');try{state=await api('state');if(!state||![5,6].includes(Number(state.version))||!Array.isArray(state.directory)||!Array.isArray(state.rows))throw Error('Backend ไม่รองรับหรือข้อมูลไม่ครบ');state.last=state.last||{};state.recovery=recoveryMap(state.recovery);state.openIndex=null;render();el('panel').hidden=false;status('เชื่อมต่อสำเร็จ');}catch(e){status(e.message);}}
-const bulkIds=['bulk-f1','bulk-f2','bulk-f3','bulk-f4','bulk-f5'];
+const bulkIds=['bulk-f1','bulk-f2','bulk-f3','bulk-f4','bulk-f5'];let bulkPending=false;
+function readBulkRows(){
+ const rows=state.rows.filter(r=>r.key!=='hanoi-opening');
+ bulkIds.forEach((id,i)=>{const c=el(id),n=rows.filter(r=>(r.formulas??[1,3]).includes(i+1)).length;
+ c.checked=n>0&&n===rows.length;c.indeterminate=n>0&&n<rows.length;});
+}
+function tgRowSignature(rows){return JSON.stringify(rows.map(r=>[r.key,r.time,r.enabled,[...new Set(r.formulas)].sort()]));}
 const bulkSelected=()=>bulkIds.flatMap((id,i)=>el(id).checked?[i+1]:[]);
-function syncBulk(){el('bulk-save').disabled=!state?.rows?.length||!bulkSelected().length||el('save').disabled;}
-for(const id of bulkIds)el(id).onchange=syncBulk;
-el('bulk-save').onclick=()=>{const formulas=bulkSelected();if(!state?.rows?.length||!formulas.length||el('save').disabled)return;state.rows.forEach(r=>{if(r.key!=='hanoi-opening')r.formulas=[...formulas];});render();status('นำสูตรไปใช้แล้ว — กรุณาบันทึกตารางเวลา');};
+function syncBulk(){el("bulk-reset").hidden=!bulkPending;el('bulk-save').disabled=!bulkPending||!state?.rows?.some(r=>r.key!=='hanoi-opening')||!bulkSelected().length||el('save').disabled;}
+for(const id of bulkIds)el(id).onchange=()=>{if(!bulkPending)for(const k of bulkIds)el(k).indeterminate=false;bulkPending=true;syncBulk();status('เลือกสูตรแล้ว กดนำสูตรไปใช้ทั้งหมด แล้วกดบันทึกตารางเวลา');};el('bulk-reset').onclick=()=>{bulkPending=false;readBulkRows();syncBulk();status('แสดงสูตรตามตารางแล้ว');};
+el('bulk-save').onclick=()=>{const formulas=bulkSelected();if(!state?.rows?.length||!formulas.length||el('save').disabled)return;bulkPending=false;state.rows.forEach(r=>{if(r.key!=='hanoi-opening')r.formulas=[...formulas];});render();status('นำสูตรไปใช้แล้ว — กรุณาบันทึกตารางเวลา');};
 const addLotteryDialog=el('add-lottery-dialog');
 const addLotteryFormulas=()=>[1,2,3,4,5].filter(f=>el('add-lottery-f'+f).checked);
 function closeAddLottery(){if(addLotteryDialog.open)addLotteryDialog.close();}
@@ -1630,7 +1636,20 @@ el('add-lottery-confirm').onclick=()=>{
  if(!formulas.length)return fail('กรุณาเลือกอย่างน้อย 1 สูตร');
  state.rows.push({key,time,enabled:false,formulas});state.openIndex=state.rows.length-1;closeAddLottery();render();status('เพิ่มรายการลงแถวแล้ว — ยังไม่ได้บันทึกตารางเวลาไปยัง Backend');
 };
-async function saveSchedule(){if(el('save').disabled)return;el('save').disabled=true;syncBulk();try{await api('save',{rows:state.rows});status('บันทึกตารางเวลาสำเร็จ');return true;}catch(e){status('บันทึกไม่สำเร็จ: '+e.message+' — กรุณาลองบันทึกอีกครั้ง');return false;}finally{el('save').disabled=false;syncBulk();}}
+async function saveSchedule(){
+ if(!state||el('save').disabled)return;
+ if(bulkPending){status('ยังไม่ได้ใช้สูตรรวม กรุณากดนำสูตรไปใช้ทั้งหมดก่อนบันทึก');el('bulk-save').scrollIntoView({block:'center'});return false;}
+ const rows=state.rows.map(({key,time,enabled,formulas})=>({key,time,enabled,formulas:[...formulas]}));
+ el('save').disabled=true;syncBulk();let written=false;
+ try{
+ await api('save',{rows});written=true;
+ const echo=await api('state');
+ if(!Array.isArray(echo?.rows)||tgRowSignature(echo.rows)!==tgRowSignature(rows))throw Error('ข้อมูลที่อ่านกลับจาก TG ไม่ตรงกับตารางที่ส่งไป');
+ if(bulkPending||tgRowSignature(state.rows)!==tgRowSignature(rows)){status('บันทึกชุดก่อนแล้ว ยังมีการเปลี่ยนแปลงที่ไม่ได้บันทึก');return false;}
+ readBulkRows();status('บันทึกและตรวจสอบตาราง TG แล้ว '+rows.length+' รายการ');return true;
+ }catch(e){status((written?'ยังยืนยันการบันทึกไม่ได้ · ':'บันทึกไม่สำเร็จ · ')+e.message);return false;}
+ finally{el('save').disabled=false;syncBulk();}
+}
 // V19.9.2: floating reorder animation.
 const orderDialog=document.createElement('dialog');orderDialog.id='order-dialog';orderDialog.setAttribute('aria-label','จัดลำดับรายการ');
 orderDialog.innerHTML=`<div class="ord-head"><strong>จัดลำดับรายการ</strong><button type="button" class="btn" id="ord-close" aria-label="ปิด">×</button></div><p class="subnote">ติ๊กหลายรายการ แล้วลากที่ ☰ เพื่อย้ายพร้อมกัน หรือใช้ปุ่มขึ้น–ลง</p><div class="ord-tools"><label><input type="checkbox" id="ord-all"> เลือกทั้งหมด</label><span id="ord-count"></span><button class="btn" id="ord-up" type="button">↑ ขึ้น</button><button class="btn" id="ord-down" type="button">↓ ลง</button></div><div id="ord-list"></div><div class="ord-foot"><button class="btn" id="ord-cancel" type="button">ยกเลิก</button><button class="btn primary" id="ord-save" type="button">บันทึกลำดับ</button></div>`;
