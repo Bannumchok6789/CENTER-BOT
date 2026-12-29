@@ -795,40 +795,6 @@ html #siteApp .workspace-nav .nav-footer #logoutBtn{border-color:color-mix(in sr
  function localLock(platform){grantEpoch[platform]++;const g=grants[platform],t=token;grants[platform]='';if(g&&t)managedRequest(platform,'pin_lock',{},t,g).catch(()=>{});}
  function makeApi(platform){return {async api(action,extra={}){const t=token,g=grants[platform],n=grantEpoch[platform];try{const v=await managedRequest(platform,action,extra,t,g);if(t!==token||n!==grantEpoch[platform])throw Error('หน้าจัดการถูกล็อก');return v;}catch(e){if(t===token&&n===grantEpoch[platform]){if(e.status===401)invalidate(e.message);else if(e.status===403)expire(platform);}throw e;}},async unlock(pin){const n=++grantEpoch[platform],t=token;try{const v=await managedRequest(platform,'pin_unlock',{pin},t,'');if(n!==grantEpoch[platform]||t!==token){await managedRequest(platform,'pin_lock',{},t,v.token).catch(()=>{});return false;}grants[platform]=v.token;return true;}catch(e){if(e.status===401&&t===token)invalidate(e.message);throw e;}},lock(){localLock(platform);},logout};}
  window.bnLineAdmin=makeApi('line');window.bnTgShared=makeApi('tg');window.bnTgAdmin=window.bnTgShared;
-window.bnTgPreviewOnce=async function(key,formulas){
- const t=token,n=epoch;
- try{return await managedRequest('tg','preview',{key,rows:{formulas}},t,'')}
- catch(e){if(!/PIN/i.test(e.message)||t!==token||n!==epoch)throw e;}
- const dlg=document.createElement('dialog');
- dlg.style.cssText='border:none;border-radius:18px;padding:22px;max-width:85vw;color:#152536';
- dlg.innerHTML='<form><strong>ยืนยัน PIN จัดการ Telegram</strong><p>ใช้ดูตัวอย่างครั้งนี้เท่านั้น</p><input aria-label="PIN จัดการ Telegram" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required autocomplete="off" style="font-size:20px;padding:9px;width:90%"><p role="alert"></p><button type="button" class="btn">ยกเลิก</button> <button type="submit" class="btn primary">ยืนยัน</button></form>';
- document.body.append(dlg);
- const input=dlg.querySelector('input'),form=dlg.querySelector('form');
- let grant='';
- try{
- await new Promise((resolve,reject)=>{
- const cancel=()=>{dlg.close();reject(Error('ยกเลิกการดูตัวอย่าง'))};
- dlg.oncancel=e=>{e.preventDefault();cancel()};dlg.querySelector('button').onclick=cancel;
- form.onsubmit=async e=>{
- e.preventDefault();if(input.disabled)return;
- if(t!==token||n!==epoch)return cancel();
- input.disabled=true;
- try{
- const pending=managedRequest('tg','pin_unlock',{pin:input.value},t,'');input.value='';
- const v=await pending;
- if(!v.token)throw Error('ยืนยัน PIN ไม่สำเร็จ');
- if(!dlg.open||t!==token||n!==epoch){await managedRequest('tg','pin_lock',{},t,v.token).catch(()=>{});return cancel()}
- grant=v.token;resolve();
- }catch(err){dlg.querySelector('p[role]').textContent=err.message;input.disabled=false;input.focus()}
- };
- dlg.showModal();input.focus();
- });
- dlg.close();
- const v=await managedRequest('tg','preview',{key,rows:{formulas}},t,grant);
- if(n!==epoch||t!==token)throw Error('กรุณาเข้าสู่ระบบใหม่');
- return v;
- }finally{input.value='';dlg.remove();if(grant)await managedRequest('tg','pin_lock',{},t,grant).catch(()=>{});}
-};
 
  show(false);
  form.addEventListener('submit',async e=>{e.preventDefault();if(submit.disabled||!/^\d{6}$/.test(password.value))return;submit.disabled=true;error.textContent='';const n=++epoch;try{const remember=document.getElementById('adminRemember').checked;const v=await request('login',{pin:password.value,remember},'');if(n!==epoch)return;token=v.token;clear();try{(remember?localStorage:sessionStorage).setItem(key,token)}catch{};show(true);}catch(e){if(n===epoch){error.textContent=e.message;password.value='';}}finally{submit.disabled=false;}});
@@ -931,7 +897,7 @@ ${window.bnManagementCSS}
       <section id="ops-home-section" class="section ops-section"><div class="headline"><h3>ภาพรวมระบบ · Dashboard</h3><span class="subnote">ข้อมูลจากการเชื่อมต่อจริง</span></div><div class="ops-grid"><div class="ops-card"><small>Admin API</small><strong id="ops-api">ยังไม่ตรวจสอบ</strong><div id="ops-checked" class="ops-muted"></div><button id="ops-check" class="btn" type="button">ตรวจการเชื่อมต่อ</button></div><div class="ops-card"><small>LINE Reply</small><strong>เรียกด้วย /ชื่อหวย</strong><div class="ops-muted">สถานะ webhook ต้องตรวจด้วยการพิมพ์คำสั่งในกลุ่มจริง</div></div></div></section>
       <section class="section" id="ops-command-section"><div class="headline"><strong>ค้นหาคำสั่ง LINE</strong></div>
       <label class="label" for="smart-search">ชื่อหวย</label><input id="smart-search" class="input" type="search" placeholder="เช่น ลาวพัฒนา หรือ ฮานอย" autocomplete="off">
-      <div class="smart-formulas"><label><input type="radio" name="smart-f" value="default" checked> ทุกสูตร (ตัวอย่าง)</label><label><input type="radio" name="smart-f" value="1"> V.1 ชมพู</label><label><input type="radio" name="smart-f" value="2"> V.2 ฟ้า</label><label><input type="radio" name="smart-f" value="3"> V.3 ม่วง</label><label><input type="radio" name="smart-f" value="4"> V.4 สถิติ</label><label><input type="radio" name="smart-f" value="5"> V.5 LIVE + STAT30 (TG)</label></div>
+      <div class="smart-formulas"><label><input type="radio" name="smart-f" value="default" checked> ทุกสูตร (ตัวอย่าง)</label><label><input type="radio" name="smart-f" value="1"> V.1 ชมพู</label><label><input type="radio" name="smart-f" value="2"> V.2 ฟ้า</label><label><input type="radio" name="smart-f" value="3"> V.3 ม่วง</label><label><input type="radio" name="smart-f" value="4"> V.4 สถิติ</label><label><input type="radio" name="smart-f" value="5"> V.5 LIVE + STAT30</label></div>
       <p class="smart-caption" id="smart-count"></p><div id="smart-list" class="smart-list"></div></section>
       <details id="ops-guide-section" class="section dash-guide"><summary>คู่มือคำสั่ง</summary><div class="smart-guide">/ชื่อหวย — เรียกสูตรตามสิทธิ์กลุ่ม<br>/ชื่อหวย V1 — เลือกสูตรเดียว (V2 หรือ V3 ได้)<br>/ค้นหา ฮานอย — ค้นหาชื่อบางส่วน<br>/รายชื่อหวย — แสดงรายชื่อ<br>/วิธีใช้ — แสดงคู่มือ</div></details>
       <section class="section ops-section" id="ops-market-section"><div class="headline"><h3>Market Calendar · 16 ตลาด</h3><button id="ops-market-load" class="btn primary" type="button">โหลดปฏิทิน</button></div><div class="ops-tools"><label for="ops-market-date">วันที่ตลาด</label><input id="ops-market-date" class="input" type="date"></div><p id="ops-market-status" class="ops-muted" role="status">ยังไม่ได้โหลดข้อมูล</p><div id="ops-market-list" class="ops-market"></div><p class="ops-muted">แสดงวันทำการตามปฏิทิน ไม่ใช่สถานะซื้อขาย ณ เวลาปัจจุบัน · <a class="ops-link" href="https://script.google.com/macros/s/AKfycbxssN2hAbfLevMrsqTnkFp0Z3AYyUCWYUbIkGuoo9wZoHnU2f8s5SXLumoFEywYNlLphw/exec" target="_blank" rel="noopener noreferrer">เปิด API โดยตรง</a></p></section>
@@ -960,7 +926,7 @@ el('preview-close').onclick=closePreview;el('preview-done').onclick=closePreview
 previewDialog.addEventListener('cancel',e=>{e.preventDefault();closePreview();});
 previewDialog.addEventListener('click',e=>{if(e.target!==previewDialog)return;const b=previewDialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closePreview();});
 window.addEventListener('bn-line-admin-invalidated',closePreview);
-async function showPreview(key,formulas){const n=++previewEpoch;el('preview').textContent='กำลังโหลด...';if(!previewDialog.open)previewDialog.showModal();try{const v=await (formulas.includes(5)?window.bnTgPreviewOnce(key,formulas):api('preview',{key,rows:{formulas}}));if(n!==previewEpoch||!previewDialog.open)return;el('preview').style.textAlign=key==='hanoi-opening'?'center':'';el('preview').textContent=window.formatSingleFormulaPreview(v.text,{key,formulas});status('โหลดตัวอย่างแล้ว — ไม่ส่ง LINE');}catch(e){if(n!==previewEpoch||!previewDialog.open)return;el('preview').textContent=e.message;status(e.message);}}
+async function showPreview(key,formulas){const n=++previewEpoch;el('preview').textContent='กำลังโหลด...';if(!previewDialog.open)previewDialog.showModal();try{const v=await api('preview',{key,rows:{formulas}});if(n!==previewEpoch||!previewDialog.open)return;el('preview').style.textAlign=key==='hanoi-opening'?'center':'';el('preview').textContent=window.formatSingleFormulaPreview(v.text,{key,formulas});status('โหลดตัวอย่างแล้ว — ไม่ส่ง LINE');}catch(e){if(n!==previewEpoch||!previewDialog.open)return;el('preview').textContent=e.message;status(e.message);}}
 
 
 const opsURL='https://script.google.com/macros/s/AKfycbxssN2hAbfLevMrsqTnkFp0Z3AYyUCWYUbIkGuoo9wZoHnU2f8s5SXLumoFEywYNlLphw/exec';
@@ -1443,7 +1409,7 @@ function smartRender(){
   if(!entries.length){list.textContent='ไม่พบชื่อหวย';return;}
   const choice=root.querySelector('input[name="smart-f"]:checked').value;
   for(const d of entries){const name=smartName(d.name);const cmd='/'+name+(d.key==='hanoi-opening'||choice==='default'?'':' V'+choice);const row=document.createElement('div');row.className='smart-row';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=name;const sub=document.createElement('small');sub.textContent=cmd;info.append(title,sub);const actions=document.createElement('div');actions.className='smart-actions';
-    const copy=document.createElement('button');copy.type='button';copy.className='btn';copy.textContent='คัดลอกคำสั่ง';copy.onclick=async()=>{try{await navigator.clipboard.writeText(cmd);status('คัดลอกคำสั่งแล้ว: '+cmd);}catch(e){status('คัดลอกไม่ได้ กรุณาคัดลอกคำสั่งจากรายการ');}};if(choice==='5'&&d.key!=='hanoi-opening'){sub.textContent='V.5 ผ่าน TG → LINE Desk';copy.textContent='คัดลอกข้อความ';copy.onclick=async()=>{copy.disabled=true;try{const v=await window.bnTgPreviewOnce(d.key,[5]);if(!v?.text)throw Error('ไม่พบข้อความ');await navigator.clipboard.writeText(window.formatSingleFormulaPreview(v.text,{key:d.key,formulas:[5]}));status('คัดลอกข้อความ V.5 แล้ว');}catch(e){status(e.message)}finally{copy.disabled=false}}}
+    const copy=document.createElement('button');copy.type='button';copy.className='btn';copy.textContent='คัดลอกคำสั่ง';copy.onclick=async()=>{try{await navigator.clipboard.writeText(cmd);status('คัดลอกคำสั่งแล้ว: '+cmd);}catch(e){status('คัดลอกไม่ได้ กรุณาคัดลอกคำสั่งจากรายการ');}};
     const preview=document.createElement('button');preview.type='button';preview.className='btn primary';preview.textContent='ดูตัวอย่าง';preview.onclick=async()=>{const formulas=d.key==='hanoi-opening'?[1,2,3,4]:choice==='default'?[1,2,3,4,5]:[Number(choice)];preview.disabled=true;try{await showPreview(d.key,formulas);}finally{preview.disabled=false;}};
     actions.append(copy,preview);row.append(info,actions);list.append(row);
   }
