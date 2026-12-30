@@ -708,7 +708,7 @@ html #siteApp .workspace-nav .nav-footer #logoutBtn{border-color:color-mix(in sr
   function format(text, row) {
     if (typeof text !== 'string' || !row || row.key === 'hanoi-opening' ||
         !Array.isArray(row.formulas) || row.formulas.length !== 1 ||
-        ![1, 2, 3, 4, 5].includes(row.formulas[0])) return text;
+        ![1, 2, 3, 4, 5, 6].includes(row.formulas[0])) return text;
     const selected = row.formulas[0];
     const lines = text.split(/\r\n|[\n\r\v\f\u0085\u2028\u2029]/u)
       .map(s => s.trim()).filter(s => s && !/^[-–—━─➖═_\uFE0F ]{3,}$/u.test(s));
@@ -724,9 +724,9 @@ html #siteApp .workspace-nav .nav-footer #logoutBtn{border-color:color-mix(in sr
     date.setUTCHours(0, 0, 0, 0);
     if (date.getUTCFullYear() !== y || date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return text;
     const dateText = `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${String(y).padStart(4, '0')}`;
-    const formula = plainDigits(lines[2]).match(/^[^\p{L}\p{N}_]*(สูตร\s*V\.?\s*([1-5])(?:\s*\([^()]+\))?)$/iu);
+    const formula = plainDigits(lines[2]).match(/^[^\p{L}\p{N}_]*(สูตร\s*V\.?\s*([1-6])(?:\s*\([^()]+\))?)$/iu);
     if (!formula || Number(formula[2]) !== selected) return text;
-    const title = formula[1].replace(/^สูตร\s*V\.?\s*[1-5]/iu, `สูตร V.${selected}`).replace(/\s*\(/gu, ' (');
+    const title = formula[1].replace(/^สูตร\s*V\.?\s*[1-6]/iu, `สูตร V.${selected}`).replace(/\s*\(/gu, ' (');
     let pos = 3;
     const values = [];
     for (const label of ['รูด', 'วิน', 'เลข\\s*3\\s*ตัว', 'เลข\\s*2\\s*ตัว']) {
@@ -813,11 +813,11 @@ window.BnStatusScopes.register(root);
 root.innerHTML=`<link rel="stylesheet" href="./shared/status.css?v=desktop37-sync"><style>
 ${window.bnManagementCSS}
 
-.lg-compact-card .lg-permission-row {display:grid!important;grid-template-columns:minmax(0,1fr) repeat(5,34px) 48px 38px;gap:3px!important;align-items:center!important;justify-content:stretch!important;}
+.lg-compact-card .lg-permission-row {display:grid!important;grid-template-columns:minmax(0,1fr) repeat(6,34px) 48px 38px;gap:3px!important;align-items:center!important;justify-content:stretch!important;}
 .lg-compact-card .lg-permission-title {white-space:nowrap;}
 .lg-compact-card .lg-opening-placeholder {display:block!important;width:100%;height:28px;}
-@container (max-width: 395px) {
- .lg-compact-card .lg-permission-row {grid-template-columns:repeat(5,minmax(0,1fr)) 48px 38px;}
+@container (max-width: 430px) {
+ .lg-compact-card .lg-permission-row {grid-template-columns:repeat(6,minmax(0,1fr)) 48px 38px;}
  .lg-compact-card .lg-permission-title {grid-column:1/-1;justify-self:start;}
  .lg-compact-card .lg-permission-row > button {width:100%!important;min-width:0!important;max-width:100%!important;}
 }
@@ -897,7 +897,7 @@ ${window.bnManagementCSS}
       <section id="ops-home-section" class="section ops-section"><div class="headline"><h3>ภาพรวมระบบ · Dashboard</h3><span class="subnote">ข้อมูลจากการเชื่อมต่อจริง</span></div><div class="ops-grid"><div class="ops-card"><small>Admin API</small><strong id="ops-api">ยังไม่ตรวจสอบ</strong><div id="ops-checked" class="ops-muted"></div><button id="ops-check" class="btn" type="button">ตรวจการเชื่อมต่อ</button></div><div class="ops-card"><small>LINE Reply</small><strong>เรียกด้วย /ชื่อหวย</strong><div class="ops-muted">สถานะ webhook ต้องตรวจด้วยการพิมพ์คำสั่งในกลุ่มจริง</div></div></div></section>
       <section class="section" id="ops-command-section"><div class="headline"><strong>ค้นหาคำสั่ง LINE</strong></div>
       <label class="label" for="smart-search">ชื่อหวย</label><input id="smart-search" class="input" type="search" placeholder="เช่น ลาวพัฒนา หรือ ฮานอย" autocomplete="off">
-      <div class="smart-formulas"><label><input type="radio" name="smart-f" value="default" checked> ทุกสูตร (ตัวอย่าง)</label><label><input type="radio" name="smart-f" value="1"> V.1 ชมพู</label><label><input type="radio" name="smart-f" value="2"> V.2 ฟ้า</label><label><input type="radio" name="smart-f" value="3"> V.3 ม่วง</label><label><input type="radio" name="smart-f" value="4"> V.4 สถิติ</label><label><input type="radio" name="smart-f" value="5"> V.5 LIVE + STAT30</label></div>
+      <div class="smart-formulas"><label><input type="radio" name="smart-f" value="default" checked> ทุกสูตร (ตัวอย่าง)</label><label><input type="radio" name="smart-f" value="1"> V.1</label><label><input type="radio" name="smart-f" value="2"> V.2</label><label><input type="radio" name="smart-f" value="3"> V.3</label><label><input type="radio" name="smart-f" value="4"> V.4</label><label><input type="radio" name="smart-f" value="5"> V.5</label><label><input type="radio" name="smart-f" value="6"> V.6</label></div>
       <p class="smart-caption" id="smart-count"></p><div id="smart-list" class="smart-list"></div></section>
       <details id="ops-guide-section" class="section dash-guide"><summary>คู่มือคำสั่ง</summary><div class="smart-guide">/ชื่อหวย — เรียกสูตรตามสิทธิ์กลุ่ม<br>/ชื่อหวย V1 — เลือกสูตรเดียว (V2 หรือ V3 ได้)<br>/ค้นหา ฮานอย — ค้นหาชื่อบางส่วน<br>/รายชื่อหวย — แสดงรายชื่อ<br>/วิธีใช้ — แสดงคู่มือ</div></details>
       <section class="section ops-section" id="ops-market-section"><div class="headline"><h3>Market Calendar · 16 ตลาด</h3><button id="ops-market-load" class="btn primary" type="button">โหลดปฏิทิน</button></div><div class="ops-tools"><label for="ops-market-date">วันที่ตลาด</label><input id="ops-market-date" class="input" type="date"></div><p id="ops-market-status" class="ops-muted" role="status">ยังไม่ได้โหลดข้อมูล</p><div id="ops-market-list" class="ops-market"></div><p class="ops-muted">แสดงวันทำการตามปฏิทิน ไม่ใช่สถานะซื้อขาย ณ เวลาปัจจุบัน · <a class="ops-link" href="https://script.google.com/macros/s/AKfycbxssN2hAbfLevMrsqTnkFp0Z3AYyUCWYUbIkGuoo9wZoHnU2f8s5SXLumoFEywYNlLphw/exec" target="_blank" rel="noopener noreferrer">เปิด API โดยตรง</a></p></section>
@@ -967,7 +967,7 @@ function renderLineGroupsV78(data){
   const section=(label,on,op,fs,formulaOp,disabled)=>{
    const row=make('div','','lg-permission-row');row.style.cssText='padding:6px 0 0;border-top:1px solid var(--smart-border,#94a3b8);min-width:0';
    const title=make('strong',label);title.className='lg-permission-title';title.style.cssText='font-size:12px;min-width:0;overflow-wrap:anywhere';row.append(title);
-   for(const [f,c] of [[1,'#db2777'],[2,'#0284c7'],[3,'#9333ea'],[4,'#f97316'],[5,'#087b50']]){const chosen=fs.includes(f),btn=make('button','V.'+f);btn.type='button';btn.setAttribute('aria-pressed',String(chosen));btn.setAttribute('aria-label',label+' สูตร V.'+f);btn.style.cssText='width:34px!important;min-width:34px!important;height:28px!important;min-height:28px!important;padding:0!important;margin:0!important;border:1px solid '+c+'!important;border-radius:6px!important;background:'+(chosen?c:'transparent')+'!important;color:'+(chosen?'#fff':c)+'!important;font-size:11px!important;font-weight:700!important;flex:0 0 34px!important;cursor:pointer';btn.onclick=()=>changeGroup(formulaOp,chosen?fs.filter(x=>x!==f):[...fs,f]);row.append(btn);}
+   for(const [f,c] of [[1,'#db2777'],[2,'#9333ea'],[3,'#f97316'],[4,'#087b50'],[5,'#dc2626'],[6,'#0284c7']]){const chosen=fs.includes(f),btn=make('button','V.'+f);btn.type='button';btn.setAttribute('aria-pressed',String(chosen));btn.setAttribute('aria-label',label+' สูตร V.'+f);btn.style.cssText='width:34px!important;min-width:34px!important;height:28px!important;min-height:28px!important;padding:0!important;margin:0!important;border:1px solid '+c+'!important;border-radius:6px!important;background:'+(chosen?c:'transparent')+'!important;color:'+(chosen?'#fff':c)+'!important;font-size:11px!important;font-weight:700!important;flex:0 0 34px!important;cursor:pointer';btn.onclick=()=>changeGroup(formulaOp,chosen?fs.filter(x=>x!==f):[...fs,f]);row.append(btn);}
    if(formulaOp!=='specific_formulas'){const chosen=r.replyOpening;const ob=action('ใบเปิด','reply_opening',()=>changeGroup('reply_opening',undefined,!chosen));ob.setAttribute('aria-pressed',String(!!chosen));ob.style.cssText+=';border:1px solid #ca8a04!important;color:'+(chosen?'#fff':'#ca8a04')+'!important;background:'+(chosen?'#a16207':'transparent')+'!important';ob.style.cssText+=';width:48px!important;min-width:48px!important;height:28px!important;padding:0!important;margin:0!important';row.append(ob);}else{const blank=make('span','','lg-opening-placeholder');blank.setAttribute('aria-hidden','true');row.append(blank);}
    const sw=make('button','');sw.type='button';sw.setAttribute('role','switch');sw.setAttribute('aria-checked',String(on));sw.setAttribute('aria-label',label+' '+r.name);sw.title=on?'เปิด':'ปิด';sw.disabled=disabled;sw.style.cssText='appearance:none!important;position:relative!important;flex:0 0 38px!important;width:38px!important;min-width:38px!important;height:22px!important;min-height:22px!important;padding:0!important;margin:0!important;border:0!important;border-radius:99px!important;background:'+(on?'#16a34a':'#64748b')+'!important;opacity:'+(disabled?'.5':'1')+';cursor:pointer';
    const knob=make('span','');knob.style.cssText='position:absolute!important;display:block!important;top:3px!important;left:'+(on?'19px':'3px')+'!important;width:16px!important;height:16px!important;border-radius:50%!important;background:#fff!important;pointer-events:none';sw.append(knob);sw.onclick=()=>changeGroup(op);row.append(sw);card.append(row);
@@ -1410,7 +1410,7 @@ function smartRender(){
   const choice=root.querySelector('input[name="smart-f"]:checked').value;
   for(const d of entries){const name=smartName(d.name);const cmd='/'+name+(d.key==='hanoi-opening'||choice==='default'?'':' V'+choice);const row=document.createElement('div');row.className='smart-row';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=name;const sub=document.createElement('small');sub.textContent=cmd;info.append(title,sub);const actions=document.createElement('div');actions.className='smart-actions';
     const copy=document.createElement('button');copy.type='button';copy.className='btn';copy.textContent='คัดลอกคำสั่ง';copy.onclick=async()=>{try{await navigator.clipboard.writeText(cmd);status('คัดลอกคำสั่งแล้ว: '+cmd);}catch(e){status('คัดลอกไม่ได้ กรุณาคัดลอกคำสั่งจากรายการ');}};
-    const preview=document.createElement('button');preview.type='button';preview.className='btn primary';preview.textContent='ดูตัวอย่าง';preview.onclick=async()=>{const formulas=d.key==='hanoi-opening'?[1,2,3,4]:choice==='default'?[1,2,3,4,5]:[Number(choice)];preview.disabled=true;try{await showPreview(d.key,formulas);}finally{preview.disabled=false;}};
+    const preview=document.createElement('button');preview.type='button';preview.className='btn primary';preview.textContent='ดูตัวอย่าง';preview.onclick=async()=>{const formulas=d.key==='hanoi-opening'?[1,2,3,4]:choice==='default'?[1,2,3,4,5,6]:[Number(choice)];preview.disabled=true;try{await showPreview(d.key,formulas);}finally{preview.disabled=false;}};
     actions.append(copy,preview);row.append(info,actions);list.append(row);
   }
 }
@@ -1511,7 +1511,7 @@ ${window.bnManagementCSS}
         <div class="tg-save"><div id="schedule-count" role="status" aria-live="polite"></div><button id="save" class="btn primary" type="button">บันทึกตารางเวลา</button></div>
         <div class="tg-master-row"><div class="tg-master"><strong id="mode"></strong><button id="tg-enable" class="btn" type="button">เปิดทั้งหมด</button><button id="tg-disable" class="btn" type="button">ปิดทั้งหมด</button></div><button id="add" class="btn soft" type="button">+ เพิ่มรายชื่อหวย</button></div>
         <p class="subnote">ใบเปิดฮานอยไม่ต้องเลือกสูตร · รายการที่ยังไม่อนุญาตส่งจะปิดไว้</p>
-        <div class="tg-bulk" role="group" aria-label="เลือกสูตรทุกตาราง"><strong>เลือกสูตรทั้งหมด</strong><label><input id="bulk-f1" type="checkbox"> V.1</label><label><input id="bulk-f2" type="checkbox"> V.2</label><label><input id="bulk-f3" type="checkbox"> V.3</label><label><input type="checkbox" id="bulk-f4"> V.4</label><label><input type="checkbox" id="bulk-f5"> V.5</label><button id="bulk-save" class="btn primary" type="button">นำสูตรไปใช้ทั้งหมด</button><button type="button" id="bulk-reset" class="btn" hidden>ยกเลิกการเลือก</button><small>ขีดกลางหมายถึงบางรายการ · เลือกสูตรแล้วกดนำไปใช้ทั้งหมดก่อนบันทึก · ยกเว้นใบเปิดฮานอย</small></div>
+        <div class="tg-bulk" role="group" aria-label="เลือกสูตรทุกตาราง"><strong>เลือกสูตรทั้งหมด</strong><label><input id="bulk-f1" type="checkbox"> V.1</label><label><input id="bulk-f2" type="checkbox"> V.2</label><label><input id="bulk-f3" type="checkbox"> V.3</label><label><input type="checkbox" id="bulk-f4"> V.4</label><label><input type="checkbox" id="bulk-f5"> V.5</label><label><input type="checkbox" id="bulk-f6"> V.6</label><button id="bulk-save" class="btn primary" type="button">นำสูตรไปใช้ทั้งหมด</button><button type="button" id="bulk-reset" class="btn" hidden>ยกเลิกการเลือก</button><small>ขีดกลางหมายถึงบางรายการ · เลือกสูตรแล้วกดนำไปใช้ทั้งหมดก่อนบันทึก · ยกเว้นใบเปิดฮานอย</small></div>
         <div id="rows" class="tg-table-wrap"></div>
       </section>
       <dialog id="add-lottery-dialog" aria-labelledby="add-lottery-title">
@@ -1520,7 +1520,7 @@ ${window.bnManagementCSS}
           <div><label class="label" for="add-lottery-search">ค้นหาชื่อหวย</label><input class="input" id="add-lottery-search" type="search" placeholder="พิมพ์ชื่อหวย..." autocomplete="off"></div>
           <div><label class="label" for="add-lottery-key">เลือกรายการ</label><select class="select" id="add-lottery-key"></select></div>
           <div><label class="label" for="add-lottery-time">เวลาส่ง</label><input class="input" id="add-lottery-time" type="time" value="08:00"></div>
-          <div><span class="label">เลือกสูตร</span><div class="formula-row" role="group" aria-label="เลือกสูตรสำหรับรายการใหม่"><label class="formula-option f1"><input id="add-lottery-f1" type="checkbox" checked> V.1 ชมพู</label><label class="formula-option f2"><input id="add-lottery-f2" type="checkbox"> V.2 ฟ้า</label><label class="formula-option f3"><input id="add-lottery-f3" type="checkbox" checked> V.3 ม่วง</label><label class="formula-option f4"><input id="add-lottery-f4" type="checkbox"> V.4 สถิติ</label><label class="formula-option f5"><input id="add-lottery-f5" type="checkbox"> V.5 LIVE + STAT30</label></div></div>
+          <div><span class="label">เลือกสูตร</span><div class="formula-row" role="group" aria-label="เลือกสูตรสำหรับรายการใหม่"><label class="formula-option f1"><input id="add-lottery-f1" type="checkbox" checked> V.1</label><label class="formula-option f2"><input id="add-lottery-f2" type="checkbox" checked> V.2</label><label class="formula-option f3"><input id="add-lottery-f3" type="checkbox"> V.3</label><label class="formula-option f4"><input id="add-lottery-f4" type="checkbox"> V.4</label><label class="formula-option f5"><input id="add-lottery-f5" type="checkbox"> V.5</label><label class="formula-option f6"><input id="add-lottery-f6" type="checkbox"> V.6</label></div></div><style>.formula-option.f2{color:#9333ea!important}.formula-option.f3{color:#ce5700!important}.formula-option.f4{color:#087b50!important}.formula-option.f5{color:#dc2626!important}.formula-option.f6{color:#0284c7!important}</style>
           <p class="subnote">รายการใหม่จะปิดส่งอัตโนมัติไว้ก่อน การเพิ่มลงแถวยังไม่บันทึกไปยัง Backend</p>
         </div>
         <p id="add-lottery-error" class="add-lottery-error" role="status" aria-live="polite"></p>
@@ -1578,10 +1578,10 @@ function render(){
  const table=document.createElement('table');table.className='v10-table';table.setAttribute('aria-label','ตาราง Telegram AUTO');const head=table.createTHead().insertRow();
  for(const [title,cls] of [['เวลา','time'],['ชื่อรายการ','name'],['สูตร','formulas'],['เปิดส่ง','status'],['จัดการ','delete']]){const th=document.createElement('th');th.scope='col';th.className='v10-col-'+cls;th.textContent=title;head.append(th);}
  const body=table.createTBody(),dirty=()=>status('แก้ไขแล้ว — กรุณาบันทึกตารางเวลา');
- for(const r of state.rows){r.formulas=r.formulas??[1,3];const current=state.directory.find(d=>d.key===r.key),tr=body.insertRow();
+ for(const r of state.rows){r.formulas=r.formulas??[1,2];const current=state.directory.find(d=>d.key===r.key),tr=body.insertRow();
  const time=document.createElement('input');time.type='time';time.value=r.time;time.setAttribute('aria-label','เวลาส่ง');time.onchange=()=>{r.time=time.value;dirty();render();};tr.insertCell().append(time);
  const sel=document.createElement('select');sel.setAttribute('aria-label','ชื่อรายการ');for(const d of state.directory){const o=document.createElement('option');o.value=d.key;o.textContent=d.name;o.disabled=d.key!==r.key&&state.rows.some(x=>x.key===d.key);sel.append(o);}if(!current){const o=document.createElement('option');o.value=r.key;o.textContent=r.key;sel.append(o);}sel.value=r.key;sel.onchange=()=>{r.key=sel.value;if(state.directory.find(d=>d.key===r.key)?.previewOnly)r.enabled=false;dirty();render();};tr.insertCell().append(sel);
- const fs=document.createElement('div');fs.className='v10-choice';tr.insertCell().append(fs);if(r.key==='hanoi-opening')fs.textContent='ใบเปิด · สูตรเฉพาะ';else for(const f of [1,2,3,4,5]){const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=r.formulas.includes(f);c.onchange=()=>{const next=c.checked?[...new Set([...r.formulas,f])].sort():r.formulas.filter(x=>x!==f);if(!next.length){c.checked=true;status('ต้องเลือกอย่างน้อย 1 สูตร');return;}r.formulas=next;if(!bulkPending){readBulkRows();syncBulk();}dirty();};label.append('V.'+f,c);fs.append(label);}
+ const fs=document.createElement('div');fs.className='v10-choice';tr.insertCell().append(fs);if(r.key==='hanoi-opening')fs.textContent='ใบเปิด · สูตรเฉพาะ';else for(const f of [1,2,3,4,5,6]){const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=r.formulas.includes(f);c.onchange=()=>{const next=c.checked?[...new Set([...r.formulas,f])].sort():r.formulas.filter(x=>x!==f);if(!next.length){c.checked=true;status('ต้องเลือกอย่างน้อย 1 สูตร');return;}r.formulas=next;if(!bulkPending){readBulkRows();syncBulk();}dirty();};label.append('V.'+f,c);fs.append(label);}
  const toggle=document.createElement('input');toggle.type='checkbox';toggle.className='v10-switch';toggle.checked=r.enabled;toggle.disabled=!!current?.previewOnly;toggle.setAttribute('role','switch');toggle.setAttribute('aria-label','เปิดส่งรายการ');toggle.onchange=()=>{r.enabled=toggle.checked;dirty();render();};tr.insertCell().append(toggle);
  const actions=tr.insertCell();const preview=document.createElement('button');preview.type='button';preview.textContent='ดู';preview.title='ดูตัวอย่างข้อความ';preview.onclick=()=>showPreview(r.key,[...r.formulas]);const del=document.createElement('button');del.type='button';del.className='v10-delete';del.textContent='ลบ';del.onclick=()=>{if(!confirm('ลบรายการนี้จากฉบับร่าง?'))return;state.rows=state.rows.filter(x=>x!==r);dirty();render();};actions.append(preview,' ',del);
  const rec=state.recovery?.[r.key];if(rec?.pending===true){
@@ -1596,10 +1596,10 @@ function render(){
 el('tg-enable').onclick=()=>{if(!state||el('save').disabled)return;state.rows.forEach(r=>{r.enabled=!state.directory.find(d=>d.key===r.key)?.previewOnly;});render();status('เปิดรายการที่อนุญาตแล้ว — กรุณาบันทึกตารางเวลา');};
 el('tg-disable').onclick=()=>{if(!state||el('save').disabled)return;state.rows.forEach(r=>r.enabled=false);render();status('ปิดทุกรายการแล้ว — กรุณาบันทึกตารางเวลา');};
 async function loadState(){status('กำลังเชื่อมต่อ...');try{state=await api('state');if(!state||![5,6].includes(Number(state.version))||!Array.isArray(state.directory)||!Array.isArray(state.rows))throw Error('Backend ไม่รองรับหรือข้อมูลไม่ครบ');state.last=state.last||{};state.recovery=recoveryMap(state.recovery);state.openIndex=null;render();el('panel').hidden=false;status('เชื่อมต่อสำเร็จ');}catch(e){status(e.message);}}
-const bulkIds=['bulk-f1','bulk-f2','bulk-f3','bulk-f4','bulk-f5'];let bulkPending=false;
+const bulkIds=['bulk-f1','bulk-f2','bulk-f3','bulk-f4','bulk-f5','bulk-f6'];let bulkPending=false;
 function readBulkRows(){
  const rows=state.rows.filter(r=>r.key!=='hanoi-opening');
- bulkIds.forEach((id,i)=>{const c=el(id),n=rows.filter(r=>(r.formulas??[1,3]).includes(i+1)).length;
+ bulkIds.forEach((id,i)=>{const c=el(id),n=rows.filter(r=>(r.formulas??[1,2]).includes(i+1)).length;
  c.checked=n>0&&n===rows.length;c.indeterminate=n>0&&n<rows.length;});
 }
 function tgRowSignature(rows){return JSON.stringify(rows.map(r=>[r.key,r.time,r.enabled,[...new Set(r.formulas)].sort()]));}
@@ -1608,7 +1608,7 @@ function syncBulk(){el("bulk-reset").hidden=!bulkPending;el('bulk-save').disable
 for(const id of bulkIds)el(id).onchange=()=>{if(!bulkPending)for(const k of bulkIds)el(k).indeterminate=false;bulkPending=true;syncBulk();status('เลือกสูตรแล้ว กดนำสูตรไปใช้ทั้งหมด แล้วกดบันทึกตารางเวลา');};el('bulk-reset').onclick=()=>{bulkPending=false;readBulkRows();syncBulk();status('แสดงสูตรตามตารางแล้ว');};
 el('bulk-save').onclick=()=>{const formulas=bulkSelected();if(!state?.rows?.length||!formulas.length||el('save').disabled)return;bulkPending=false;state.rows.forEach(r=>{if(r.key!=='hanoi-opening')r.formulas=[...formulas];});render();status('นำสูตรไปใช้แล้ว — กรุณาบันทึกตารางเวลา');};
 const addLotteryDialog=el('add-lottery-dialog');
-const addLotteryFormulas=()=>[1,2,3,4,5].filter(f=>el('add-lottery-f'+f).checked);
+const addLotteryFormulas=()=>[1,2,3,4,5,6].filter(f=>el('add-lottery-f'+f).checked);
 function closeAddLottery(){if(addLotteryDialog.open)addLotteryDialog.close();}
 function refreshAddLottery(){
  const select=el('add-lottery-key'), previous=select.value, q=el('add-lottery-search').value.trim().toLocaleLowerCase();
@@ -1620,7 +1620,7 @@ function refreshAddLottery(){
  el('add-lottery-confirm').disabled=!matches.length;
  el('add-lottery-error').textContent=matches.length?'':available.length?'ไม่พบชื่อที่ค้นหา':'ไม่มีรายการใหม่ให้เพิ่ม';
 }
-el('add').onclick=()=>{if(!state||el('save').disabled)return;el('add-lottery-search').value='';el('add-lottery-key').value='';el('add-lottery-time').value='08:00';for(const f of [1,2,3,4,5])el('add-lottery-f'+f).checked=f===1||f===3;refreshAddLottery();if(!addLotteryDialog.open)addLotteryDialog.showModal();el('add-lottery-search').focus();};
+el('add').onclick=()=>{if(!state||el('save').disabled)return;el('add-lottery-search').value='';el('add-lottery-key').value='';el('add-lottery-time').value='08:00';for(const f of [1,2,3,4,5,6])el('add-lottery-f'+f).checked=f===1||f===2;refreshAddLottery();if(!addLotteryDialog.open)addLotteryDialog.showModal();el('add-lottery-search').focus();};
 el('add-lottery-search').oninput=refreshAddLottery;
 el('add-lottery-close').onclick=closeAddLottery;el('add-lottery-cancel').onclick=closeAddLottery;
 addLotteryDialog.addEventListener('cancel',e=>{e.preventDefault();closeAddLottery();});
