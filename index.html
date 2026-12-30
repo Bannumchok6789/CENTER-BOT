@@ -1430,14 +1430,14 @@ for(const k of ['1','2','3','4','5','6','7','8','9','','0','⌫']){const b=docum
 pinInput.oninput=autoPin;
 function openPin(){if(pinDialog.open)return;pinInput.value='';pinError.textContent='';syncPin();pinDialog.showModal();pinInput.focus({preventScroll:true});}
 function lockManagement(returnHome=true){el('member199').open=false;pinEpoch++;manageOpen=false;clearTimeout(idleTimer);window.bnLineAdmin.lock();if(pinDialog.open)pinDialog.close();pinInput.value='';clear();if(returnHome&&!app.hidden)show(0);}
-window.bnLineLeave=()=>{if(manageOpen||pinDialog.open||pinBusy)lockManagement();};function activity(){if(!manageOpen||host.hidden)return;lastActivity=Date.now();clearTimeout(idleTimer);idleTimer=setTimeout(()=>lockManagement(),300000);const now=Date.now();if(now-lastTouch>30000){lastTouch=now;window.bnLineAdmin.api('pin_touch').catch(()=>lockManagement());}}
+window.bnLineLeave=()=>{if(pinDialog.open||pinBusy)lockManagement();};function activity(){if(!manageOpen||host.hidden||app.hidden||document.hidden)return;lastActivity=Date.now();clearTimeout(idleTimer);idleTimer=setTimeout(()=>lockManagement(),300000);const now=Date.now();if(now-lastTouch>30000){lastTouch=now;const n=pinEpoch;window.bnLineAdmin.api('pin_touch').catch(()=>{if(n===pinEpoch)lockManagement();});}}
 for(const ev of ['pointerdown','keydown','touchstart','wheel'])document.addEventListener(ev,activity,{passive:true,capture:true});
 window.addEventListener('bn-line-manage-expired',()=>lockManagement());window.addEventListener('bn-line-admin-invalidated',()=>lockManagement(false));
 pinDialog.querySelector('.pin-cancel').onclick=()=>lockManagement();
 pinDialog.addEventListener('cancel',e=>{e.preventDefault();lockManagement();});
 pinDialog.querySelector('form').onsubmit=async e=>{e.preventDefault();if(pinBusy||pinInput.value.length!==6)return;const n=++pinEpoch;pinBusy=true;syncPin();pinError.textContent='';try{const ok=await window.bnLineAdmin.unlock(pinInput.value);if(!ok||n!==pinEpoch||app.hidden)return;pinDialog.close();manageOpen=true;lastTouch=Date.now();activity();show(5,true);}catch(err){if(n===pinEpoch)pinError.textContent=err.message;}finally{pinBusy=false;pinInput.value='';syncPin();}};
 
-new MutationObserver(()=>{if(app.hidden){lockManagement(false);clear();}else if(!manageOpen&&!pinDialog.open)show(0);}).observe(app,{attributes:true,attributeFilter:['hidden']});if(!app.hidden)show(0);document.querySelector('a[href="#line"]')?.addEventListener('click',()=>{if(!app.hidden)window.bnLineResume();});})();</script><style>#siteApp .workspace-main[hidden]{display:none!important}:is(#workspaceTools,#workspaceTelegram){grid-column:2;min-width:0} @media(max-width:760px){:is(#workspaceTools,#workspaceTelegram){grid-column:1/-1}} #siteApp .tool-link-grid{display:grid;gap:8px} </style><style></style>
+new MutationObserver(()=>{if(app.hidden){lockManagement(false);clear();}else if(!manageOpen&&!pinDialog.open)show(0);}).observe(app,{attributes:true,attributeFilter:['hidden']});if(!app.hidden)show(0);})();</script><style>#siteApp .workspace-main[hidden]{display:none!important}:is(#workspaceTools,#workspaceTelegram){grid-column:2;min-width:0} @media(max-width:760px){:is(#workspaceTools,#workspaceTelegram){grid-column:1/-1}} #siteApp .tool-link-grid{display:grid;gap:8px} </style><style></style>
 <style>@media(max-width:540px){html #siteApp .workspace-nav nav a.reset{flex-direction:column!important;text-align:center!important;gap:2px!important;padding:6px 2px!important}html #siteApp .workspace-nav nav a.reset .nav-text{font-size:12px!important}}</style>
 <script src="./shared/results.js"></script>
 <script>(()=>{const app=document.getElementById('siteApp'),host=document.getElementById('workspaceTelegram');const views=new Map();let current=null,resultMode=false;function mount(){if(current)return;current=document.createElement('div');current.className='native-tool';current.style.cssText='width:100%;min-height:650px';host.replaceChildren(current);views.set(5,current);if(resultMode){
@@ -1713,7 +1713,7 @@ for(const k of ['1','2','3','4','5','6','7','8','9','','0','⌫']){const b=docum
 pinInput.oninput=autoPin;
 function openPin(){if(pinDialog.open)return;pinInput.value='';pinError.textContent='';syncPin();pinDialog.showModal();pinInput.focus({preventScroll:true});}
 function lockManagement(returnHome=true){pinEpoch++;manageOpen=false;clearTimeout(idleTimer);window.bnTgAdmin.lock();if(pinDialog.open)pinDialog.close();pinInput.value='';clear();if(returnHome&&!app.hidden)show(0);}
-window.bnTgLeave=()=>{if(manageOpen||pinDialog.open||pinBusy)lockManagement();};function activity(){if(!manageOpen||host.hidden)return;lastActivity=Date.now();clearTimeout(idleTimer);idleTimer=setTimeout(()=>lockManagement(),300000);const now=Date.now();if(now-lastTouch>30000){lastTouch=now;window.bnTgAdmin.api('pin_touch').catch(()=>lockManagement());}}
+window.bnTgLeave=()=>{if(pinDialog.open||pinBusy)lockManagement();};function activity(){if(!manageOpen||host.hidden||app.hidden||document.hidden)return;lastActivity=Date.now();clearTimeout(idleTimer);idleTimer=setTimeout(()=>lockManagement(),300000);const now=Date.now();if(now-lastTouch>30000){lastTouch=now;const n=pinEpoch;window.bnTgAdmin.api('pin_touch').catch(()=>{if(n===pinEpoch)lockManagement();});}}
 for(const ev of ['pointerdown','keydown','touchstart','wheel'])document.addEventListener(ev,activity,{passive:true,capture:true});
 window.addEventListener('bn-tg-manage-expired',()=>lockManagement());window.addEventListener('bn-tg-admin-invalidated',()=>lockManagement(false));
 pinDialog.querySelector('.pin-cancel').onclick=()=>lockManagement();
@@ -1721,7 +1721,34 @@ pinDialog.addEventListener('cancel',e=>{e.preventDefault();lockManagement();});
 pinDialog.querySelector('form').onsubmit=async e=>{e.preventDefault();if(pinBusy||pinInput.value.length!==6)return;const n=++pinEpoch;pinBusy=true;syncPin();pinError.textContent='';try{const ok=await window.bnTgAdmin.unlock(pinInput.value);if(!ok||n!==pinEpoch||app.hidden)return;pinDialog.close();manageOpen=true;lastTouch=Date.now();activity();show(5,true);}catch(err){if(n===pinEpoch)pinError.textContent=err.message;}finally{pinBusy=false;pinInput.value='';syncPin();}};
 
 new MutationObserver(()=>{if(app.hidden){lockManagement(false);clear();}else if(!manageOpen&&!pinDialog.open)show(0);}).observe(app,{attributes:true,attributeFilter:['hidden']});if(!app.hidden)show(0);})();
-(()=>{const app=document.getElementById('siteApp'),line=document.getElementById('workspaceTools'),tg=document.getElementById('workspaceTelegram');let active='line';function route(next){if(app.hidden||!['line','telegram'].includes(next))return;if(next!==active){if(active==='line')window.bnLineLeave?.();else window.bnTgLeave?.();active=next;}line.hidden=next!=='line';tg.hidden=next==='line';for(const a of app.querySelectorAll('nav a[href]')){if(a.getAttribute('href')==='#'+next)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}if(next==='line')window.bnLineResume?.();else window.bnTgResume?.();}app.querySelector('nav').addEventListener('click',e=>{const a=e.target.closest('a[href="#line"],a[href="#telegram"]');if(!a)return;e.preventDefault();route(a.hash.slice(1));});new MutationObserver(()=>{if(app.hidden){active='line';line.hidden=false;tg.hidden=true;for(const a of app.querySelectorAll('nav a[href]')){if(a.hash==='#line')a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}}}).observe(app,{attributes:true,attributeFilter:['hidden']});})();</script><style id="footerPolish195">
+(()=>{
+const app=document.getElementById('siteApp'),line=document.getElementById('workspaceTools'),tg=document.getElementById('workspaceTelegram');
+const links=[...app.querySelectorAll('nav a[href="#line"],nav a[href="#telegram"]')];
+let active='line';
+function render(next){
+ active=next;
+ for(const [key,el] of [['line',line],['telegram',tg]]){
+   el.hidden=key!==next;el.inert=el.hidden;
+   if(el.hidden)el.style.setProperty('display','none','important');else el.style.removeProperty('display');
+ }
+ for(const a of links){if(a.getAttribute('href')==='#'+next)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
+}
+function route(next){
+ if(app.hidden||!['line','telegram'].includes(next))return;
+ if(next!==active){if(active==='line')window.bnLineLeave?.();else window.bnTgLeave?.();}
+ render(next);
+ if(next==='line')window.bnLineResume?.();else window.bnTgResume?.();
+}
+for(const a of links)a.addEventListener('click',e=>{
+ e.preventDefault();const key=a.getAttribute('href').slice(1);route(key);
+ if(!app.hidden&&location.hash!=='#'+key)history.replaceState(null,'','#'+key);
+});
+window.addEventListener('hashchange',()=>route(location.hash.slice(1)));
+let wasHidden=app.hidden;
+function sync(){if(app.hidden){render('line');}else route(location.hash==='#telegram'?'telegram':'line');}
+new MutationObserver(()=>{if(wasHidden!==app.hidden){wasHidden=app.hidden;sync();}}).observe(app,{attributes:true,attributeFilter:['hidden']});
+sync();
+})();</script><style id="footerPolish195">
 html #siteApp .workspace-nav .nav-footer{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;padding:12px 0 8px!important;}
 html #siteApp .workspace-nav .nav-footer button{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;width:100%!important;max-width:none!important;min-height:58px!important;height:auto!important;margin:0!important;padding:8px 12px!important;border-radius:999px!important;border:1px solid color-mix(in srgb,var(--smart-border) 85%,var(--smart-accent))!important;background:linear-gradient(160deg,var(--smart-card),color-mix(in srgb,var(--smart-card) 87%,var(--smart-accent)))!important;color:var(--smart-ink)!important;box-shadow:inset 0 1px 2px #ffffff22,0 3px 6px #13274819,0 6px 14px #13274812!important;font-size:14px!important;font-weight:650!important;text-align:left!important;text-shadow:none!important;transition:transform .18s,box-shadow .18s!important;}
 html #siteApp .workspace-nav .nav-footer button .nav-icon{box-sizing:border-box!important;width:36px!important;height:36px!important;padding:8px!important;border-radius:12px!important;background:color-mix(in srgb,var(--smart-card) 82%,var(--smart-accent))!important;color:var(--smart-ink)!important;flex:0 0 36px!important;margin:0!important;}
