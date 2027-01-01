@@ -886,7 +886,18 @@ ${window.bnManagementCSS}
 #member199 .member-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:7px}
 #member199 .member-tools button{font-size:13px;min-height:36px;padding:6px 12px}
 #member199 textarea{box-sizing:border-box;display:block;width:100%;font:inherit;font-size:14px;line-height:1.6;color:inherit;background:var(--smart-bg);border:1px solid #94a3b866;border-radius:12px;padding:12px;margin:8px 0}
-#member199Note{font-size:14px;font-weight:600}
+#member199Note{font-size:13px;margin:6px 0}
+#member199Note:empty{display:none}
+#member199 table{display:table;width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;color:inherit;font-size:14px}
+#member199 th,#member199 td{padding:10px 5px;border:0;border-bottom:1px solid #94a3b844;text-align:center;vertical-align:middle;line-height:1.45}
+#member199 th{position:sticky;top:0;z-index:1;background:var(--smart-card);font-weight:700}
+#member199 th:first-child,#member199 td:first-child{text-align:left;width:40%;overflow-wrap:anywhere}
+#member199 .m-name{display:block;background:none;border:0;color:inherit;text-align:left;padding:0;font:inherit;font-weight:600;width:100%;cursor:pointer;overflow-wrap:anywhere}
+#member199 .m-name small{display:block;font-size:12px;font-weight:500;color:var(--smart-accent)}
+#member199 td.m-date{font-variant-numeric:tabular-nums;white-space:nowrap}
+#member199 .m-message[hidden]{display:none!important}
+#member199 .m-message td{width:auto;background:var(--smart-bg);padding:8px}
+@media(max-width:520px){#member199{padding:8px!important}#member199 table{font-size:12px}#member199 th,#member199 td{padding:9px 2px}#member199 th:first-child,#member199 td:first-child{width:36%}#member199Content{padding-right:0}}
 </style>
 <main>
   <div class="wrap">
@@ -904,7 +915,7 @@ ${window.bnManagementCSS}
     </section>
     <p id="status" class="status" role="status">พร้อมเชื่อมต่อ</p>
     <div id="panel" hidden>
-      <div class="smart-stats"><div class="smart-stat"><small>รายชื่อใน Backend</small><strong id="smart-total">—</strong><small>คำสั่งที่ค้นหาได้</small></div><div class="smart-stat"><small>LINE OA</small><strong>Command</strong><small>ตอบเมื่อมีคำสั่งเท่านั้น</small></div><button class="smart-stat" type="button" id="member199Card" aria-controls="member199" aria-expanded="false"><small>LINE OA · 199 บาท</small><strong>สมาชิก</strong><small id="member199Hint">ดูรายชื่อและวันคงเหลือ</small><span aria-hidden="true">⌄</span></button></div><details id="member199" style="margin:12px 0;padding:14px;border:1px solid #94a3b866;border-radius:16px"><summary style="cursor:pointer;font-size:17px;font-weight:700">สมาชิก 199 บาท · วันคงเหลือ</summary><p class="subnote">แสดงรอบแรกจากวันตรวจสลิปผ่านถึงวันเดียวกันเดือนถัดไปตามเวลาไทย หากไม่มีวันนั้นใช้วันสิ้นเดือน โปรดตรวจยอดต่ออายุและรายชื่อก่อนแจ้งทางแชทส่วนตัว ระบบไม่ส่งข้อความอัตโนมัติ</p><div style="display:flex;gap:8px;flex-wrap:wrap"><select aria-label="ช่วงวันครบกำหนด" id="member199View" style="max-width:100%;width:auto;min-height:42px"><option value="all">ทั้งหมด</option><option value="today">ครบวันนี้</option><option value="soon">อีก 1–3 วัน</option><option value="late">เลยกำหนด</option><option value="active">เกิน 3 วัน</option></select><button id="member199Reload" class="btn" type="button">รีเฟรช</button></div><p id="member199Note" role="status"></p><div id="member199Content"></div></details>
+      <div class="smart-stats"><div class="smart-stat"><small>รายชื่อใน Backend</small><strong id="smart-total">—</strong><small>คำสั่งที่ค้นหาได้</small></div><div class="smart-stat"><small>LINE OA</small><strong>Command</strong><small>ตอบเมื่อมีคำสั่งเท่านั้น</small></div><button class="smart-stat" type="button" id="member199Card" aria-controls="member199" aria-expanded="false"><small>LINE OA · 199 บาท</small><strong>สมาชิก</strong><small id="member199Hint">ดูวันเข้าและวันครบ</small><span aria-hidden="true">⌄</span></button></div><details id="member199" style="margin:12px 0;padding:12px;border:1px solid #94a3b866;border-radius:16px"><summary style="cursor:pointer;font-size:17px;font-weight:700">สมาชิก 199 บาท</summary><p class="subnote">วันเข้าอิงวันที่ตรวจสลิปผ่านรอบแรก โปรดตรวจยอดต่ออายุก่อนแจ้งเตือน</p><p id="member199Note" role="status"></p><div id="member199Content"></div></details>
       <div id="rc9-savebar" class="rc9-savebar"><div id="rc9-save-status" role="status" aria-live="polite" data-state="neutral">กำลังโหลดตาราง...</div><button id="rc9-save" class="btn primary" type="button" disabled>บันทึก</button></div><div class="dash-actions line-tabs rc9-main-tabs" role="group" aria-label="ระบบ LINE"><button id="ops-groups" class="btn" type="button"><span>LINE OA</span></button><button id="ops-desktop" class="btn" type="button"><svg class="smart-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>LINE DESKTOP</span></button></div><div id="rc9-oa-tabs" class="dash-actions rc9-oa-tabs"><button id="ops-home" class="btn" type="button"><svg class="smart-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>ภาพรวม</span></button><button id="ops-command" class="btn" type="button"><svg class="smart-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H8l-5 3 2-6a8 8 0 1 1 16-5Z"/></svg><span>คำสั่ง LINE</span></button><button id="ops-calendar" class="btn" type="button"><svg class="smart-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><span>ปฏิทินตลาด</span></button></div><section id="ops-desktop-section" class="section" hidden></section>
       <section id="ops-groups-section" class="section" hidden><div class="headline"><h3>LINE OA · จัดการกลุ่ม</h3><button id="line-groups-refresh" class="btn primary" type="button">โหลดรายชื่อ</button></div><p class="subnote">การจัดการสิทธิ์กลุ่มและสูตรมีผลทันที · เชิญ OA เข้ากลุ่ม แล้วพิมพ์ /ลงทะเบียน จากนั้นเทียบรหัสกลุ่ม 8 ตัวก่อนอนุมัติ</p><p id="line-groups-status" role="status" class="subnote"></p><div id="line-groups-list" style="display:grid;gap:10px"></div></section>
       <section id="ops-home-section" class="section ops-section"><div class="headline"><h3>ภาพรวมระบบ · Dashboard</h3><span class="subnote">ข้อมูลจากการเชื่อมต่อจริง</span></div><div class="ops-grid"><div class="ops-card"><small>Admin API</small><strong id="ops-api">ยังไม่ตรวจสอบ</strong><div id="ops-checked" class="ops-muted"></div><button id="ops-check" class="btn" type="button">ตรวจการเชื่อมต่อ</button></div><div class="ops-card"><small>LINE Reply</small><strong>เรียกด้วย /ชื่อหวย</strong><div class="ops-muted">สถานะ webhook ต้องตรวจด้วยการพิมพ์คำสั่งในกลุ่มจริง</div></div></div></section>
@@ -995,59 +1006,55 @@ function renderLineGroupsV78(data){
 
 // Admin-only membership dates. No persistent client cache.
 (function(){
- const box=el('member199'),content=el('member199Content'),select=el('member199View'),note=el('member199Note');
+ const box=el('member199'),content=el('member199Content'),note=el('member199Note');
  const card=el('member199Card'),hint=el('member199Hint');
  card.onclick=()=>{box.open=!box.open;};
  function reminder(r){
    const when=r.days<0?'ครบกำหนดเมื่อวันที่ '+date(r.due):r.days===0?'ครบกำหนดวันนี้ ('+date(r.due)+')':'จะครบกำหนดวันที่ '+date(r.due)+' (อีก '+r.days+' วัน)';
    return 'สวัสดีครับ'+(r.name?'คุณ'+r.name:'')+' 🍀\nบ้านนำโชค 6789 ขอแจ้งว่ารอบสมาชิก 199 บาทของคุณ'+when+' ครับ\nหากต้องการต่ออายุ กรุณาติดต่อแอดมินทางแชทนี้ได้เลยครับ หากต่ออายุแล้วขออภัยด้วยครับ';
  }
- function actions(row,r){
-   const tools=make('div','');tools.className='member-tools';
-   const preview=make('button','ดูข้อความแจ้งเตือน');preview.type='button';preview.className='btn';
-   const result=make('small','');result.setAttribute('role','status');
-   preview.setAttribute('aria-expanded','false');
-   tools.append(preview,result);row.append(tools);
-   let field,copy;
-   preview.onclick=()=>{
-     if(field){field.remove();copy.remove();field=null;result.textContent='';preview.textContent='ดูข้อความแจ้งเตือน';preview.setAttribute('aria-expanded','false');return;}
-     preview.textContent='ซ่อนข้อความ';preview.setAttribute('aria-expanded','true');
-     field=make('textarea','');field.rows=4;field.value=reminder(r);field.setAttribute('aria-label','ข้อความแจ้งเตือนสมาชิก');
-     copy=make('button','คัดลอก');copy.type='button';copy.className='btn primary';
+ function actions(body,r){
+   const row=make('tr',''),who=make('td',''),button=make('button',r.name||'สมาชิก …'+r.ref);
+   button.type='button';button.className='m-name';button.setAttribute('aria-expanded','false');
+   const toggle=make('small','แจ้งเตือน');button.append(toggle);who.append(button);
+   const cell=s=>{const td=make('td',date(s));td.className='m-date';return td;};
+   row.append(who,cell(r.started),cell(r.due));
+   const sub=make('tr',''),td=make('td','');td.colSpan=3;sub.hidden=true;sub.className='m-message';sub.append(td);body.append(row,sub);
+   button.onclick=()=>{
+     sub.hidden=!sub.hidden;button.setAttribute('aria-expanded',String(!sub.hidden));toggle.textContent=sub.hidden?'แจ้งเตือน':'ซ่อนข้อความ';
+     if(sub.hidden){td.replaceChildren();return;}
+     const field=make('textarea','');field.rows=4;field.value=reminder(r);field.setAttribute('aria-label','ข้อความแจ้งเตือนสมาชิก');
+     const tools=make('div','');tools.className='member-tools';
+     const result=make('small','');result.setAttribute('role','status');
+     const copy=make('button','คัดลอกข้อความ');copy.type='button';copy.className='btn primary';
      copy.onclick=async()=>{
-       const input=field;
-       try{await navigator.clipboard.writeText(input.value);if(field===input)result.textContent='คัดลอกแล้ว · ยังไม่ได้ส่ง';}
-       catch{if(field===input){input.focus();input.select();result.textContent='เลือกข้อความแล้ว กดคัดลอกได้เลย';}}
+       try{await navigator.clipboard.writeText(field.value);result.textContent='คัดลอกแล้ว · ยังไม่ได้ส่ง';}
+       catch{field.focus();field.select();result.textContent='เลือกข้อความแล้ว กดคัดลอกได้เลย';}
      };
-     tools.insertBefore(copy,result);row.append(field);
+     tools.append(copy,result);td.append(make('small','รหัสท้าย …'+r.ref),field,tools);
    };
  }
- let request=0,current=0,timer;
+ let request=0,timer;
  const clear=()=>{request++;clearTimeout(timer);content.replaceChildren();note.textContent='';};
- const close=()=>{box.open=false;clear();card.setAttribute('aria-expanded','false');hint.textContent='ดูรายชื่อและวันคงเหลือ';for(const o of select.options)o.textContent=labels[o.value];};
+ const close=()=>{box.open=false;clear();card.setAttribute('aria-expanded','false');hint.textContent='ดูวันเข้าและวันครบ';};
  const date=s=>{const [y,m,d]=s.split('-');return d+'/'+m+'/'+(+y+543);};
- const labels={all:'ทั้งหมด',late:'เลยกำหนด',today:'ครบวันนี้',soon:'อีก 1–3 วัน',active:'เกิน 3 วัน'};
  const make=(tag,label)=>{const n=document.createElement(tag);n.textContent=label;return n;};
  async function load(page){
    if(!box.open)return;
    clear();const seq=request;note.textContent='กำลังตรวจวันครบรอบ…';
    try{
-    const v=await api('members_199',{filter:select.value,page});
+    const v=await api('members_199',{filter:'all',page});
     if(seq!==request||!box.open)return;
-    current=page;content.scrollTop=0;hint.textContent='ทั้งหมด '+v.counts.all+' คน · ครบวันนี้ '+v.counts.today+' คน';
-    for(const opt of select.options)opt.textContent=labels[opt.value]+' ('+v.counts[opt.value]+')';
-    note.textContent='ณ '+date(v.today)+' · ครบวันนี้ '+v.counts.today+' · อีก 1–3 วัน '+v.counts.soon+' · เลยกำหนด '+v.counts.late;
-    for(const r of v.rows){
-      const row=make('div','');row.style.cssText='padding:12px 0;border-bottom:1px solid #94a3b844;overflow-wrap:anywhere';
-      const who=make('div','');who.style.cssText='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px';
-      const status=make('b',r.days<0?'เลยกำหนด '+(-r.days)+' วัน':r.days===0?'ครบวันนี้':'เหลือ '+r.days+' วัน');
-      status.style.cssText='font-size:13px;padding:3px 9px;border-radius:12px;'+(r.days<0?'background:#fee2e2;color:#991b1b':r.days<=3?'background:#fef3c7;color:#854d0e':'background:#d1fae5;color:#065f46');
-      who.append(make('b',(r.name||'สมาชิก')+' · …'+r.ref),status);
-      row.append(who,make('div','ตรวจผ่าน '+date(r.started)+' · ครบกำหนด '+date(r.due)));
-      actions(row,r);content.append(row);
-    }
-    if(!v.rows.length)content.append(make('p','ไม่มีรายการในช่วงนี้'));
-    const pages=Math.max(1,Math.ceil(v.counts[select.value]/v.size));
+    content.scrollTop=0;hint.textContent='สมาชิก '+v.counts.all+' คน';note.textContent='';
+    if(v.rows.length){
+      const table=make('table',''),head=make('thead',''),header=make('tr',''),body=make('tbody','');
+      table.setAttribute('aria-label','วันเข้าและวันครบสมาชิก');
+      for(const label of ['สมาชิก','วันเข้า','วันครบ']){const th=make('th',label);th.scope='col';header.append(th);}
+      head.append(header);table.append(head,body);
+      for(const r of v.rows)actions(body,r);
+      content.append(table);
+    }else content.append(make('p','ไม่มีรายการสมาชิก'));
+    const pages=Math.max(1,Math.ceil(v.counts.all/v.size));
     if(pages>1||page){
       const nav=make('div','');nav.style.cssText='display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px';
       const button=(label,n)=>{const b=make('button',label);b.type='button';b.className='btn';b.disabled=n<0||n>=pages;b.onclick=()=>load(n);return b;};
@@ -1056,8 +1063,8 @@ function renderLineGroupsV78(data){
     timer=setTimeout(close,290000);
    }catch(e){if(seq===request)note.textContent=e.message==='Unknown action'?'กรุณาอัปเดต Worker เป็น RC5.5.8':e.message;}
  }
- box.ontoggle=()=>{if(box.open){card.setAttribute('aria-expanded','true');select.value='all';load(0);}else close();};
- select.onchange=()=>load(0);el('member199Reload').onclick=()=>load(current);
+ box.ontoggle=()=>{if(box.open){card.setAttribute('aria-expanded','true');load(0);}else close();};
+
  for(const ev of ['bn-line-admin-invalidated','bn-line-manage-expired','pagehide'])window.addEventListener(ev,close);
  for(const id of ['ops-desktop','ops-home','ops-groups','ops-command','ops-calendar'])el(id)?.addEventListener('click',close);
  new MutationObserver(()=>{if(el('panel').hidden)close();}).observe(el('panel'),{attributes:true,attributeFilter:['hidden']});
@@ -1461,13 +1468,23 @@ el('enter').onclick=async()=>{pass=crypto.randomUUID();el('enter').disabled=true
 
 function show(i){if(app.hidden)return;if(i===5){mount();return;}clear();const card=document.createElement('section');card.className='bn-pin-card';card.innerHTML=`<div class="bn-pin-icon"><svg viewBox="0 0 48 48" width="42" height="42" fill="none" aria-hidden="true"><rect x="10" y="21" width="28" height="20" rx="6" stroke="currentColor" stroke-width="3"/><path d="M16 21v-7a8 8 0 0 1 16 0v7M24 29v5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div><span class="bn-pin-kicker">SMART BOT CENTER · LINE</span><h2>หน้าจัดการ LINE ถูกล็อก</h2><p>ยืนยัน PIN 6 หลัก เพื่อเข้าสู่หน้าจัดการอย่างปลอดภัย</p><button type="button" class="bn-pin-open">ปลดล็อก LINE <span aria-hidden="true">→</span></button><div class="bn-pin-note">ล็อกอัตโนมัติเมื่อไม่ใช้งาน 5 นาที</div>`;card.querySelector('button').onclick=openPin;host.append(card);}let manageOpen=false, idleTimer=0,lastTouch=0,pinEpoch=0,lastActivity=0;window.bnLineResume=()=>{if(manageOpen&&Date.now()-lastActivity>=300000)lockManagement();};
 const pinDialog=document.createElement('dialog');pinDialog.id='lineManagePin';
-pinDialog.innerHTML=`<style>#lineManagePin{width:min(344px,92vw);max-height:90dvh;overflow:auto;box-sizing:border-box;border:1px solid var(--smart-border);border-radius:26px;padding:24px 20px;background:var(--smart-card);color:var(--smart-ink);text-align:center;box-shadow:0 24px 80px #0004;margin:auto;font-family:system-ui,sans-serif}#lineManagePin::backdrop{background:#11182766;backdrop-filter:blur(5px)}#lineManagePin h2{font-size:23px;color:var(--smart-ink);margin:10px 0 4px}#lineManagePin p{font-size:13px;color:var(--smart-muted);margin:6px 0}#lineManagePin .classic-lock{width:44px;height:44px;margin:auto;color:var(--smart-ink)}#lineManagePin .pin-dots{display:flex;justify-content:center;gap:14px;margin:20px 0;position:relative}#lineManagePin .pin-dots span{width:11px;height:11px;border:1.5px solid var(--smart-ink);border-radius:50%;box-sizing:border-box}#lineManagePin .pin-dots span.filled{background:var(--smart-ink)}#lineManagePin input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text}#lineManagePin .pin-keys{display:grid;grid-template-columns:repeat(3,64px);justify-content:center;gap:11px 17px;margin:12px 0}#lineManagePin .pin-keys button{width:64px;height:64px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--smart-soft);color:var(--smart-ink);font:400 27px system-ui;cursor:pointer}#lineManagePin .pin-keys button:active{background:var(--smart-border)}#lineManagePin .pin-keys button:focus-visible,#lineManagePin .pin-cancel:focus-visible{outline:2px solid var(--smart-muted);outline-offset:3px}#lineManagePin .pin-confirm[hidden]{display:none!important}#lineManagePin .pin-cancel{border:0;background:transparent;color:var(--smart-ink);font:500 14px system-ui;padding:12px;cursor:pointer}#lineManagePin #linePinError{min-height:20px;color:var(--bn-error)}@media(max-height:650px){#lineManagePin{padding:14px}#lineManagePin .pin-keys{grid-template-columns:repeat(3,48px);gap:7px 16px}#lineManagePin .pin-keys button{width:48px;height:48px;font-size:22px}#lineManagePin .pin-dots{margin:12px 0}}</style><svg class="classic-lock" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="10" y="21" width="28" height="20" rx="6" stroke="currentColor" stroke-width="3"/><path d="M16 21v-7a8 8 0 0 1 16 0v7M24 29v5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><h2>Enter Passcode</h2><p>กรอกรหัส PIN 6 หลัก เพื่อจัดการ LINE</p><form id="linePinForm"><div class="pin-dots"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><input id="linePinInput" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" aria-label="PIN 6 หลัก" required></div><div class="pin-keys"></div><p id="linePinError" role="alert"></p><button class="pin-confirm" type="submit" hidden disabled>ยืนยัน PIN</button><button class="pin-cancel" type="button">ยกเลิก</button></form>`;
+pinDialog.innerHTML=`<style>
+#lineManagePin{width:min(360px,92vw);box-sizing:border-box;border:1px solid var(--smart-border);border-radius:22px;padding:22px;margin:auto;color:var(--smart-ink);background:var(--smart-card);text-align:center;max-height:90dvh;overflow:auto}
+#lineManagePin::backdrop{background:#06163180}
+#lineManagePin h2{font-size:21px;margin:0 0 6px}
+#lineManagePin label{display:block;font-size:14px;margin-bottom:14px}
+#lineManagePin input{display:block;position:static;opacity:1;box-sizing:border-box;width:100%;min-width:0;height:60px;letter-spacing:.38em;padding:0 0 0 .38em;text-align:center;font:600 26px/1.25 system-ui;letter-spacing:.38em;background:var(--smart-bg);color:var(--smart-ink);border:1px solid #8ca4c8;border-radius:14px}
+#lineManagePin input:focus{outline:2px solid #357be8;outline-offset:2px}
+#lineManagePin [role=alert]{font-size:13px;color:var(--bn-error,#b91c1c);margin:12px 0}
+#lineManagePin button{cursor:pointer;width:100%;min-height:46px;border-radius:12px;border:0;font:600 16px system-ui}
+#lineManagePin .pin-cancel{margin-top:5px;color:inherit;background:transparent}
+#lineManagePin .pin-confirm{background:#245ed1;color:#fff}
+#lineManagePin .pin-confirm:disabled{opacity:.58;cursor:default}
+</style><h2>PIN จัดการ LINE</h2><form id="linePinForm"><label for="linePinInput">กรอก PIN 6 หลัก</label><input id="linePinInput" type="password" inputmode="numeric" enterkeyhint="go" maxlength="6" pattern="[0-9]{6}" autocomplete="off" aria-describedby="linePinError" required><p id="linePinError" role="alert"></p><button class="pin-confirm" type="submit" disabled>ยืนยัน PIN</button><button class="pin-cancel" type="button">ยกเลิก</button></form>`;
 document.body.append(pinDialog);
 const pinInput=pinDialog.querySelector('input'),pinError=pinDialog.querySelector('#linePinError'),pinConfirm=pinDialog.querySelector('.pin-confirm');let pinBusy=false;
-function syncPin(){pinInput.value=pinInput.value.replace(/[^0-9]/g,'').slice(0,6);pinConfirm.disabled=pinBusy||pinInput.value.length!==6;pinDialog.querySelectorAll(".pin-dots span").forEach((dot,i)=>dot.classList.toggle("filled",i<pinInput.value.length));}
-function autoPin(){syncPin();if(!pinBusy&&pinInput.value.length===6&&pinDialog.open)pinDialog.querySelector("form").requestSubmit();}
-for(const k of ['1','2','3','4','5','6','7','8','9','','0','⌫']){const b=document.createElement(k?'button':'span');if(k){b.type='button';b.textContent=k;b.onclick=()=>{if(pinBusy)return;pinInput.value=k==='⌫'?pinInput.value.slice(0,-1):pinInput.value+k;autoPin();};}pinDialog.querySelector('.pin-keys').append(b);}
-pinInput.oninput=autoPin;
+function syncPin(){pinInput.value=pinInput.value.replace(/[^0-9]/g,'').slice(0,6);pinInput.readOnly=pinBusy;pinConfirm.disabled=pinBusy||pinInput.value.length!==6;pinConfirm.textContent=pinBusy?'กำลังตรวจสอบ…':'ยืนยัน PIN';}
+pinInput.oninput=()=>{pinError.textContent='';syncPin();if(!pinBusy&&pinInput.value.length===6&&pinDialog.open)pinDialog.querySelector('form').requestSubmit();};
 function openPin(){if(pinDialog.open)return;pinInput.value='';pinError.textContent='';syncPin();pinDialog.showModal();pinInput.focus({preventScroll:true});}
 function lockManagement(returnHome=true){current?.shadowRoot?.getElementById('member199')?.removeAttribute('open');pinEpoch++;manageOpen=false;clearTimeout(idleTimer);window.bnLineAdmin.lock();if(pinDialog.open)pinDialog.close();pinInput.value='';clear();if(returnHome&&!app.hidden)show(0);}
 window.bnLineLeave=()=>{current?.shadowRoot?.getElementById('member199')?.removeAttribute('open');if(pinDialog.open||pinBusy)lockManagement();};function activity(){if(!manageOpen||host.hidden||app.hidden||document.hidden)return;lastActivity=Date.now();clearTimeout(idleTimer);idleTimer=setTimeout(()=>lockManagement(),300000);const now=Date.now();if(now-lastTouch>30000){lastTouch=now;const n=pinEpoch;window.bnLineAdmin.api('pin_touch').catch(()=>{if(n===pinEpoch)lockManagement();});}}
@@ -1475,7 +1492,7 @@ for(const ev of ['pointerdown','keydown','touchstart','wheel'])document.addEvent
 window.addEventListener('bn-line-manage-expired',()=>lockManagement());window.addEventListener('bn-line-admin-invalidated',()=>lockManagement(false));
 pinDialog.querySelector('.pin-cancel').onclick=()=>lockManagement();
 pinDialog.addEventListener('cancel',e=>{e.preventDefault();lockManagement();});
-pinDialog.querySelector('form').onsubmit=async e=>{e.preventDefault();if(pinBusy||pinInput.value.length!==6)return;const n=++pinEpoch;pinBusy=true;syncPin();pinError.textContent='';try{const ok=await window.bnLineAdmin.unlock(pinInput.value);if(!ok||n!==pinEpoch||app.hidden)return;pinDialog.close();manageOpen=true;lastTouch=Date.now();activity();show(5,true);}catch(err){if(n===pinEpoch)pinError.textContent=err.message;}finally{pinBusy=false;pinInput.value='';syncPin();}};
+pinDialog.querySelector('form').onsubmit=async e=>{e.preventDefault();if(pinBusy||pinInput.value.length!==6)return;const n=++pinEpoch;pinBusy=true;syncPin();pinError.textContent='';try{const ok=await window.bnLineAdmin.unlock(pinInput.value);if(!ok||n!==pinEpoch||app.hidden)return;pinDialog.close();manageOpen=true;lastTouch=Date.now();activity();show(5,true);}catch(err){if(n===pinEpoch)pinError.textContent=err.message;}finally{pinBusy=false;pinInput.value='';syncPin();if(pinDialog.open)pinInput.focus({preventScroll:true});}};
 
 new MutationObserver(()=>{if(app.hidden){lockManagement(false);clear();}else if(!manageOpen&&!pinDialog.open)show(0);}).observe(app,{attributes:true,attributeFilter:['hidden']});if(!app.hidden)show(0);})();</script><style>#siteApp .workspace-main[hidden]{display:none!important}:is(#workspaceTools,#workspaceTelegram){grid-column:2;min-width:0} @media(max-width:760px){:is(#workspaceTools,#workspaceTelegram){grid-column:1/-1}} #siteApp .tool-link-grid{display:grid;gap:8px} </style><style></style>
 <style>@media(max-width:540px){html #siteApp .workspace-nav nav a.reset{flex-direction:column!important;text-align:center!important;gap:2px!important;padding:6px 2px!important}html #siteApp .workspace-nav nav a.reset .nav-text{font-size:12px!important}}</style>
@@ -1744,13 +1761,23 @@ function show(i){if(app.hidden)return;if(i===5){mount();return;}clear();const ca
 }
 card.querySelector('button').onclick=openPin;host.append(card);}let manageOpen=false, idleTimer=0,lastTouch=0,pinEpoch=0,lastActivity=0;window.bnTgResume=(result=false)=>{if(resultMode!==result){resultMode=result;show(0);}if(manageOpen&&Date.now()-lastActivity>=300000)lockManagement();};
 const pinDialog=document.createElement('dialog');pinDialog.id='tgManagePin';
-pinDialog.innerHTML=`<style>#tgManagePin{width:min(344px,92vw);max-height:90dvh;overflow:auto;box-sizing:border-box;border:1px solid var(--smart-border);border-radius:26px;padding:24px 20px;background:var(--smart-card);color:var(--smart-ink);text-align:center;box-shadow:0 24px 80px #0004;margin:auto;font-family:system-ui,sans-serif}#tgManagePin::backdrop{background:#11182766;backdrop-filter:blur(5px)}#tgManagePin h2{font-size:23px;color:var(--smart-ink);margin:10px 0 4px}#tgManagePin p{font-size:13px;color:var(--smart-muted);margin:6px 0}#tgManagePin .classic-lock{width:44px;height:44px;margin:auto;color:var(--smart-ink)}#tgManagePin .pin-dots{display:flex;justify-content:center;gap:14px;margin:20px 0;position:relative}#tgManagePin .pin-dots span{width:11px;height:11px;border:1.5px solid var(--smart-ink);border-radius:50%;box-sizing:border-box}#tgManagePin .pin-dots span.filled{background:var(--smart-ink)}#tgManagePin input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text}#tgManagePin .pin-keys{display:grid;grid-template-columns:repeat(3,64px);justify-content:center;gap:11px 17px;margin:12px 0}#tgManagePin .pin-keys button{width:64px;height:64px;min-height:0;padding:0;border:0;border-radius:50%;background:var(--smart-soft);color:var(--smart-ink);font:400 27px system-ui;cursor:pointer}#tgManagePin .pin-keys button:active{background:var(--smart-border)}#tgManagePin .pin-keys button:focus-visible,#tgManagePin .pin-cancel:focus-visible{outline:2px solid var(--smart-muted);outline-offset:3px}#tgManagePin .pin-confirm[hidden]{display:none!important}#tgManagePin .pin-cancel{border:0;background:transparent;color:var(--smart-ink);font:500 14px system-ui;padding:12px;cursor:pointer}#tgManagePin #tgPinError{min-height:20px;color:var(--bn-error)}@media(max-height:650px){#tgManagePin{padding:14px}#tgManagePin .pin-keys{grid-template-columns:repeat(3,48px);gap:7px 16px}#tgManagePin .pin-keys button{width:48px;height:48px;font-size:22px}#tgManagePin .pin-dots{margin:12px 0}}</style><svg class="classic-lock" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="10" y="21" width="28" height="20" rx="6" stroke="currentColor" stroke-width="3"/><path d="M16 21v-7a8 8 0 0 1 16 0v7M24 29v5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><h2>Enter Passcode</h2><p>กรอกรหัส PIN 6 หลัก เพื่อจัดการ Telegram</p><form id="tgPinForm"><div class="pin-dots"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><input id="tgPinInput" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" aria-label="PIN 6 หลัก" required></div><div class="pin-keys"></div><p id="tgPinError" role="alert"></p><button class="pin-confirm" type="submit" hidden disabled>ยืนยัน PIN</button><button class="pin-cancel" type="button">ยกเลิก</button></form>`;
+pinDialog.innerHTML=`<style>
+#tgManagePin{width:min(360px,92vw);box-sizing:border-box;border:1px solid var(--smart-border);border-radius:22px;padding:22px;margin:auto;color:var(--smart-ink);background:var(--smart-card);text-align:center;max-height:90dvh;overflow:auto}
+#tgManagePin::backdrop{background:#06163180}
+#tgManagePin h2{font-size:21px;margin:0 0 6px}
+#tgManagePin label{display:block;font-size:14px;margin-bottom:14px}
+#tgManagePin input{display:block;position:static;opacity:1;box-sizing:border-box;width:100%;min-width:0;height:60px;letter-spacing:.38em;padding:0 0 0 .38em;text-align:center;font:600 26px/1.25 system-ui;letter-spacing:.38em;background:var(--smart-bg);color:var(--smart-ink);border:1px solid #8ca4c8;border-radius:14px}
+#tgManagePin input:focus{outline:2px solid #357be8;outline-offset:2px}
+#tgManagePin [role=alert]{font-size:13px;color:var(--bn-error,#b91c1c);margin:12px 0}
+#tgManagePin button{cursor:pointer;width:100%;min-height:46px;border-radius:12px;border:0;font:600 16px system-ui}
+#tgManagePin .pin-cancel{margin-top:5px;color:inherit;background:transparent}
+#tgManagePin .pin-confirm{background:#245ed1;color:#fff}
+#tgManagePin .pin-confirm:disabled{opacity:.58;cursor:default}
+</style><h2>PIN จัดการ Telegram</h2><form id="tgPinForm"><label for="tgPinInput">กรอก PIN 6 หลัก</label><input id="tgPinInput" type="password" inputmode="numeric" enterkeyhint="go" maxlength="6" pattern="[0-9]{6}" autocomplete="off" aria-describedby="tgPinError" required><p id="tgPinError" role="alert"></p><button class="pin-confirm" type="submit" disabled>ยืนยัน PIN</button><button class="pin-cancel" type="button">ยกเลิก</button></form>`;
 document.body.append(pinDialog);
 const pinInput=pinDialog.querySelector('input'),pinError=pinDialog.querySelector('#tgPinError'),pinConfirm=pinDialog.querySelector('.pin-confirm');let pinBusy=false;
-function syncPin(){pinInput.value=pinInput.value.replace(/[^0-9]/g,'').slice(0,6);pinConfirm.disabled=pinBusy||pinInput.value.length!==6;pinDialog.querySelectorAll(".pin-dots span").forEach((dot,i)=>dot.classList.toggle("filled",i<pinInput.value.length));}
-function autoPin(){syncPin();if(!pinBusy&&pinInput.value.length===6&&pinDialog.open)pinDialog.querySelector("form").requestSubmit();}
-for(const k of ['1','2','3','4','5','6','7','8','9','','0','⌫']){const b=document.createElement(k?'button':'span');if(k){b.type='button';b.textContent=k;b.onclick=()=>{if(pinBusy)return;pinInput.value=k==='⌫'?pinInput.value.slice(0,-1):pinInput.value+k;autoPin();};}pinDialog.querySelector('.pin-keys').append(b);}
-pinInput.oninput=autoPin;
+function syncPin(){pinInput.value=pinInput.value.replace(/[^0-9]/g,'').slice(0,6);pinInput.readOnly=pinBusy;pinConfirm.disabled=pinBusy||pinInput.value.length!==6;pinConfirm.textContent=pinBusy?'กำลังตรวจสอบ…':'ยืนยัน PIN';}
+pinInput.oninput=()=>{pinError.textContent='';syncPin();if(!pinBusy&&pinInput.value.length===6&&pinDialog.open)pinDialog.querySelector('form').requestSubmit();};
 function openPin(){if(pinDialog.open)return;pinInput.value='';pinError.textContent='';syncPin();pinDialog.showModal();pinInput.focus({preventScroll:true});}
 function lockManagement(returnHome=true){pinEpoch++;manageOpen=false;clearTimeout(idleTimer);window.bnTgAdmin.lock();if(pinDialog.open)pinDialog.close();pinInput.value='';clear();if(returnHome&&!app.hidden)show(0);}
 window.bnTgLeave=()=>{if(pinDialog.open||pinBusy)lockManagement();};function activity(){if(!manageOpen||host.hidden||app.hidden||document.hidden)return;lastActivity=Date.now();clearTimeout(idleTimer);idleTimer=setTimeout(()=>lockManagement(),300000);const now=Date.now();if(now-lastTouch>30000){lastTouch=now;const n=pinEpoch;window.bnTgAdmin.api('pin_touch').catch(()=>{if(n===pinEpoch)lockManagement();});}}
@@ -1758,7 +1785,7 @@ for(const ev of ['pointerdown','keydown','touchstart','wheel'])document.addEvent
 window.addEventListener('bn-tg-manage-expired',()=>lockManagement());window.addEventListener('bn-tg-admin-invalidated',()=>lockManagement(false));
 pinDialog.querySelector('.pin-cancel').onclick=()=>lockManagement();
 pinDialog.addEventListener('cancel',e=>{e.preventDefault();lockManagement();});
-pinDialog.querySelector('form').onsubmit=async e=>{e.preventDefault();if(pinBusy||pinInput.value.length!==6)return;const n=++pinEpoch;pinBusy=true;syncPin();pinError.textContent='';try{const ok=await window.bnTgAdmin.unlock(pinInput.value);if(!ok||n!==pinEpoch||app.hidden)return;pinDialog.close();manageOpen=true;lastTouch=Date.now();activity();show(5,true);}catch(err){if(n===pinEpoch)pinError.textContent=err.message;}finally{pinBusy=false;pinInput.value='';syncPin();}};
+pinDialog.querySelector('form').onsubmit=async e=>{e.preventDefault();if(pinBusy||pinInput.value.length!==6)return;const n=++pinEpoch;pinBusy=true;syncPin();pinError.textContent='';try{const ok=await window.bnTgAdmin.unlock(pinInput.value);if(!ok||n!==pinEpoch||app.hidden)return;pinDialog.close();manageOpen=true;lastTouch=Date.now();activity();show(5,true);}catch(err){if(n===pinEpoch)pinError.textContent=err.message;}finally{pinBusy=false;pinInput.value='';syncPin();if(pinDialog.open)pinInput.focus({preventScroll:true});}};
 
 new MutationObserver(()=>{if(app.hidden){lockManagement(false);clear();}else if(!manageOpen&&!pinDialog.open)show(0);}).observe(app,{attributes:true,attributeFilter:['hidden']});if(!app.hidden)show(0);})();
 (()=>{
