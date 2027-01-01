@@ -883,6 +883,18 @@ ${window.bnManagementCSS}
 #member199 .member-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:7px}
 #member199 .member-tools button{font-size:13px;min-height:36px;padding:6px 12px}
 #member199 textarea{box-sizing:border-box;display:block;width:100%;font:inherit;font-size:14px;line-height:1.6;color:inherit;background:var(--smart-bg);border:1px solid #94a3b866;border-radius:12px;padding:12px;margin:8px 0}
+#member199 .m-person{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#member199 .m-person .m-name{flex:1 1 58px;min-width:0;width:auto;overflow-wrap:anywhere}
+#member199 .m-person .m-ref{font-size:11px;color:inherit;opacity:.8;font-weight:400}
+#member199 .m-photo{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;overflow:hidden;background:#dde9fc;border-radius:50%;color:#2153ae;border:1px solid #8badd544;cursor:zoom-in}
+#member199 .m-photo:disabled{cursor:default}
+#member199 .m-photo img{display:block;width:100%;height:100%;object-fit:cover}
+#member199 .m-photo-dialog{width:min(380px,90vw);max-height:90dvh;overflow:auto;margin:auto;padding:16px;border:1px solid var(--smart-border);border-radius:20px;background:var(--smart-card);color:var(--smart-ink);text-align:center;box-sizing:border-box}
+#member199 .m-photo-dialog::backdrop{background:#091326ad}
+#member199 .m-photo-dialog img{display:block;width:100%;max-height:58dvh;object-fit:contain;border-radius:14px;margin-bottom:10px}
+#member199 .m-photo-dialog b{overflow-wrap:anywhere}
+#member199 .m-photo-dialog button{display:block;width:100%;margin-top:12px}
+@media(max-width:520px){#member199 .m-person{gap:4px}#member199 .m-photo{height:36px;width:36px;min-width:36px;min-height:36px}#member199 .m-person .m-name{flex-basis:50px}}
 #member199Note{font-size:13px;margin:6px 0}
 #member199Note:empty{display:none}
 #member199 table{display:table;width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;color:inherit;font-size:14px}
@@ -1010,10 +1022,41 @@ const memberTable199=(function(){
    const when=r.days<0?'ครบกำหนดเมื่อวันที่ '+date(r.due):r.days===0?'ครบกำหนดวันนี้ ('+date(r.due)+')':'จะครบกำหนดวันที่ '+date(r.due)+' (อีก '+r.days+' วัน)';
    return 'สวัสดีครับ'+(r.name?'คุณ'+r.name:'')+' 🍀\nบ้านนำโชค 6789 ขอแจ้งว่ารอบสมาชิก 199 บาทของคุณ'+when+' ครับ\nหากต้องการต่ออายุ กรุณาติดต่อแอดมินทางแชทนี้ได้เลยครับ หากต่ออายุแล้วขออภัยด้วยครับ';
  }
+ let photoDialog=null;
+ function dismissPhoto(){
+   const d=photoDialog;photoDialog=null;
+   if(d){if(d.open)d.close();d.remove();}
+ }
+ function profilePhoto(r){
+   const photo=make('button','');photo.type='button';photo.className='m-photo';
+   const fallback=()=>{photo.disabled=true;photo.setAttribute('aria-label','ไม่มีรูปโปรไฟล์');photo.textContent=Array.from((r.name||'').trim())[0]||'—';};
+   fallback();
+   if(!r.pictureUrl)return photo;
+   let src;try{src=new URL(r.pictureUrl);}catch{return photo;}
+   if(src.protocol!=='https:'||src.username||src.password||src.port||!src.hostname.endsWith('.line-scdn.net'))return photo;
+   const image=make('img','');image.alt='';image.referrerPolicy='no-referrer';image.decoding='async';
+   image.onerror=fallback;
+   image.onload=()=>{photo.disabled=false;photo.setAttribute('aria-label','ขยายรูป '+(r.name||r.ref));};
+   photo.replaceChildren(image);image.src=src.href;
+   photo.onclick=()=>{
+     if(photo.disabled||box.hidden)return;
+     dismissPhoto();
+     const d=make('dialog','');photoDialog=d;d.className='m-photo-dialog';d.setAttribute('aria-label','รูปโปรไฟล์ LINE');
+     const full=make('img','');full.alt='รูปโปรไฟล์ LINE';full.referrerPolicy='no-referrer';full.src=src.href;
+     full.onerror=()=>full.replaceWith(make('p','โหลดรูปไม่ได้ กรุณาลองอีกครั้ง'));
+     const closePhoto=make('button','ปิด');closePhoto.type='button';closePhoto.className='btn primary';closePhoto.onclick=dismissPhoto;
+     d.onclose=()=>{if(photoDialog===d)photoDialog=null;d.remove();};
+     d.onclick=e=>{if(e.target===d)dismissPhoto();};
+     d.append(full,make('b',(r.name||'สมาชิก')+' · …'+r.ref),closePhoto);
+     box.append(d);d.showModal();
+   };
+   return photo;
+ }
  function actions(body,r){
-   const row=make('tr',''),who=make('td',''),button=make('button',r.name||'สมาชิก …'+r.ref);
+   const row=make('tr',''),who=make('td',''),button=make('button',r.name||'ไม่พบชื่อ LINE');
    button.type='button';button.className='m-name';button.setAttribute('aria-expanded','false');
-   const toggle=make('small','แจ้งเตือน');button.append(toggle);who.append(button);
+   const toggle=make('small','แจ้งเตือน');const ref=make('small','…'+r.ref);ref.className='m-ref';button.append(ref,toggle);
+   const person=make('div','');person.className='m-person';person.append(profilePhoto(r),button);who.append(person);
    const cell=s=>{const td=make('td',date(s));td.className='m-date';return td;};
    row.append(who,cell(r.started),cell(r.due));
    const sub=make('tr',''),td=make('td','');td.colSpan=3;sub.hidden=true;sub.className='m-message';sub.append(td);body.append(row,sub);
@@ -1032,7 +1075,7 @@ const memberTable199=(function(){
    };
  }
  let request=0,timer;
- const clear=()=>{request++;clearTimeout(timer);content.replaceChildren();note.textContent='';};
+ const clear=()=>{request++;clearTimeout(timer);dismissPhoto();content.replaceChildren();note.textContent='';};
  const close=()=>{clear();title.textContent='สมาชิก 199 บาท';};
  const leave=()=>{if(rc9Active==='members')selectLineSection('groups');else close();};
  const date=s=>{const [y,m,d]=s.split('-');return d+'/'+m+'/'+(+y+543);};
@@ -1043,11 +1086,11 @@ const memberTable199=(function(){
    try{
     const v=await api('members_199',{filter:'all',page});
     if(seq!==request||box.hidden)return;
-    content.scrollTop=0;title.textContent='สมาชิก 199 บาท · '+v.counts.all+' คน';note.textContent='';
+    content.scrollTop=0;title.textContent='สมาชิก 199 บาท · '+v.counts.all+' คน';note.textContent=v.rows.length&&!Object.prototype.hasOwnProperty.call(v.rows[0],'pictureUrl')?'อัปเดต LINE Worker เป็น RC5.5.17 เพื่อแสดงรูปโปรไฟล์':'';
     if(v.rows.length){
       const table=make('table',''),head=make('thead',''),header=make('tr',''),body=make('tbody','');
       table.setAttribute('aria-label','วันเข้าและวันครบสมาชิก');
-      for(const label of ['สมาชิก','วันเข้า','วันครบ']){const th=make('th',label);th.scope='col';header.append(th);}
+      for(const label of ['ชื่อ LINE','วันเข้า','วันครบ']){const th=make('th',label);th.scope='col';header.append(th);}
       head.append(header);table.append(head,body);
       for(const r of v.rows)actions(body,r);
       content.append(table);
